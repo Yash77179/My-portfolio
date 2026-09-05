@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScrollStroke from './ScrollStroke';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,7 +80,7 @@ const Statement = () => {
 
             {/* Dense film grain for supreme physical "static" texture */}
             <div className="absolute inset-0 opacity-[0.06] mix-blend-overlay" style={{ backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')" }}></div>
-            
+
             {/* Perfect framing vignette tightening the light entirely around the text */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#010101_85%)]"></div>
             <div className="absolute inset-0 bg-gradient-to-b from-[#010101] via-transparent to-[#010101] opacity-90"></div>
@@ -91,6 +92,10 @@ const Statement = () => {
               <div className="absolute -bottom-[1px] -left-[1px] w-3 h-3 border-b-2 border-l-2 border-[#eaddce]/30"></div>
               <div className="absolute -bottom-[1px] -right-[1px] w-3 h-3 border-b-2 border-r-2 border-[#eaddce]/30"></div>
             </div>
+
+            {/* Line that draws itself as this section scrolls — painted last so the
+                vignette/grain above don't crush it, still sits under the z-10 text */}
+            <ScrollStroke targetRef={containerRef} />
         </div>
 
         {/* =======================

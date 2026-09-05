@@ -1,93 +1,183 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { m } from "framer-motion";
-import loadingVideo from "../assets/loading.webm";
+import NumberFlow from "@number-flow/react";
+import { CrowdCanvas } from "./ui/skiper39";
+
+const EASE_OUT = [0.16, 1, 0.3, 1];
+const EASE_REVEAL = [0.83, 0, 0.17, 1];
+
+const NF_SPIN = { duration: 320, easing: "cubic-bezier(0.33, 1, 0.68, 1)" };
+const NF_OPACITY = { duration: 170, easing: "ease-out" };
+
+// Progress ENVELOPE — the premium shape only, not the cadence. [elapsed ms, value].
+// A reluctant wake, a long stall around two-thirds, then a decisive surge to 100.
+// The actual number updates are scheduled with jittered, slope-aware delays
+// (see the effect) so the count never ticks on a metronome.
+const CURVE = [
+  [0, 0],
+  [650, 4],
+  [1450, 19],
+  [2200, 36],
+  [2850, 51],
+  [3250, 56],
+  [4650, 62], // ~1.4s of near-stall
+  [4900, 65],
+  [5450, 100], // the surge
+];
+const HOLD_MS = 750; // sit on 100 before the reveal
+
+const envAt = (t) => {
+  const end = CURVE[CURVE.length - 1];
+  if (t <= 0) return 0;
+  if (t >= end[0]) return end[1];
+  for (let i = 1; i < CURVE.length; i += 1) {
+    const [t1, v1] = CURVE[i];
+    if (t <= t1) {
+      const [t0, v0] = CURVE[i - 1];
+      const f = (t - t0) / (t1 - t0);
+      return v0 + (v1 - v0) * (f * f * (3 - 2 * f)); // smoothstep softens the joins
+    }
+  }
+  return end[1];
+};
+
+// Curved clip reveal — a large ellipse anchored below the viewport. It draws
+// a breath (a tiny bulge) and then collapses toward its anchor over a long,
+// sharply-eased sweep, so the site wipes in top-down behind an arced edge.
+const CLIP_OPEN = "ellipse(150% 150% at 50% 132%)";
+const CLIP_BULGE = "ellipse(155% 153% at 50% 134%)";
+const CLIP_SHUT = "ellipse(0% 0% at 50% 132%)";
+
+const screen = {
+  initial: { clipPath: CLIP_OPEN },
+  animate: { clipPath: CLIP_OPEN },
+  exit: {
+    clipPath: [CLIP_OPEN, CLIP_BULGE, CLIP_SHUT],
+    scale: [1, 1, 1.09],
+    transition: {
+      duration: 1.7,
+      delay: 0.35,
+      times: [0, 0.14, 1],
+      ease: EASE_REVEAL,
+    },
+  },
+};
+
+const numeral = {
+  initial: { opacity: 0, y: 24, scale: 0.94, filter: "blur(12px)" },
+  animate: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.85, ease: EASE_OUT, delay: 0.15 },
+  },
+  exit: {
+    opacity: 0,
+    y: 28,
+    scale: 0.78,
+    filter: "blur(13px)",
+    transition: { duration: 0.55, ease: [0.5, 0, 0.75, 0] },
+  },
+};
 
 const LoadingScreen = ({ onComplete }) => {
-    const [hideCanvas, setHideCanvas] = useState(false);
-    const [triggered, setTriggered] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const completedRef = useRef(false);
 
-    const handleTimeUpdate = (e) => {
-        const video = e.target;
-        // If we have less than 1.0 second remaining in the video and haven't triggered yet
-        if (!triggered && video.duration > 0 && (video.duration - video.currentTime <= 1.0)) {
-            setTriggered(true);
-            setHideCanvas(true);
-            onComplete();
-        }
+  const triggerComplete = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    if (onComplete) onComplete();
+  }, [onComplete]);
+
+  // Follow the envelope, but schedule each update with a jittered, slope-aware
+  // delay: flat stretches crawl (with the odd longer hitch), the surge rattles.
+  useEffect(() => {
+    const start = performance.now();
+    const end = CURVE[CURVE.length - 1][0];
+    let timer;
+
+    const tick = () => {
+      const t = performance.now() - start;
+      setProgress(Math.round(envAt(t)));
+
+      if (t >= end) {
+        setProgress(100);
+        timer = setTimeout(triggerComplete, HOLD_MS);
+        return;
+      }
+
+      const slope = envAt(t + 220) - envAt(t); // points gained over the next ~220ms
+      let delay = Math.max(70, Math.min(560, 540 - slope * 42));
+      delay *= 0.6 + Math.random() * 0.8; // ±40% jitter — kills the metronome
+      if (slope < 3.5 && Math.random() < 0.22) delay *= 1.9; // occasional hitch
+
+      timer = setTimeout(tick, delay);
     };
 
-    // Hardware safety fallback: In case a native browser blocks autoPlay (e.g. iOS Low Power Mode)
-    useEffect(() => {
-        if (triggered) return;
-        const failSafeTimer = setTimeout(() => {
-            setHideCanvas(true);
-            onComplete();
-        }, 8000); 
+    timer = setTimeout(tick, 60);
+    return () => clearTimeout(timer);
+  }, [triggerComplete]);
 
-        return () => clearTimeout(failSafeTimer);
-    }, [triggered, onComplete]);
+  // Space / Enter / Esc to skip
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
+        triggerComplete();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [triggerComplete]);
 
-    return (
+  return (
+    <m.div
+      key="crowd-loader-screen"
+      variants={screen}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+      className="fixed inset-0 z-[9999] bg-white text-black flex items-center justify-center overflow-hidden select-none"
+    >
+      {/* Walking crowd — untouched */}
+      <div className="absolute inset-0 z-10 w-full h-full pointer-events-none overflow-hidden">
+        <CrowdCanvas
+          src="/images/peeps/all-peeps.png"
+          rows={15}
+          cols={7}
+          className="absolute bottom-0 w-full h-[80vh] md:h-[85vh]"
+        />
+      </div>
+
+      {/* Just the number — big, pinned to the top-centre */}
+      <div className="absolute top-[4vh] md:top-[6vh] left-0 right-0 z-30 flex justify-center pointer-events-none">
         <m.div
-            key="loader-container"
-            className="fixed inset-0 z-[9999] pointer-events-none flex flex-col"
-            exit={{ opacity: 1 }} // Prevent wrapper from fading, let children animate
+          variants={numeral}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          role="progressbar"
+          aria-label="Loading"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          className="font-sans font-light tabular-nums tracking-tight leading-none text-black"
         >
-            {/* Minimal line separating the halves - Fades out just before opening */}
-            <m.div 
-                exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                className="absolute top-1/2 left-0 w-full h-[1px] bg-white/[0.05] z-50"
-            />
-
-            {/* Matte Panel Top */}
-            <m.div 
-                className="relative w-full h-1/2 bg-[#080808] z-40 flex items-end justify-between px-8 pb-6"
-                exit={{ y: "-100%", transition: { duration: 1.4, ease: [0.76, 0, 0.24, 1] } }}
-            >
-                <div className="text-[10px] tracking-[0.4em] font-mono text-white/20">
-                    S-01
-                </div>
-                 <div className="text-[10px] tracking-[0.4em] font-mono text-white/20">
-                    AWAKEN
-                </div>
-            </m.div>
-            
-            {/* Matte Panel Bottom */}
-            <m.div 
-                className="relative w-full h-1/2 bg-[#080808] z-40 flex items-start justify-between px-8 pt-6"
-                exit={{ y: "100%", transition: { duration: 1.4, ease: [0.76, 0, 0.24, 1] } }}
-            >
-                <div className="text-[10px] tracking-[0.4em] font-mono text-white/10">
-                    SYS.READY
-                </div>
-            </m.div>
-
-            {/* Stars Video Overlay */}
-            <m.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: hideCanvas ? 0 : 1 }}
-                transition={{ duration: hideCanvas ? 0.4 : 1.5, ease: "easeOut" }}
-                className="absolute inset-0 z-[60] flex items-center justify-center"
-            >
-                <video 
-                    className="w-full h-full object-cover"
-                    src={loadingVideo} 
-                    autoPlay 
-                    muted 
-                    playsInline 
-                    onTimeUpdate={handleTimeUpdate}
-                    onEnded={() => {
-                        if (!triggered) {
-                            setTriggered(true);
-                            setHideCanvas(true);
-                            onComplete();
-                        }
-                    }}
-                />
-            </m.div>
-
+          <NumberFlow
+            value={progress}
+            format={{ minimumIntegerDigits: 2 }}
+            trend={1}
+            spinTiming={NF_SPIN}
+            transformTiming={NF_SPIN}
+            opacityTiming={NF_OPACITY}
+            willChange
+            className="text-[8rem] md:text-[18rem]"
+          />
         </m.div>
-    );
+      </div>
+    </m.div>
+  );
 };
 
 export default LoadingScreen;

@@ -14,6 +14,7 @@
   "dependencies": {
     "@fontsource/playfair-display": "^5.2.8",
     "@gsap/react": "^2.1.2",
+    "@number-flow/react": "^0.6.2",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@react-three/rapier": "^2.2.0",
@@ -29,6 +30,7 @@
     "ogl": "^1.0.11",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-intersection-observer": "^11.0.1",
     "react-rnd": "^10.5.3",
     "react-router-dom": "^7.13.1",
     "react-use-measure": "^2.1.7",

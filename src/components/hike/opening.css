@@ -1,0 +1,52 @@
+/* Opening: the same grid, ink and coral as the rest of the site. */
+#hike .op { position: relative; height: 320vh; }
+#hike .op-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--ink); }
+#hike .op-photo { position: absolute; inset: 0; overflow: hidden; }
+#hike .op-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 48% 48%; }
+#hike .op-giant { position: absolute; left: 0; right: 0; top: 11vh; margin: 0; display: flex; justify-content: center; gap: 0.28em; text-transform: uppercase; font: 700 min(22vw, 42vh)/0.95 'Antonio', 'Arial Narrow', Impact, sans-serif; color: #f6f5ee; white-space: nowrap; text-shadow: 0 8px 40px rgba(6, 12, 6, 0.45); }
+
+/* the sheet with the letter cut through it */
+#hike .op-sheet { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hike .op-photo > .soft { opacity: 0; visibility: hidden; }
+#hike .op-lines i { position: absolute; background: rgba(var(--ink-rgb), 0.3); transform-origin: left top; }
+#hike .op-lines i:nth-child(1) { left: 24%; top: 0; bottom: 0; width: 1px; }
+#hike .op-lines i:nth-child(2) { top: 24%; left: 0; right: 0; height: 1px; }
+#hike .op-lines i:nth-child(3) { left: 76%; top: 0; bottom: 0; width: 1px; }
+#hike .op-lines i:nth-child(4) { top: 76%; left: 0; right: 0; height: 1px; }
+#hike .op-copy { position: absolute; inset: 0; color: var(--ink); font-family: 'Inter Tight', Arial, sans-serif; letter-spacing: -0.04em; pointer-events: none; }
+#hike .op-copy p { position: absolute; margin: 0; line-height: 1.02; }
+#hike .op-copy .mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+#hike .op-copy .mask > span { display: block; }
+/* the headline sits inside the top-left box the rules make, so no rule runs through it */
+#hike .op-copy .a { left: 40px; top: 106px; font-size: clamp(1.1rem, min(4.2vw, calc((24vh - 138px) / 2.1)), 4rem); }
+#hike .op-copy .b { left: 40px; bottom: 40px; font-size: clamp(1.1rem, 2vw, 1.8rem); }
+#hike .op-copy .c { right: 40px; bottom: 40px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; }
+
+/* what stands on the photo once you are through */
+#hike .op-frame { position: absolute; z-index: 3; inset: 84px 20px 20px; border: 1px solid rgba(var(--ink-rgb), 0.3); pointer-events: none; }
+#hike .op-card { position: absolute; left: 40px; bottom: 40px; display: grid; grid-template-columns: 1fr auto; width: min(520px, calc(100% - 80px)); background: var(--hot); color: var(--ink); font-family: 'Inter Tight', Arial, sans-serif; }
+#hike .op-card > div { padding: 16px; display: flex; flex-direction: column; gap: 28px; }
+#hike .op-card h2 { margin: 0; font: 500 clamp(1.15rem, 1.9vw, 1.7rem)/1.08 'Inter Tight', Arial, sans-serif; letter-spacing: -0.035em; text-transform: none; }
+#hike .op-card p { margin: 0; font-size: 12px; }
+#hike .op-card > img { width: 64px; margin: 16px; align-self: start; filter: drop-shadow(0 0 1px #000); }
+#hike .op-chapters { position: absolute; right: 40px; bottom: 40px; margin: 0; padding: 0; list-style: none; display: flex; overflow: hidden; }
+#hike .op-chapters li { min-width: 130px; padding: 12px 14px; display: flex; flex-direction: column; gap: 22px; font: 500 11px 'Inter Tight', Arial, sans-serif; background: var(--paper); color: var(--ink); border-left: 1px solid rgba(var(--ink-rgb), 0.25); }
+#hike .op-chapters b { font-weight: 500; font-size: 1.15rem; letter-spacing: -0.03em; }
+
+@media (max-width: 760px) {
+  #hike .op-giant { top: 13vh; font-size: 22vw; gap: 0.22em; }
+  #hike .op-lines i:nth-child(1), #hike .op-lines i:nth-child(3) { display: none; }
+  #hike .op-copy .c { bottom: auto; top: 24px; }
+  #hike .op-chapters { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hike .op { height: 100vh; }
+  #hike .op-sheet, #hike .op-lines, #hike .op-copy { display: none; }
+}
+
+@media (max-width: 760px) {
+  #hike .op-copy .a { left: 28px; top: 98px; }
+  #hike .op-copy .b { left: 28px; bottom: 40px; }
+  #hike .op-copy .c { right: 28px; top: 98px; bottom: auto; }
+  #hike .op-card { left: 28px; bottom: 40px; width: calc(100% - 56px); }
+}

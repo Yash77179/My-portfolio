@@ -1,0 +1,53 @@
+#hike .cr { --info: clamp(300px, 24vw, 460px); position: relative; background: var(--paper); color: var(--ink); }
+#hike .cr-window { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 18px; overflow: hidden; padding: 70px 0 20px; }
+#hike .cr-head { padding: 0 calc(20px + var(--side)); }
+#hike .cr-head h2 { font: 500 clamp(2.8rem, 5vw, 5.4rem)/1 'Inter Tight', Arial, sans-serif; letter-spacing: -0.05em; text-transform: none; margin: 0; }
+#hike .cr-track { display: flex; width: max-content; padding-inline: calc(20px + var(--side)); border-block: 1px solid var(--rule); }
+#hike .cr-item { display: flex; border-right: 1px solid var(--rule); }
+
+/* photo card, shaped by its picture so nothing is cut off at rest */
+#hike .cr-card { --h: min(calc(100vh - 230px), calc((100vw - 2 * (20px + var(--side)) - var(--info)) * 0.96 / var(--r, 1.7))); position: relative; flex: none; height: var(--h); width: calc(var(--h) * var(--r, 1.7)); padding: 0; overflow: hidden; text-align: left; color: #fff; background: var(--ink); }
+#hike .cr-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+#hike .cr-card::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(var(--ink-rgb), 0.75)); }
+#hike .cr-card:hover img, #hike .cr-card:focus-visible img { transform: scale(1.05); }
+#hike .cr-code { position: absolute; left: 16px; top: 16px; z-index: 1; padding: 5px 10px; font-size: 12px; background: rgba(var(--ink-rgb), 0.35); backdrop-filter: blur(6px); }
+#hike .cr-name { position: absolute; left: 24px; right: 90px; bottom: 24px; z-index: 1; overflow: hidden; height: 56px; display: flex; align-items: center; font-size: clamp(1.6rem, 3.2vw, 3.2rem); letter-spacing: -0.035em; }
+#hike .cr-name > span { white-space: nowrap; transition: transform 0.6s var(--ease); }
+#hike .cr-name > span::after { content: attr(data-text); position: absolute; left: 0; bottom: 100%; margin-bottom: 12px; }
+#hike .cr-card:hover .cr-name > span, #hike .cr-card:focus-visible .cr-name > span { transform: translateY(calc(100% + 12px)); }
+#hike .cr-plus { position: absolute; right: 24px; bottom: 24px; z-index: 1; width: 56px; height: 56px; border: 1px solid #fff; background: rgba(var(--ink-rgb), 0.1); backdrop-filter: blur(4px); transition: background 0.25s, border-color 0.25s, color 0.25s; }
+#hike .cr-plus::before, #hike .cr-plus::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1px; background: currentColor; translate: -50% -50%; transition: rotate 0.6s var(--ease); }
+#hike .cr-plus::after { rotate: 90deg; }
+#hike .cr-card:hover .cr-plus, #hike .cr-card:focus-visible .cr-plus { background: var(--hot); border-color: var(--hot); color: var(--ink); }
+#hike .cr-card:hover .cr-plus::before { rotate: 180deg; }
+#hike .cr-card:hover .cr-plus::after { rotate: 270deg; }
+
+/* the box beside it */
+#hike .cr-info { width: var(--info); display: flex; flex-direction: column; gap: 18px; padding: 24px; border-left: 1px solid var(--rule); }
+#hike .cr-kind { font-size: 13px; text-transform: uppercase; color: var(--accent-text); margin: 0; }
+#hike .cr-summary { margin: 0; font-size: clamp(15px, 1.15vw, 20px); line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
+#hike .cr-info ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+#hike .cr-info li { font-size: 13px; padding: 5px 10px; border: 1px solid var(--rule); }
+#hike .cr-links { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+
+/* arrows and the way to everything */
+#hike .cr-controls { display: flex; gap: 10px; padding: 0 calc(20px + var(--side)); }
+#hike .cr-arrow { position: relative; width: 38px; height: 38px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--ink); transition: background 0.6s var(--ease), color 0.6s var(--ease), opacity 0.3s; }
+#hike .cr-arrow span { display: block; transition: transform 0.6s var(--ease); }
+#hike .cr-arrow span::after { content: attr(data-text); position: absolute; right: 100%; margin-right: 16px; }
+#hike .cr-arrow:hover:not(:disabled) { background: var(--ink); color: #fff; }
+#hike .cr-arrow:hover:not(:disabled) span { transform: translateX(calc(100% + 16px)); }
+#hike .cr-arrow:disabled { opacity: 0.28; cursor: default !important; }
+#hike .cr-all { min-width: 280px; }
+
+@media (max-width: 760px) {
+  #hike .cr-window { position: static; height: auto; padding: 80px 0 40px; }
+  #hike .cr-track { width: auto; flex-direction: column; }
+  #hike .cr-item { flex-direction: column; border: 0; border-bottom: 1px solid var(--rule); }
+  #hike .cr-card { height: auto; width: 100%; aspect-ratio: var(--r, 1.7); }
+  #hike .cr-name { font-size: 1.1rem; left: 16px; right: 68px; bottom: 10px; height: 44px; }
+  #hike .cr-plus { width: 44px; height: 44px; right: 14px; bottom: 10px; }
+  #hike .cr-info { width: auto; border: 0; padding-bottom: 24px; }
+  #hike .cr-arrow { display: none; }
+  #hike .cr-all { width: 100%; }
+}

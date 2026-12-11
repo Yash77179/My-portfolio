@@ -1,0 +1,82 @@
+#hike .st { position: relative; height: 230vh; background: var(--ink); color: var(--hot); }
+#hike .st-stage { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+#hike .st-text { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; padding: 72px 20px 28px; border-right: 1px solid rgba(var(--hot-rgb), 0.38); }
+#hike .st .cs-wipe { font-size: clamp(3rem, 7.4vw, 7.6rem); line-height: 0.98; }
+#hike .st .cs-label { margin-bottom: var(--gap-m) !important; }
+
+/* the rows are a schedule: number, area, tools */
+#hike .st-rows { margin: 0; color: #cfcac2; font-size: 0.95rem; }
+#hike .st-rows > div { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(var(--hot-rgb), 0.38); transition: padding 0.45s cubic-bezier(0.7, 0, 0.2, 1), color 0.3s; }
+#hike .st-rows > div::before { content: ''; position: absolute; inset: 0 -20px; background: var(--hot); z-index: 0; transform: scaleX(0); transform-origin: left; transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+#hike .st-rows > div > * { position: relative; z-index: 1; }
+#hike .st-rows > div.on { padding-left: 14px; color: var(--ink); }
+#hike .st-rows > div.on::before { transform: scaleX(1); }
+#hike .st-rows dt { color: var(--hot); font-weight: 500; transition: color 0.3s; }
+#hike .st-rows > div.on dt { color: var(--ink); }
+#hike .st-rows dt i { font-style: normal; font-size: 11px; margin-right: 12px; opacity: 0.7; }
+#hike .st-rows dd { margin: 0; line-height: 1.4; }
+
+/* the drawing */
+#hike .st-plan { position: relative; overflow: hidden; }
+#hike .st-plan .cs-cross { position: absolute; inset: 0; border: 0; min-height: 0; --x: 62%; --y: 28%; }
+#hike .st-plan .cs-cross::before, #hike .st-plan .cs-cross::after { background: rgba(var(--hot-rgb), 0.25); }
+#hike .st-plan .cs-cross span { color: var(--hot); opacity: 0.8; }
+#hike .st-iso { position: absolute; inset: 0 250px 0 0; display: grid; place-items: center; perspective: 1500px; }
+#hike .st-model { position: relative; width: min(30vw, 400px); aspect-ratio: 4 / 3; transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(-80deg); }
+
+/* a slab: a face with a grid and corner marks, and a second edge behind it so it has thickness */
+#hike .st-floor { position: absolute; inset: 0; transform-style: preserve-3d; border: 1.5px solid var(--hot); background:
+  linear-gradient(var(--hot), var(--hot)) 6px 6px / 14px 1.5px no-repeat, linear-gradient(var(--hot), var(--hot)) 6px 6px / 1.5px 14px no-repeat,
+  linear-gradient(var(--hot), var(--hot)) calc(100% - 6px) calc(100% - 6px) / 14px 1.5px no-repeat, linear-gradient(var(--hot), var(--hot)) calc(100% - 6px) calc(100% - 6px) / 1.5px 14px no-repeat,
+  repeating-linear-gradient(90deg, rgba(var(--hot-rgb), 0.4) 0 1px, transparent 1px 12.5%), repeating-linear-gradient(rgba(var(--hot-rgb), 0.4) 0 1px, transparent 1px 25%), rgba(var(--ink-rgb), 0.55);
+  translate: 0 0 0; transition: translate 0.55s cubic-bezier(0.2, 1.3, 0.4, 1), opacity 0.4s, background-color 0.4s, box-shadow 0.4s; cursor: pointer; }
+#hike .st-floor::before { content: ''; position: absolute; inset: -1.5px; border: 1.5px solid rgba(var(--hot-rgb), 0.55); transform: translateZ(-7px); }
+#hike .st-floor::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(var(--hot-rgb), 0.55) 50%, transparent 65%) -150% 0 / 250% 100% no-repeat; opacity: 0; pointer-events: none; }
+#hike .st-plan.has-on .st-floor:not(.on) { opacity: 0.3; }
+#hike .st-floor.on { translate: 0 0 46px; background-color: rgba(var(--hot-rgb), 0.3); box-shadow: 0 0 40px rgba(var(--hot-rgb), 0.55); }
+#hike .st-floor.on::after { opacity: 1; animation: st-sweep 1.1s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
+@keyframes st-sweep { to { background-position: 150% 0; } }
+#hike .st-pin { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; }
+/* a dimension line along the long edge, with end ticks */
+#hike .st-floor u { position: absolute; left: 0; right: 0; top: calc(100% + 14px); height: 1px; background: var(--hot); opacity: 0.8; text-decoration: none; }
+#hike .st-floor u::before, #hike .st-floor u::after { content: ''; position: absolute; top: -5px; width: 1px; height: 11px; background: var(--hot); }
+#hike .st-floor u::before { left: 0; }
+#hike .st-floor u::after { right: 0; }
+
+/* callouts: always upright, tied to their slab by a leader line */
+#hike .st-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#hike .st-lines path { fill: none; stroke: var(--hot); stroke-width: 1; opacity: 0.55; transition: opacity 0.3s, stroke-width 0.3s; }
+#hike .st-lines circle { fill: var(--ink); stroke: var(--hot); stroke-width: 1.5; transition: fill 0.3s; }
+#hike .st-lines g.on path { opacity: 1; stroke-width: 1.8; }
+#hike .st-lines g.on circle { fill: var(--hot); }
+#hike .st-plan.has-on .st-lines g:not(.on) { opacity: 0.25; }
+#hike .st-call { position: absolute; left: 0; top: 0; width: 230px; transition: opacity 0.4s; cursor: pointer; will-change: transform; }
+#hike .st-call p { margin: 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--hot); background: var(--ink); font-size: 1.05rem; letter-spacing: -0.03em; transition: background 0.3s, color 0.3s; }
+#hike .st-call p i { font-style: normal; font-size: 11px; opacity: 0.7; }
+#hike .st-call.on p { background: var(--hot); color: var(--ink); }
+#hike .st-plan.has-on .st-call:not(.on) { opacity: 0.3; }
+#hike .st-call ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.7, 0, 0.2, 1), margin 0.5s; }
+#hike .st-call.on ul { max-height: 120px; margin-top: 6px; }
+#hike .st-call li { padding: 4px 8px; font-size: 12px; border: 1px solid var(--hot); background: var(--ink); opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1); }
+#hike .st-call.on li { opacity: 1; transform: none; transition-delay: calc(var(--n) * 0.05s + 0.1s); }
+
+/* the plan's title block */
+#hike .st-caption { position: absolute; left: 20px; bottom: 20px; width: min(300px, calc(100% - 40px)); display: grid; grid-template-columns: 64px 1fr; border: 1px solid var(--hot); background: var(--ink); font-size: 11px; text-transform: uppercase; pointer-events: none; }
+#hike .st-caption img { grid-row: 1 / 5; width: 34px; margin: 14px 15px; align-self: start; filter: drop-shadow(0 0 1px #000); }
+#hike .st-caption p { grid-column: 2; margin: 0; display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-left: 1px solid var(--hot); }
+#hike .st-caption p + p { border-top: 1px solid rgba(var(--hot-rgb), 0.45); }
+#hike .st-caption p span { opacity: 0.7; }
+#hike .st-caption p b { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 760px) {
+  #hike .st-iso { inset: 0; }
+  #hike .st-call, #hike .st-lines { display: none; }
+  #hike .st-stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  #hike .st-text { border: 0; padding-top: 74px; gap: 16px; }
+  #hike .st-rows { font-size: 0.8rem; }
+  #hike .st-rows > div { grid-template-columns: 112px 1fr; padding: 7px 0; }
+  #hike .st-model { width: 56vw; }
+  #hike .st-caption { width: 200px; left: 12px; bottom: 12px; grid-template-columns: 52px 1fr; }
+  #hike .st-caption img { margin: 10px; width: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { #hike .st { height: auto; } #hike .st-stage { position: static; min-height: 100vh; } }

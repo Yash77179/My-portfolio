@@ -1,0 +1,149 @@
+/* Home page after the opening: off-white paper, near-black ink, one coral accent, thin rules. */
+#hike { --gap-s: 16px; --gap-m: 40px; --gap-l: 72px; --rule: rgba(var(--ink-rgb), 0.22); background: var(--paper); color: var(--ink); }
+#hike .eb h2, #hike .eb h3, #hike .eb-menu button, #hike .eb-menu a { font-family: 'Inter Tight', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: -0.045em; }
+#hike .eb h2 { font-size: clamp(2.4rem, 5.2vw, 4.8rem); line-height: 1; margin: 0; }
+#hike .eb h3 { margin: 0; line-height: 1.05; }
+#hike .eb p { margin: 0; }
+#hike .eb section, #hike .eb footer { position: relative; }
+
+/* header */
+#hike .top { position: fixed; z-index: 20; inset: 14px 20px auto auto; display: flex; gap: 8px; padding: 0; mix-blend-mode: normal; transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1); }
+#hike .top .xb { min-width: 150px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55); }
+#hike .brand { position: fixed; top: 16px; left: 20px; z-index: 20; padding: 0; line-height: 0; transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1); }
+#hike .brand img { height: 34px; width: auto; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.7)); }
+#hike .top.away, #hike .top.away ~ .brand { transform: translateY(-200%); }
+
+/* menu */
+#hike .eb-menu { position: fixed; inset: 0; z-index: 34; }
+#hike .eb-menu .veil { position: absolute; inset: 0; background: rgba(var(--ink-rgb), 0.55); backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding-right: min(440px, 100%); }
+#hike .eb-menu .veil img { width: min(78%, 760px); max-height: 70vh; object-fit: contain; animation: eb-peek 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes eb-peek { from { opacity: 0; transform: translateX(60px) scale(0.92) rotate(3deg); } }
+#hike .eb-menu .flash { position: absolute; top: 8px; right: 8px; bottom: 8px; width: min(420px, calc(100% - 16px)); background: var(--hot); }
+#hike .eb-menu .sheet { position: absolute; top: 8px; right: 8px; bottom: 8px; width: min(420px, calc(100% - 16px)); display: flex; flex-direction: column; background: #fff; color: var(--ink); overflow: hidden auto; }
+#hike .eb-menu .head { display: flex; justify-content: space-between; align-items: center; padding: 16px; }
+#hike .eb-menu .head img { height: 30px; filter: drop-shadow(0 0 1px #000); }
+#hike .eb-menu .x { position: relative; width: 36px; height: 36px; border: 1px solid var(--rule); transition: background 0.3s, color 0.3s, rotate 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+#hike .eb-menu .x i { position: absolute; left: 9px; right: 9px; top: 50%; height: 1.5px; background: currentColor; rotate: 45deg; }
+#hike .eb-menu .x i + i { rotate: -45deg; }
+#hike .eb-menu .x:hover { background: var(--ink); color: #fff; rotate: 90deg; }
+#hike .eb-menu ul { list-style: none; margin: auto 0; padding: 20px 0; }
+#hike .eb-menu .row { position: relative; margin-inline: 16px; }
+#hike .eb-menu .rule { display: block; height: 1px; background: var(--rule); transform-origin: left; }
+#hike .eb-menu .row > button { position: relative; display: block; width: 100%; padding: 10px 0; text-align: left; overflow: hidden; isolation: isolate; font-size: 2rem; transition: color 0.35s; }
+#hike .eb-menu .row > button:hover, #hike .eb-menu .row > button:focus-visible { color: var(--accent-text); }
+#hike .eb-menu .row > button > span { display: flex; align-items: baseline; gap: 12px; transform-origin: left; }
+#hike .eb-menu .row em { font-style: normal; font-family: 'Inter Tight', Arial, sans-serif; font-size: 11px; width: 18px; color: var(--accent-text); letter-spacing: 0; }
+#hike .eb-menu .row b { margin-left: auto; font-weight: 400; opacity: 0.35; transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1), opacity 0.3s; }
+#hike .eb-menu .row > button:hover b { opacity: 1; transform: translateX(-6px); }
+#hike .eb-menu .row b.open { transform: rotate(45deg); opacity: 1; }
+#hike .eb-menu .sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+#hike .eb-menu .sub.open { grid-template-rows: 1fr; }
+#hike .eb-menu .sub > div { overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; }
+#hike .eb-menu .sub button { padding: 6px 0 6px 30px; font-size: 1.05rem; transition: padding 0.3s, color 0.3s; }
+#hike .eb-menu .sub button:last-child { margin-bottom: 14px; }
+#hike .eb-menu .sub button:hover { color: var(--accent-text); padding-left: 40px; }
+#hike .eb-menu .foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); margin: 0 16px; }
+#hike .eb-menu .foot > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 0; }
+#hike .eb-menu .foot > div + div { border-left: 1px solid var(--rule); padding-left: 14px; }
+#hike .eb-menu .foot a, #hike .eb-menu .foot button { font-size: 13px; letter-spacing: 0; padding: 0; }
+#hike .eb-menu .foot a:hover, #hike .eb-menu .foot button:hover { color: var(--accent-text); }
+
+/* bordered link button */
+#hike .eb-btn { display: inline-flex; justify-content: space-between; align-items: center; gap: 40px; min-width: 150px; padding: 9px 12px; border: 1px solid currentColor; font: 500 12px 'Inter Tight', Arial, sans-serif; transition: background 0.3s, color 0.3s; }
+#hike .eb-btn:hover { background: var(--ink); color: #fff; }
+
+/* about */
+#hike .eb-about { display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); }
+#hike .eb-about .portrait { border-right: 1px solid var(--rule); min-height: 90vh; position: relative; }
+#hike .eb-about .portrait .hanging { height: 100%; min-height: 70vh; }
+#hike .eb-about .story-col { display: flex; flex-direction: column; }
+#hike .eb-about .lead { padding: var(--gap-l) 20px var(--gap-m); }
+#hike .eb-about .lead > p:last-child { margin-top: 28px; max-width: 46ch; font-size: 1.15rem; line-height: 1.45; }
+#hike .eb-about .cards { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--rule); }
+#hike .eb-about .cards > div { padding: 16px 20px 24px; display: flex; flex-direction: column; align-items: flex-start; }
+#hike .eb-about .cards > div + div { border-left: 1px solid var(--rule); }
+#hike .eb-about .cards .cs-label { align-self: stretch; }
+#hike .eb-about .cards p:not(.cs-label) { line-height: 1.45; margin-bottom: 26px; }
+#hike .eb-about .cards .eb-btn { margin-top: auto; }
+
+/* stack: dark, with a model that turns and comes apart */
+
+/* numbered rows that stack */
+
+/* growing photograph */
+
+/* projects keep their sideways scroll, in the same language */
+#hike .projects, #hike .projects .panel.story { background: var(--paper); color: var(--ink); }
+#hike .projects .panel.opener { background: var(--ink); color: var(--hot); display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 90px 20px 30px; }
+#hike .projects .opener h2 { font: 500 clamp(3.4rem, 8vw, 8rem)/1 'Inter Tight', Arial, sans-serif; letter-spacing: -0.045em; text-transform: none; margin: 0; }
+#hike .projects .opener .hint { position: static; align-self: flex-end; margin: 0; }
+#hike .projects .title, #hike .projects .title span { font-family: 'Inter Tight', Arial, sans-serif; font-weight: 500; text-transform: none; font-style: normal; letter-spacing: -0.045em; }
+#hike .projects .title .flow { font-family: 'Inter Tight', Arial, sans-serif; color: var(--hot); font-size: 0.3em; letter-spacing: 0; margin: 0 0 0.5em; text-transform: uppercase; }
+#hike .projects .under { border: 1px solid var(--ink); padding: 9px 22px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+#hike .projects .under:hover { background: var(--ink); color: #fff; }
+#hike .projects .panel { border-right: 1px solid var(--rule); }
+
+/* journey: heading on the left, the three studies on the right */
+#hike .eb-trail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); background: var(--paper); border-block: 1px solid var(--rule); }
+#hike .eb-trail .aside { display: flex; flex-direction: column; border-right: 1px solid var(--rule); }
+#hike .eb-trail .aside > div:first-child { padding: var(--gap-l) 20px var(--gap-m); }
+#hike .eb-trail .aside h2 { margin-top: 30px; }
+#hike .eb-trail .aside .cs-cross { flex: 1; border-left: 0; border-top: 1px solid var(--rule); --y: 50%; }
+#hike .eb-trail .aside .cs-cross::before, #hike .eb-trail .aside .cs-cross::after { background: var(--rule); }
+#hike .eb-trail ol { list-style: none; margin: 0; padding: 0; }
+#hike .eb-trail li { display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 28px 20px; transition: background 0.45s, color 0.45s; }
+#hike .eb-trail li + li { border-top: 1px solid var(--rule); }
+#hike .eb-trail li:hover { background: var(--ink); color: var(--hot); }
+#hike .eb-trail li > div { display: flex; flex-direction: column; gap: 12px; }
+#hike .eb-trail b { font-weight: 500; font-size: clamp(2.4rem, 4.4vw, 4.2rem); letter-spacing: -0.055em; line-height: 0.9; }
+#hike .eb-trail h3 { font-size: clamp(1.3rem, 2vw, 1.8rem); }
+#hike .eb-trail p { line-height: 1.5; max-width: 40ch; }
+
+/* certificates */
+#hike .eb-certs { background: var(--paper); }
+#hike .eb-certs .head { padding: var(--gap-l) 20px var(--gap-m); }
+#hike .eb-certs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--rule); }
+#hike .eb-certs li { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 16px 20px 24px; }
+#hike .eb-certs li + li { border-left: 1px solid var(--rule); }
+#hike .eb-certs li img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+#hike .eb-certs li a:first-of-type:hover img { transform: translateY(-8px); }
+#hike .eb-certs h3 { font-size: 1.4rem; }
+#hike .eb-certs li p { font-size: 13px; opacity: 0.75; }
+#hike .eb-certs .eb-btn { margin-top: auto; }
+
+/* closing call, then the footer */
+#hike .eb-call { display: grid; grid-template-columns: 1fr 2fr; background: var(--ink); color: #fff; }
+#hike .eb-call > p { padding: var(--gap-l) 20px; border-right: 1px solid rgba(255, 255, 255, 0.25); max-width: 36ch; line-height: 1.45; }
+#hike .eb-call > div { padding: var(--gap-l) 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
+#hike .eb-call .eb-btn:hover { background: var(--hot); color: var(--ink); border-color: var(--hot); }
+#hike .eb footer { background: var(--hot); color: var(--ink); padding: 0; }
+#hike .eb footer .blocks { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(var(--ink-rgb), 0.4); }
+#hike .eb footer .blocks > div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 20px 24px; font-size: 13px; }
+#hike .eb footer .blocks > div + div { border-left: 1px solid rgba(var(--ink-rgb), 0.4); }
+#hike .eb footer .cs-label { align-self: stretch; margin-bottom: 40px !important; }
+#hike .eb footer .mark { text-transform: uppercase; font-size: 14.5vw; font-weight: 700; letter-spacing: -0.07em; line-height: 0.95; text-align: center; white-space: nowrap; padding: 0.1em 0 0.14em; border-bottom: 1px solid rgba(var(--ink-rgb), 0.4); }
+#hike .eb footer .legal { display: flex; justify-content: space-between; padding: 14px 20px; font-size: 11px; text-transform: uppercase; }
+
+@media (max-width: 760px) {
+  #hike .top { gap: 5px; right: 12px; }
+  #hike .brand { left: 12px; }
+  #hike .eb-trail { grid-template-columns: 1fr; }
+  #hike .eb-trail .aside { border: 0; border-bottom: 1px solid var(--rule); }
+  #hike .eb-trail .aside .cs-cross { display: none; }
+  #hike .top .xm { width: 96px; }
+  #hike .top .xb { min-width: 116px; }
+  #hike .xm-icon { width: 42px; }
+  #hike .xm-icon i { left: 11px; }
+  #hike .eb-about .portrait { border: 0; min-height: 70vh; }
+  #hike .eb-about .story-col { order: -1; }
+  #hike .eb-certs li + li, #hike .eb footer .blocks > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  #hike .eb-call > p { padding: 70px 20px 0; border: 0; }
+  #hike .eb-call > div { padding: 30px 20px 70px; }
+}
+
+#hike .eb-certs { border-top: 1px solid var(--rule); margin-top: -1px; }
+
+@media (max-width: 760px) {
+  #hike .eb-about .cards { grid-template-columns: 1fr; }
+  #hike .eb-about .cards > div + div { border-left: 0; border-top: 1px solid var(--rule); }
+}

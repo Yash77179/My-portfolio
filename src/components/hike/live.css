@@ -1,0 +1,68 @@
+/* Live mode: a full-screen call in the site's own look. Off-white, thin rules, one ink circle that says who has the floor. */
+#hike .lv { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; background: var(--paper); color: var(--ink); text-align: center; animation: lv-in 0.5s cubic-bezier(0.7, 0, 0.2, 1) both; overflow: hidden; }
+@keyframes lv-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+#hike .lv-line { position: absolute; background: rgba(var(--ink-rgb), 0.18); pointer-events: none; }
+#hike .lv-line.a { left: 24%; top: 0; bottom: 0; width: 1px; }
+#hike .lv-line.b { left: 76%; top: 0; bottom: 0; width: 1px; }
+
+#hike .lv header { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; width: 100%; padding: 16px 20px; text-align: left; border-bottom: 1px solid rgba(var(--ink-rgb), 0.2); }
+#hike .lv .name { margin: 0; font-size: 11px; text-transform: uppercase; }
+#hike .lv .time { margin: 6px 0 0; display: flex; align-items: center; gap: 8px; font-size: 1.1rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#hike .lv .time i { width: 7px; height: 7px; background: #ff3b30; animation: lv-blink 1.4s steps(1) infinite; }
+@keyframes lv-blink { 50% { opacity: 0.2; } }
+#hike .lv .x { position: relative; width: 38px; height: 38px; border: 1px solid var(--ink); transition: background 0.4s cubic-bezier(0.7, 0, 0.2, 1), color 0.4s; }
+#hike .lv .x i { position: absolute; left: 10px; right: 10px; top: 50%; height: 1.5px; background: currentColor; rotate: 45deg; }
+#hike .lv .x i + i { rotate: -45deg; }
+#hike .lv .x:hover { background: var(--ink); color: var(--paper); }
+
+#hike .lv .stage { position: relative; z-index: 2; flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; min-height: 0; }
+
+/* the circle: solid ink with hairline rings that move with the conversation */
+#hike .lv .orb { position: relative; width: min(17rem, 52vw); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; transition: scale 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s; }
+#hike .lv .orb:active { scale: 0.96; }
+#hike .lv .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--ink); opacity: 0; }
+#hike .lv[data-state='listening'] .ring { animation: lv-ring 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+#hike .lv[data-state='speaking'] .ring { animation: lv-ring 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+#hike .lv .r2 { animation-delay: 33%; }
+#hike .lv[data-state='listening'] .r2 { animation-delay: 1.2s; }
+#hike .lv[data-state='listening'] .r3 { animation-delay: 2.4s; }
+#hike .lv[data-state='speaking'] .r2 { animation-delay: 0.6s; }
+#hike .lv[data-state='speaking'] .r3 { animation-delay: 1.2s; }
+@keyframes lv-ring { 0% { scale: 0.8; opacity: 0.7; } 100% { scale: 1.5; opacity: 0; } }
+#hike .lv .core { width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); transition: scale 0.5s, background 0.4s; }
+#hike .lv[data-state='listening'] .core { animation: lv-breathe 3.6s ease-in-out infinite; }
+#hike .lv[data-state='speaking'] .core { animation: lv-speak 0.8s ease-in-out infinite; }
+#hike .lv[data-state='thinking'] .core { background: transparent; border: 1.5px dashed var(--ink); animation: lv-spin 3s linear infinite; }
+@keyframes lv-breathe { 50% { scale: 1.06; } }
+@keyframes lv-speak { 0%, 100% { scale: 1; } 50% { scale: 1.14; } }
+@keyframes lv-spin { to { rotate: 360deg; } }
+#hike .lv[data-state='muted'] .orb, #hike .lv[data-state='blocked'] .orb { opacity: 0.35; }
+
+#hike .lv h2 { margin: 36px 0 0; font: 500 clamp(2rem, 4.6vw, 3.4rem)/1 'Inter Tight', Arial, sans-serif; letter-spacing: -0.05em; text-transform: none; animation: lv-text 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes lv-text { from { opacity: 0; transform: translateY(10px); } }
+#hike .lv .hint { margin: 10px 0 0; font-size: 14px; opacity: 0.65; }
+
+/* what you said, and what it is saying, word by word */
+#hike .lv .captions { margin-top: 24px; width: min(40rem, 100%); min-height: 8rem; display: flex; flex-direction: column; gap: 10px; }
+#hike .lv .heard { margin: 0; font-size: 1.1rem; line-height: 1.4; opacity: 0.75; }
+#hike .lv .read { margin: 0; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.5; letter-spacing: -0.015em; max-height: 9.5rem; overflow: hidden; mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+#hike .lv .read span { opacity: 0.3; transition: opacity 0.25s; }
+#hike .lv .read .said { opacity: 1; }
+#hike .lv .read .now { opacity: 1; background: var(--hot); }
+
+#hike .lv .controls { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 0 0 max(2rem, env(safe-area-inset-bottom)); }
+#hike .lv .round { position: relative; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--ink); transition: background 0.4s cubic-bezier(0.7, 0, 0.2, 1), color 0.4s; }
+#hike .lv .round:hover, #hike .lv .round.on { background: var(--ink); color: var(--paper); }
+#hike .lv .mic { width: 10px; height: 18px; border: 1.5px solid currentColor; border-radius: 8px; position: relative; }
+#hike .lv .mic::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 6px; background: currentColor; translate: -50% 3px; }
+#hike .lv .round u { position: absolute; width: 28px; height: 1.5px; background: #ff3b30; rotate: -45deg; }
+#hike .lv .end { display: inline-flex; align-items: stretch; height: 52px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font: 500 13px 'Inter Tight', Arial, sans-serif; transition: background 0.4s cubic-bezier(0.7, 0, 0.2, 1), color 0.4s; }
+#hike .lv .end span, #hike .lv .end i { display: flex; align-items: center; padding: 0 18px; font-style: normal; }
+#hike .lv .end i { border-left: 1px solid rgba(255, 255, 255, 0.4); background: #ff3b30; }
+#hike .lv .end:hover { background: #fff; color: var(--ink); }
+
+@media (max-width: 760px) {
+  #hike .lv .orb { width: min(13rem, 56vw); }
+  #hike .lv .captions { min-height: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) { #hike .lv, #hike .lv * { animation: none !important; } }

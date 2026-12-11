@@ -1,7 +1,7 @@
 // src/components/Lanyard.jsx
 /* eslint-disable react/no-unknown-property */
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas, extend, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
@@ -35,6 +35,8 @@ export default function Lanyard({ position = [0, 0, 30], gravity = [0, -40, 0], 
         onCreated={({ gl }) => gl.setClearColor(new Color(0x000000), transparent ? 0 : 1)}
         frameloop={inView ? "always" : "demand"}
       >
+        {/* keeps model loading inside the canvas, so React never tears the canvas down while waiting */}
+        <Suspense fallback={null}>
         <ambientLight intensity={Math.PI} />
         <Physics gravity={gravity} timeStep={isMobile ? 1 / 30 : 1 / 60} paused={isLoading || !inView}>
           <Band isMobile={isMobile} />
@@ -69,6 +71,7 @@ export default function Lanyard({ position = [0, 0, 30], gravity = [0, -40, 0], 
             scale={[100, 10, 1]}
           />
         </Environment>
+        </Suspense>
       </Canvas>
     </div>
   );

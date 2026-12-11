@@ -1,0 +1,49 @@
+/* Buttons: rolling label, passing arrow, colour change. One easing for all of it. */
+#hike { --ease: cubic-bezier(0.7, 0, 0.2, 1); }
+#hike .xb { display: inline-flex; align-items: stretch; min-width: 170px; height: 38px; padding: 0; border: 1px solid currentColor; font: 500 12px 'Inter Tight', Arial, sans-serif; letter-spacing: 0; text-transform: none; text-align: left; transition: background 0.6s var(--ease), color 0.6s var(--ease), border-color 0.6s var(--ease); }
+#hike .xb-text, #hike .xb-icon { position: relative; display: flex; align-items: center; overflow: hidden; }
+#hike .xb-text { flex: 1; padding: 0 12px; }
+#hike .xb-icon { width: 38px; justify-content: center; border-left: 1px solid currentColor; transition: background 0.6s var(--ease), color 0.6s var(--ease); }
+#hike .xb-text > span, #hike .xb-icon > span { display: block; white-space: nowrap; transition: transform 0.6s var(--ease); }
+#hike .xb-text > span::after { content: attr(data-text); position: absolute; left: 0; bottom: 100%; margin-bottom: 14px; }
+#hike .xb-icon > span::after { content: attr(data-text); position: absolute; right: 100%; margin-right: 14px; }
+#hike .xb:hover .xb-text > span, #hike .xb:focus-visible .xb-text > span { transform: translateY(calc(100% + 14px)); }
+#hike .xb:hover .xb-icon > span, #hike .xb:focus-visible .xb-icon > span { transform: translateX(calc(100% + 14px)); }
+
+#hike .xb-line:hover, #hike .xb-line:focus-visible { background: var(--ink); border-color: var(--ink); color: #fff; }
+#hike .xb-light:hover, #hike .xb-light:focus-visible { background: #fff; border-color: #fff; color: var(--ink); }
+#hike .xb-solid { background: var(--ink); border-color: var(--ink); color: #fff; }
+#hike .xb-solid:hover .xb-icon, #hike .xb-solid:focus-visible .xb-icon { background: var(--hot); color: var(--ink); }
+#hike .xb-white { background: #fff; border-color: #fff; color: var(--ink); }
+#hike .xb-white:hover .xb-icon, #hike .xb-white:focus-visible .xb-icon { background: var(--hot); }
+
+/* header menu button */
+#hike .top .xm { display: flex; align-items: stretch; width: 160px; height: 38px; padding: 0; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: 500 12px 'Inter Tight', Arial, sans-serif; }
+#hike .xm-text { flex: 1; display: flex; align-items: center; padding: 0 12px; transition: background 0.5s var(--ease); }
+#hike .xm-icon { position: relative; width: 50px; border-left: 1px solid var(--ink); overflow: hidden; transition: background 0.5s var(--ease), color 0.5s var(--ease); }
+#hike .xm-icon i { position: absolute; left: 15px; width: 20px; height: 1px; background: currentColor; top: 15px; }
+#hike .xm-icon i + i { top: 21px; }
+#hike .xm-icon i::after { content: ''; position: absolute; right: calc(100% + 30px); top: 0; width: 20px; height: 1px; background: currentColor; }
+#hike .xm:hover .xm-text, #hike .xm:focus-visible .xm-text { background: var(--hot); }
+#hike .xm:hover .xm-icon, #hike .xm:focus-visible .xm-icon { background: var(--ink); color: #fff; }
+#hike .xm:hover .xm-icon i, #hike .xm:focus-visible .xm-icon i { animation: xm-load 0.8s var(--ease) both; }
+#hike .xm:hover .xm-icon i + i { animation-delay: 0.1s; }
+@keyframes xm-load { from { transform: translateX(0); } to { transform: translateX(50px); } }
+
+/* plain text links get a line that draws in from the left and leaves to the right */
+#hike .eb footer .blocks button, #hike .eb footer .blocks a, #hike .eb footer .legal button, #hike .eb-menu .foot a, #hike .eb-menu .foot button, #hike .x-talk .address {
+  background: linear-gradient(currentColor, currentColor) right bottom / 0 1.5px no-repeat; transition: background-size 0.35s var(--ease); }
+#hike .eb footer .blocks button:hover, #hike .eb footer .blocks a:hover, #hike .eb footer .legal button:hover, #hike .eb-menu .foot a:hover, #hike .eb-menu .foot button:hover, #hike .x-talk .address:hover {
+  background-position: left bottom; background-size: 100% 1.5px; }
+
+/* square chips fill from below */
+#hike .x-ask .chips button, #hike .x-talk .chips button, #hike .pj-filters button { background-image: linear-gradient(var(--hot), var(--hot)); background-repeat: no-repeat; background-position: bottom; background-size: 100% 0; transition: background-size 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease); }
+#hike .x-ask .chips button { background-image: linear-gradient(var(--ink), var(--ink)); }
+#hike .x-ask .chips button:hover, #hike .x-talk .chips button:hover, #hike .pj-filters button:hover { background-size: 100% 100%; }
+#hike .x-talk .chips button:hover { color: var(--ink); border-color: var(--hot); }
+
+/* small buttons, for actions on a row */
+#hike .xb.xb-sm { height: 32px; min-width: 0; font-size: 11px; text-transform: uppercase; }
+#hike .xb.xb-sm .xb-text { padding: 0 12px; }
+#hike .xb.xb-sm .xb-icon { width: 32px; font-size: 10px; }
+#hike .xb:disabled { opacity: 0.35; pointer-events: none; }

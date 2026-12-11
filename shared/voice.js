@@ -1,0 +1,64 @@
+// The assistant's voice: Speechify's natural text-to-speech (the same service and model CareerBridge's Bridge uses),
+// streamed so the audio starts playing while it is still being made. The key never leaves the server.
+
+const SPEECHIFY = 'https://api.sws.speechify.com/v1'
+const MAX_CHARS = 600
+const LOCALE = 'en-US'
+const hits = new Map()
+let voice = null // { id, at }
+
+function limited(ip) {
+  const now = Date.now()
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 60_000)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 500) for (const [key, list] of hits) if (!list.some((t) => now - t < 60_000)) hits.delete(key)
+  return recent.length > 20
+}
+
+// the first-ranked staff-pick voice for this model and language, unless one is named in SPEECHIFY_VOICE
+async function pickVoice(env, model) {
+  if (env.SPEECHIFY_VOICE) return env.SPEECHIFY_VOICE
+  if (voice && Date.now() - voice.at < 86_400_000) return voice.id
+  let cursor
+  let best = null
+  for (let page = 0; page < 8; page++) {
+    const url = `${SPEECHIFY}/voices?limit=200${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`
+    const response = await fetch(url, { headers: { authorization: `Bearer ${env.SPEECHIFY_API_KEY}` }, signal: AbortSignal.timeout(12_000) })
+    if (!response.ok) throw new Error(`voice list returned ${response.status}`)
+    const data = await response.json()
+    const list = Array.isArray(data) ? data : data.voices || []
+    for (const v of list) {
+      const speaks = (v.models || []).some((m) => m.name === model && (m.languages || []).some((l) => l.locale === LOCALE))
+      const rank = Number.isInteger(v.staff_pick_rank) ? v.staff_pick_rank : 10_000
+      if (speaks && (!best || rank < best.rank)) best = { id: v.id, rank }
+    }
+    cursor = data.next_cursor
+    if (Array.isArray(data) || !data.has_more || !cursor) break
+  }
+  if (!best) throw new Error('no voice found for this model')
+  voice = { id: best.id, at: Date.now() }
+  return best.id
+}
+
+// returns { status, error } or { status: 200, audio: <web ReadableStream> }
+export async function speak({ text, ip = 'unknown', env = {} }) {
+  if (!env.SPEECHIFY_API_KEY) return { status: 503, error: 'No voice is configured.' }
+  if (typeof text !== 'string' || !text.trim()) return { status: 400, error: 'Nothing to say.' }
+  if (limited(ip)) return { status: 429, error: 'Too many voice requests. Give it a minute.' }
+  const model = env.SPEECHIFY_MODEL || 'simba-3.5'
+  try {
+    const voiceId = await pickVoice(env, model)
+    const response = await fetch(`${SPEECHIFY}/audio/stream`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${env.SPEECHIFY_API_KEY}`, 'content-type': 'application/json', accept: 'audio/mpeg' },
+      body: JSON.stringify({ input: text.trim().slice(0, MAX_CHARS), voice_id: voiceId, model, language: LOCALE }),
+      signal: AbortSignal.timeout(8_000), // only for the first byte; the stream itself is not cut
+    })
+    if (!response.ok || !response.body) return { status: 502, error: `The voice service returned ${response.status}.` }
+    return { status: 200, audio: response.body }
+  } catch (error) {
+    console.error('voice:', error.message)
+    return { status: 502, error: 'The voice service is not answering.' }
+  }
+}

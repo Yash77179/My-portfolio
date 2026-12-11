@@ -1,0 +1,66 @@
+/* Toolbox: a ruled index in ink and one loud colour. Cells meet each other and the guide lines. */
+/* black paper: a warm near-black sheet with a fine paper grain. Inside this section the paper and ink colours are swapped,
+   so everything written for "ink on paper" below reads as cream on black. */
+#hike .eb .tb { --paper: #121210; --ink: #efeee9; --ink-rgb: 239, 238, 233; --blk: #121210; background: #121210 url(/hike/grain.png) 0 0 / 220px; color: var(--ink); }
+#hike .tb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 56px 20px 28px; border-bottom: 1px solid rgba(var(--ink-rgb), 0.38); }
+#hike .tb-read { display: grid; grid-template-columns: auto minmax(0, 24ch); align-items: end; column-gap: 18px; }
+#hike .tb-read b { font-weight: 500; font-size: clamp(3rem, 5.4vw, 5rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--ink); font-variant-numeric: tabular-nums; }
+#hike .tb-read p { margin: 0 0 4px; font-size: 14px; line-height: 1.35; color: rgba(var(--ink-rgb), 0.7); }
+
+/* the key: the projects, which also act as a filter */
+#hike .tb-key { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); background: var(--paper); border-bottom: 1px solid rgba(var(--ink-rgb), 0.38); }
+#hike .tb-key li { background: var(--paper); min-width: 0; border-left: 1px solid rgba(var(--ink-rgb), 0.38); }
+#hike .tb-key li:first-child { border-left: 0; }
+#hike .tb-key button { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 16px 18px; text-align: left; color: var(--ink); font-size: 14px; letter-spacing: -0.02em; transition: background 0.25s, color 0.25s; }
+#hike .tb-key .n { font-size: 11px; opacity: 0.7; font-variant-numeric: tabular-nums; }
+#hike .tb-key button.on { background: var(--ink); color: var(--paper); }
+
+/* the field: plain ink; the bricks are the picture */
+#hike .tb-field { position: relative; height: clamp(460px, 62vh, 580px); overflow: hidden; border-bottom: 1px solid rgba(var(--ink-rgb), 0.38); }
+#hike .tb-arena { position: relative; height: 100%; }
+#hike .tb-chip { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.45em; padding: 0.5em 0.7em 0.6em; font: 500 14px/1 'Inter Tight', Arial, sans-serif; letter-spacing: -0.05em; white-space: nowrap; border: 1px solid rgba(var(--ink-rgb), 0.55); border-radius: 0; background: #121210; color: var(--ink); cursor: grab !important; touch-action: none; user-select: none; transition: opacity 0.25s, background-color 0.2s, color 0.2s, border-color 0.2s; }
+#hike .tb-chip .sq { display: flex; gap: 4px; }
+#hike .tb-chip .sq i { width: 7px; height: 7px; border: 1px solid currentColor; opacity: 0.5; }
+#hike .tb-chip .sq i.y { background: currentColor; opacity: 1; }
+/* bigger and bolder the more projects use it */
+#hike .tb-chip.t0 { font-size: 13px; text-transform: uppercase; letter-spacing: 0; }
+#hike .tb-chip.t1 { border-color: var(--ink); font-size: 19px; }
+#hike .tb-chip.t2 { border-color: var(--ink); background: rgba(var(--ink-rgb), 0.1); font-size: 28px; }
+#hike .tb-chip.t3 { border-color: var(--ink); background: var(--ink); color: var(--paper); font-size: 40px; }
+#hike .tb-chip.t4 { border-color: var(--ink); background: var(--hot); color: var(--blk); font-size: 58px; }
+#hike .tb-chip.lit { background: var(--hot); border-color: var(--hot); color: var(--blk); z-index: 3; }
+#hike .tb-chip.dim { opacity: 0.35; }
+#hike .tb-chip:focus-visible { outline: none; }
+#hike .tb-chip.held { cursor: grabbing !important; z-index: 4; }
+#hike .tb-arena:not(.live) { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 6px; padding: 20px 0; height: auto; }
+#hike .tb-arena:not(.live) .tb-chip { position: static; }
+#hike .tb-field:has(.tb-arena:not(.live)) { height: auto; }
+
+/* the shake button sits in the corner of the box */
+#hike .tb-field .tb-shake { position: absolute; right: 18px; top: 18px; z-index: 5; background: var(--paper); }
+#hike .tb-shake { display: inline-flex; align-items: stretch; height: 52px; border: 1px solid var(--ink); color: var(--ink); font: 500 13px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; transition: background 0.3s, color 0.3s; }
+#hike .tb-shake .l { display: flex; align-items: center; padding: 0 18px; }
+#hike .tb-shake .ic { width: 56px; border-left: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, 11px); grid-template-rows: repeat(2, 11px); gap: 5px; place-content: center; }
+#hike .tb-shake .ic i { background: var(--ink); }
+#hike .tb-shake:hover { background: var(--ink); color: var(--paper); }
+#hike .tb-shake:hover .ic { border-color: var(--paper); }
+#hike .tb-shake:hover .ic i { background: var(--hot); animation: tb-hop 0.9s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+#hike .tb-shake:hover .ic i:nth-child(2) { animation-delay: 0.1s; }
+#hike .tb-shake:hover .ic i:nth-child(3) { animation-delay: 0.2s; }
+#hike .tb-shake:hover .ic i:nth-child(4) { animation-delay: 0.3s; }
+@keyframes tb-hop { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-7px); } }
+#hike .tb-shake.go { animation: tb-rattle 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#hike .tb-shake.go .ic i { animation: tb-burst 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+#hike .tb-shake.go .ic i:nth-child(1) { --x: -9px; --y: -9px; } #hike .tb-shake.go .ic i:nth-child(2) { --x: 9px; --y: -11px; }
+#hike .tb-shake.go .ic i:nth-child(3) { --x: -10px; --y: 7px; } #hike .tb-shake.go .ic i:nth-child(4) { --x: 8px; --y: 9px; }
+@keyframes tb-rattle { 0%, 100% { translate: 0 0; } 12% { translate: -5px 2px; } 28% { translate: 5px -2px; } 44% { translate: -3px 1px; } 60% { translate: 3px -1px; } 78% { translate: -1px 0; } }
+@keyframes tb-burst { 0% { translate: 0 0; } 35% { translate: var(--x) var(--y); } 100% { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { #hike .tb-shake.go, #hike .tb-shake.go .ic i, #hike .tb-shake:hover .ic i { animation: none; } }
+
+@media (max-width: 900px) { #hike .tb-key { --n: 2; } #hike .tb-key li:nth-child(odd) { border-left: 0; } #hike .tb-key li:nth-child(n + 3) { border-top: 1px solid rgba(var(--ink-rgb), 0.38); } #hike .tb-key li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 760px) {
+  #hike .tb-head { flex-direction: column; align-items: flex-start; }
+  #hike .tb-field { height: 480px; }
+  #hike .tb-chip.t0 { font-size: 11px; } #hike .tb-chip.t1 { font-size: 14px; } #hike .tb-chip.t2 { font-size: 19px; } #hike .tb-chip.t3 { font-size: 26px; } #hike .tb-chip.t4 { font-size: 36px; }
+  #hike .tb-field .tb-shake { height: 44px; right: 12px; top: 12px; }
+}

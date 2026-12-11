@@ -1,0 +1,31 @@
+#hike .pj-head { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+#hike .pj-head > div:first-child { padding: 110px 20px 30px; display: flex; flex-direction: column; gap: 70px; }
+#hike .eb .pj-head h1 { font: 500 clamp(3.4rem, 8vw, 7.5rem)/1 'Inter Tight', Arial, sans-serif; letter-spacing: -0.05em; text-transform: none; margin: 0; }
+#hike .pj-head p { font-size: 1.25rem; max-width: 30ch; line-height: 1.35; }
+#hike .pj-head .cs-cross { border-color: var(--rule); }
+#hike .pj-head .cs-cross::before, #hike .pj-head .cs-cross::after { background: var(--rule); }
+#hike .pj-filters { display: flex; gap: 6px; padding: 14px 20px; border-bottom: 1px solid var(--rule); }
+#hike .pj-filters button { min-width: 44px; padding: 8px 14px; border: 1px solid var(--ink); font-size: 12px; }
+#hike .pj-filters button[aria-pressed='true'] { background-color: var(--ink); color: #fff; }
+#hike .pj-list { list-style: none; margin: 0; padding: 0; min-height: 40vh; }
+#hike .pj-row { border-bottom: 1px solid var(--rule); }
+#hike .pj-row button { display: grid; grid-template-columns: 2fr 1.6fr 200px; width: 100%; min-height: 160px; padding: 0; text-align: left; color: inherit; transition: background 0.45s var(--ease), color 0.45s var(--ease); }
+#hike .pj-row button > span { padding: 16px 20px; }
+#hike .pj-row .pj-title { display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+#hike .pj-row small { font-size: 12px; }
+#hike .pj-row b { font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.8rem); letter-spacing: -0.045em; line-height: 1; transition: transform 0.6s var(--ease); }
+#hike .pj-row .pj-meta { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; font-size: 13px; border-left: 1px solid var(--rule); }
+#hike .pj-row .pj-meta strong { display: block; font-size: 12px; text-transform: uppercase; margin-bottom: 4px; }
+#hike .pj-row .thumb { display: flex; align-items: center; justify-content: flex-end; }
+#hike .pj-row .thumb img { width: 100%; height: auto; max-height: 130px; object-fit: contain; transition: transform 0.7s var(--ease); }
+#hike .pj-row button:hover, #hike .pj-row button:focus-visible { background: var(--ink); color: var(--hot); }
+#hike .pj-row button:hover b { transform: translateX(10px); }
+#hike .pj-row button:hover .thumb img { transform: scale(1.07); }
+#hike .pj-back { padding: 40px 20px 60px; }
+
+@media (max-width: 760px) {
+  #hike .pj-head { grid-template-columns: 1fr; }
+  #hike .pj-head .cs-cross { display: none; }
+  #hike .pj-row button { grid-template-columns: 1fr 110px; }
+  #hike .pj-row .pj-meta { display: none; }
+}

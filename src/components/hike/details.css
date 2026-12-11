@@ -1,0 +1,163 @@
+/* Case study: a dark engineering grid with one hot accent, thin rules and solid blocks. */
+#hike .cs {
+  --rule: rgba(var(--hot-rgb), 0.38);
+  position: fixed; inset: 0; z-index: 35;
+  background: var(--ink); color: var(--hot);
+  font-family: 'Inter Tight', Arial, sans-serif; font-weight: 500; letter-spacing: -0.02em;
+}
+#hike .cs h1, #hike .cs h2, #hike .cs h3 { font-family: 'Inter Tight', Arial, sans-serif; font-weight: 500; text-transform: none; letter-spacing: -0.045em; line-height: 1; margin: 0; }
+#hike .cs p { margin: 0; }
+#hike .cs-scroll { height: 100%; overflow: hidden auto; overscroll-behavior: contain; }
+#hike .cs section { position: relative; }
+
+#hike .cs-bar { position: absolute; z-index: 5; top: 14px; left: 20px; right: 28px; display: flex; gap: 8px; align-items: center; pointer-events: none; }
+#hike .cs-bar .xb { pointer-events: auto; min-width: 150px; color: #fff; background: var(--ink); }
+#hike .cs-bar .xb.cs-visit { background: #fff; color: var(--ink); }
+#hike .cs-bar .xb:hover { background: #fff; color: var(--ink); }
+#hike .cs-bar .xb.cs-visit:hover { background: #fff; }
+#hike .cs-bar img { height: 30px; margin-right: auto; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6)); }
+
+#hike .cs-label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 26px !important; font-variant-numeric: tabular-nums; }
+#hike .cs-label i { width: 7px; height: 7px; background: currentColor; }
+
+#hike .cs-wipe .line { position: relative; display: block; width: max-content; max-width: 100%; }
+#hike .cs-wipe .text { display: block; padding-bottom: 0.06em; }
+#hike .cs-wipe .block { position: absolute; inset: 0 -0.08em; background: currentColor; transform: scaleX(0); }
+#hike .cs h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); }
+
+/* hero */
+#hike .cs-hero { position: relative; height: 100%; min-height: 100vh; overflow: hidden; color: #fff; }
+#hike .cs-hero .media { position: absolute; inset: 0; }
+#hike .cs-hero .media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hike .cs-hero .media .fill { object-fit: cover; filter: blur(44px) saturate(1.2); transform: scale(1.2); }
+#hike .cs-hero .media .whole { object-fit: contain; }
+#hike .cs-hero .media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(var(--ink-rgb), 0.2), rgba(var(--ink-rgb), 0.75)); }
+#hike .cs-hero .front { position: absolute; left: 20px; right: 20px; bottom: 20px; }
+#hike .cs-hero .kind { font-size: 13px; text-transform: uppercase; margin-bottom: 12px; }
+#hike .cs h1 { font-size: clamp(3rem, 7.6vw, 7rem); max-width: 11em; line-height: 0.92; margin-bottom: 24px; }
+#hike .cs h1 span { display: inline-block; }
+#hike .cs-card { display: grid; grid-template-columns: 1fr auto; width: min(560px, 100%); background: var(--hot); color: var(--ink); }
+#hike .cs-card > div { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; }
+#hike .cs-card h3 { font-size: clamp(1.2rem, 2vw, 1.7rem); }
+#hike .cs-card p { font-size: 12px; }
+#hike .cs-card .mark { border-left: 1px solid rgba(var(--ink-rgb), 0.35); justify-content: flex-start; }
+#hike .cs-card .mark b { display: grid; place-items: center; width: 62px; height: 62px; background: var(--ink); color: var(--hot); font-size: 1.5rem; }
+
+/* crosshair cell */
+#hike .cs-cross { position: relative; min-height: 220px; border-left: 1px solid var(--rule); overflow: hidden; cursor: crosshair !important; --x: 40%; --y: 62%; }
+#hike .cs-cross * { cursor: crosshair !important; }
+#hike .cs-cross::before, #hike .cs-cross::after { content: ''; position: absolute; background: var(--rule); pointer-events: none; }
+#hike .cs-cross::before { left: var(--x); top: 0; bottom: 0; width: 1px; }
+#hike .cs-cross::after { top: var(--y); left: 0; right: 0; height: 1px; }
+#hike .cs-cross span { position: absolute; left: calc(var(--x) + 8px); top: calc(var(--y) + 8px); font-size: 10px; white-space: pre; font-variant-numeric: tabular-nums; }
+
+/* intro */
+#hike .cs-intro { display: grid; grid-template-columns: 4fr 1fr; border-bottom: 1px solid var(--rule); }
+#hike .cs-intro .main { padding: 90px 20px 110px; }
+#hike .cs-statement { font-size: clamp(1.8rem, 3.8vw, 3.5rem); line-height: 1.04; letter-spacing: -0.045em; max-width: 21em; }
+
+/* growing pictures */
+#hike .cs-grid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; padding: 0 20px 140px; overflow: hidden; }
+#hike .cs-slot { position: relative; --tall: 82vh; aspect-ratio: var(--r, 1.6); width: min(100%, calc(var(--tall) * var(--r, 1.6))); }
+#hike .cs-grow { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#hike .cs-grow::before, #hike .cs-grow::after { content: ''; position: absolute; background: var(--rule); pointer-events: none; }
+#hike .cs-grow::before { left: -100vw; width: 220vw; top: -1px; height: 1px; box-shadow: 0 0 0 0 var(--rule); }
+#hike .cs-grow::after { top: -40vh; height: 190vh; right: -1px; width: 1px; }
+#hike .cs-crop { position: absolute; inset: 0; overflow: hidden; z-index: 1; } /* above every grid line */
+#hike .cs-crop img, #hike .cs-crop video { width: 100%; height: 100%; object-fit: cover; }
+#hike .cs-grow b { position: absolute; font-size: 10px; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#hike .cs-grow .x { left: calc(100% + 8px); bottom: 2px; }
+#hike .cs-grow .y { right: 0; top: calc(100% + 8px); }
+#hike .cs-grid .aside { padding-left: 9%; }
+#hike .cs-grid .aside > p:not(.cs-label) { color: #c9c4bd; font-size: 1.05rem; line-height: 1.45; max-width: 34ch; }
+#hike .cs-grid .small { --tall: 72vh; width: min(70%, calc(var(--tall) * var(--r, 1.6))); margin: 130px 0 0 auto; }
+
+/* stacking rows: each one stops a little lower than the last */
+#hike .cs-stack { background: var(--hot); color: var(--ink); }
+#hike .cs-stack .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid rgba(var(--ink-rgb), 0.4); }
+#hike .cs-stack .head > div:first-child { padding: 70px 20px 60px; }
+#hike .cs-stack .cs-cross { border-color: rgba(var(--ink-rgb), 0.4); --y: 50%; }
+#hike .cs-stack .cs-cross::before, #hike .cs-stack .cs-cross::after { background: rgba(var(--ink-rgb), 0.4); }
+#hike .cs-stack article { --h: clamp(330px, calc(100vh - 236px), 440px); position: sticky; top: calc(62px + var(--i) * 58px); display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 1.3fr) minmax(0, 1.7fr); grid-template-rows: 100%; height: var(--h); background: var(--hot); border-top: 1px solid rgba(var(--ink-rgb), 0.4); margin-bottom: 1px; }
+#hike .cs-stack article > * { padding: 18px 20px; min-height: 0; }
+#hike .cs-stack .no { font-size: 15px; }
+#hike .cs-stack .copy { grid-column: 2; grid-row: 1; border-inline: 1px solid rgba(var(--ink-rgb), 0.4); display: flex; flex-direction: column; }
+#hike .cs-stack .tag { font-size: 13px; text-transform: uppercase; margin-bottom: 22px; }
+#hike .cs-stack .copy h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); max-width: 12em; }
+#hike .cs-stack .copy p:last-child { margin-top: auto; max-width: 44ch; line-height: 1.45; }
+#hike .cs-stack .shot { grid-column: 3; grid-row: 1; }
+#hike .cs-stack .shot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* exploded layers, held while they come apart */
+#hike .cs-parts { height: 230vh; }
+#hike .cs-parts .stage { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 20px; padding: 70px 20px 20px; }
+#hike .cs-parts ul { list-style: none; margin: 30px 0 0; padding: 0; color: #c9c4bd; max-width: 46ch; font-size: 0.95rem; line-height: 1.4; }
+#hike .cs-parts li { border-top: 1px solid var(--rule); padding: 12px 0; }
+#hike .cs-parts li b { display: block; color: var(--hot); font-weight: 500; }
+#hike .cs-layers { width: 100%; max-height: 80vh; overflow: visible; }
+#hike .cs-layers path { fill: var(--ink); stroke: var(--hot); stroke-width: 1; }
+#hike .cs-layers text { fill: var(--hot); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+#hike .cs-wide { padding: 40px 0; }
+#hike .cs-wide img { display: block; width: min(100%, calc(92vh * var(--r, 1.6))); height: auto; margin: 0 auto; }
+
+/* result and process */
+#hike .cs-line { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 24px 0 46px; }
+#hike .cs-line .rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: currentColor; opacity: 0.45; }
+#hike .cs-result { padding: 110px 20px; }
+#hike .cs-result h2 { margin-bottom: 40px; }
+#hike .cs-result .card { background: var(--hot); color: var(--ink); padding: 16px 20px; }
+#hike .cs-result .cs-line h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); }
+#hike .cs-result .cs-line p { font-size: 1.1rem; line-height: 1.4; max-width: 42ch; }
+#hike .cs-process { padding: 40px 20px 120px; }
+#hike .cs-process h2 { margin-bottom: 60px; }
+#hike .cs-process .cs-line b { font-size: 12px; font-weight: 500; }
+#hike .cs-process .cs-line p { color: #c9c4bd; line-height: 1.5; max-width: 52ch; }
+
+/* videos */
+#hike .cs-motion { display: grid; grid-template-columns: 1fr 1fr; gap: 90px 8%; padding: 60px 20px 140px; overflow: hidden; align-items: start; border-top: 1px solid var(--rule); }
+#hike .cs-motion h2 { grid-column: 1 / -1; }
+#hike .cs-motion .v0 { grid-column: 1 / -1; width: min(100%, calc(var(--tall) * var(--r, 1.6))); }
+#hike .cs-motion video { background: #000; }
+
+#hike .cs-screens { text-align: center; padding-top: 60px; border-top: 1px solid var(--rule); }
+#hike .cs-screens h2 .line { margin: 0 auto; }
+#hike .cs-screens > p { font-size: 12px; text-transform: uppercase; letter-spacing: 0.25em; margin: 12px 0 30px; }
+
+/* other projects and the closing wordmark */
+#hike .cs-end { background: var(--hot); color: var(--ink); padding: 50px 20px 0; overflow: hidden; }
+#hike .cs-end button.cs-line { width: 100%; grid-template-columns: 2fr 1fr 190px; align-items: end; text-align: left; color: inherit; padding: 18px 0; transition: background 0.35s, color 0.35s, padding 0.35s; }
+#hike .cs-end button.cs-line:hover, #hike .cs-end button.cs-line:focus-visible { background: var(--ink); color: var(--hot); padding-inline: 14px; }
+#hike .cs-end h3 { font-size: clamp(1.5rem, 3.4vw, 3rem); }
+#hike .cs-end p { font-size: 12px; line-height: 1.5; }
+#hike .cs-end button img { width: auto; height: auto; max-width: 190px; max-height: 130px; justify-self: end; }
+#hike .cs-word { margin-top: 60px; text-align: center; font-size: 19vw; line-height: 0.84; letter-spacing: -0.075em; color: var(--ink); padding-bottom: 0.1em; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  #hike .cs-bar .xb { min-width: 0; }
+  #hike .cs-intro, #hike .cs-grid, #hike .cs-stack .head, #hike .cs-motion { grid-template-columns: 1fr; }
+  #hike .cs-intro .cs-cross, #hike .cs-stack .cs-cross { display: none; }
+  #hike .cs-grid .aside { padding: 90px 0 0; }
+  #hike .cs-grid .small { margin-top: 70px; }
+  #hike .cs-stack article { position: static; height: auto; grid-template-columns: 1fr; grid-template-rows: none; }
+  #hike .cs-stack .copy, #hike .cs-stack .shot { grid-column: 1; grid-row: auto; border: 0; }
+  #hike .cs-stack .copy p:last-child { margin-top: 18px; }
+  #hike .cs-stack .shot { grid-column: 1; }
+  #hike .cs-stack .shot img { height: auto; max-height: 70vh; }
+  #hike .cs-parts { height: 260vh; }
+  #hike .cs-parts .stage { grid-template-columns: 1fr; align-content: center; }
+  #hike .cs-parts ul { font-size: 0.8rem; margin-top: 14px; }
+  #hike .cs-parts li { padding: 7px 0; }
+  #hike .cs-layers { max-height: 36vh; }
+  #hike .cs-motion { gap: 60px; }
+  #hike .cs-line { grid-template-columns: 1fr; gap: 10px; }
+  #hike .cs-end button.cs-line { grid-template-columns: 1fr 110px; }
+  #hike .cs-end button p { display: none; }
+  #hike .cs-end button img { max-width: 110px; max-height: 90px; }
+}
+
+/* a project with no screenshots yet: text only, no repeated cover */
+#hike .cs-grid.plain { grid-template-columns: 1fr; padding-bottom: 90px; }
+#hike .cs-grid.plain .aside { padding: 0; max-width: 60ch; }
+#hike .cs-stack article.plain { grid-template-columns: minmax(0, 0.5fr) minmax(0, 2.9fr); height: auto; min-height: 200px; }
+#hike .cs-stack article.plain .copy { grid-column: 2; }

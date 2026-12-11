@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Pinyon+Script&family=Playfair+Display&family=Inter+Tight:wght@500;700&family=Newsreader:ital,wght@0,400;1,600&display=swap');
+
+#hike {
+  --cream: #ece8dc;
+  --blue: #244a98;
+  --navy: #17376e;
+  --sky: #3466a6;
+  --red: #e2322a;
+  --yellow: #eeee33;
+  --forest: #1f4030;
+  --display: 'Antonio', 'Arial Narrow', Impact, sans-serif;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'Inter Tight', Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* the classic site hides the system cursor globally; bring it back here */
+#hike, #hike * { cursor: auto !important; }
+#hike a, #hike button { cursor: pointer !important; }
+
+#hike h1, #hike h2, #hike h3, #hike .huge, #hike .hero-name, #hike .odometer, #hike .side {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+#hike i { font-family: 'Newsreader', Georgia, serif; font-style: italic; }
+
+/* enter screen */
+/* header and menu */
+
+/* hero */
+
+
+
+/* history */
+#hike .odometer { display: flex; font-size: 19vw; line-height: 1; }
+#hike .digit { display: block; height: 1.2em; line-height: 1.2em; overflow: hidden; }
+#hike .digit > span { display: block; transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+#hike .digit > span > span { display: block; height: 1.2em; }
+
+#hike .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--yellow); }
+
+/* the hiker */
+#hike .bio { max-width: 540px; margin-top: 28px; font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.35; }
+#hike .hanging { position: sticky; top: 0; height: 100vh; }
+#hike .hanging, #hike .hanging * { cursor: grab !important; }
+
+/* the horizontal strip: jewel-toned rooms, champagne accents, tall type */
+#hike .rail { position: relative; --gold: #c8b598; }
+#hike .projects { background: #fdfcfa; }
+#hike .projects .rail-window { background: #fdfcfa; }
+#hike .proof { background: #fdfcfa; }
+#hike .rail-window { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+#hike .rail-track { display: flex; height: 100%; width: max-content; }
+#hike .panel { flex: none; height: 100%; margin: 0; }
+#hike .rail-line { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: 0 50%; }
+
+#hike .opener { position: relative; width: 100vw; display: flex; align-items: center; justify-content: center; background: var(--blue); color: var(--cream); }
+#hike .opener .hint { position: absolute; right: 4vw; bottom: 6vh; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; }
+
+#hike .kicker { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: clamp(1.4rem, 2.2vw, 2rem); color: var(--gold); letter-spacing: 0; }
+/* gallery rooms: white space, a script word over serif capitals, pictures given room */
+#hike .spread, #hike .centred, #hike .intro, #hike .cert { --room: #fdfcfa; background: var(--room); color: #161513; font-family: 'Inter Tight', Arial, sans-serif; font-weight: 500; }
+#hike .title { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; letter-spacing: 0.01em; text-transform: uppercase; font-size: clamp(2.8rem, 6vw, 6rem); line-height: 1; pointer-events: none; }
+#hike .title .flow { display: block; position: relative; z-index: 1; width: max-content; font-family: 'Pinyon Script', cursive; text-transform: none; letter-spacing: 0; color: #7d7973; font-size: 1.16em; line-height: 0.9; margin: 0 0 -0.12em -0.45em; }
+#hike .title .mask, #hike .title > span:not(.flow) { display: block; }
+#hike .mask { overflow: hidden; }
+#hike .mask > span { display: block; padding-bottom: 0.08em; }
+#hike .words { line-height: 1.55; font-size: 13.5px; color: #3a3835; }
+#hike .words p + p { margin-top: 14px; }
+#hike .meta { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a857e; }
+#hike .links { display: flex; gap: 24px; margin-top: 22px; color: #161513; }
+#hike .film { display: block; padding: 0; overflow: hidden; background: #eceae6; }
+#hike .film video { display: block; width: 100%; height: 100%; margin: 0; border: 0; object-fit: cover; object-position: top; }
+
+#hike .spread { position: relative; width: 100vw; }
+#hike .spread .title { position: absolute; left: 11vw; top: 9vh; z-index: 2; }
+#hike .spread .film { position: absolute; left: 22vw; top: calc(9vh + 2.2 * clamp(2.8rem, 6vw, 6rem)); aspect-ratio: var(--r, 1.78); width: min(52vw, calc(60vh * var(--r, 1.78))); }
+#hike .spread .words { position: absolute; left: 78vw; bottom: 14vh; width: max(200px, 16vw); }
+
+#hike .centred { width: 70vw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.5vh; text-align: center; padding-top: 6vh; }
+#hike .centred .title .flow { margin: 0 auto -0.05em; }
+#hike .centred .words { max-width: 460px; }
+#hike .centred .links { justify-content: center; margin-top: 14px; }
+#hike .centred .film { aspect-ratio: var(--r, 1.78); width: min(36vw, calc(36vh * var(--r, 1.78))); }
+
+#hike .plate { display: flex; align-items: center; justify-content: center; padding: 0 2vw; background: none; }
+#hike .plate img { display: block; width: auto; height: auto; max-width: 74vw; max-height: 80vh; }
+
+#hike .under { padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.5s cubic-bezier(0.7, 0, 0.2, 1); }
+#hike .under:hover, #hike .under:focus-visible { background-size: 0 1px; }
+
+#hike .intro { width: 50vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 4vh; padding-left: 9vw; }
+#hike .intro p { max-width: 300px; line-height: 1.6; font-size: 13.5px; }
+
+#hike .stack { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; }
+#hike .pill { display: inline-block; background: var(--navy); color: var(--cream); border-radius: 99px; padding: 14px 28px; font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
+
+/* finishing details */
+#hike .words .meta { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(22, 21, 19, 0.18); }
+#hike .links .under { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; padding-bottom: 6px; }
+#hike .view-disc { position: absolute; left: -42px; top: -42px; z-index: 6; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: rgba(253, 252, 250, 0.86); backdrop-filter: blur(8px); color: #161513; font: 500 11px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; pointer-events: none; opacity: 0; scale: 0.4; transition: opacity 0.35s, scale 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#hike .view-disc.on { opacity: 1; scale: 1; }
+
+/* project details */
+#hike .stack { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
+
+#hike .huge { font-size: 21vw; line-height: 0.92; text-align: center; }
+
+#hike .zoom { position: fixed; inset: 0; z-index: 50; width: 100%; background: rgba(10, 8, 6, 0.92); display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; }
+#hike .zoom img { max-width: 100%; max-height: 92vh; object-fit: contain; }
+
+
+#hike .certs { display: flex; flex-wrap: wrap; gap: 6vw; justify-content: center; }
+#hike .certs figure { text-align: center; }
+#hike .certs .frame { width: min(360px, 86vw); aspect-ratio: 13 / 10; }
+#hike .certs figcaption { margin-top: 10px; font-size: 14px; max-width: 360px; line-height: 1.5; }
+#hike .certs figcaption b { display: block; font-family: var(--display); font-size: 1.5rem; text-transform: uppercase; }
+#hike .certs figcaption a { text-decoration: underline; }
+
+
+@media (max-width: 760px) {
+  #hike .hanging { position: relative; height: 80vh; }
+  #hike .hanging .lanyard-wrapper { height: 80vh; }
+  #hike .odometer { font-size: 30vw; }
+  #hike .rail-window { position: static; height: auto; overflow: visible; }
+  #hike .rail-track { display: block; width: auto; height: auto; }
+  #hike .rail-line { display: none; }
+  #hike .panel { width: auto; height: auto; margin: 0; }
+  #hike .opener { min-height: 50vh; }
+  #hike .spread, #hike .centred { width: auto; display: flex; flex-direction: column; align-items: stretch; gap: 26px; padding: 64px 24px; }
+  #hike .spread .title, #hike .spread .film, #hike .spread .words { position: static; width: auto; }
+  #hike .spread .title { padding-left: 20px; }
+  #hike .film, #hike .centred .film { width: 100%; aspect-ratio: var(--r, 1.78); }
+  #hike .plate { display: block; width: 100%; height: auto; padding: 0; }
+  #hike .plate img { width: 100%; max-width: 100%; max-height: none; }
+  #hike .intro .title { font-size: 12vw; padding-left: 4vw; }
+  #hike .intro { padding: 48px 26px 0; }
+  #hike .intro h2 { font-size: 22vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hike .digit > span { transition: none; }
+  #hike .rail-window { position: static; height: auto; overflow-x: auto; }
+}
+
+/* the stops, written on the photograph */
+
+@media (max-width: 760px) {
+}
+@media (prefers-reduced-motion: reduce) {
+}
+
+/* live film grain over the picture, with faint CRT scan lines and darkened corners */
+#hike .crt { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#hike .crt i { position: absolute; inset: -220px; background: url('/hike/grain.png') 0 0 / 256px 256px; opacity: 0.5; animation: hike-grain 0.6s steps(1) infinite; will-change: transform; }
+#hike .crt::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.17) 0 1px, transparent 1px 3px); }
+#hike .crt::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.42)); }
+@keyframes hike-grain {
+  0% { transform: translate(0, 0); }
+  12% { transform: translate(-90px, 40px); }
+  25% { transform: translate(60px, -110px); }
+  37% { transform: translate(-150px, -60px); }
+  50% { transform: translate(110px, 90px); }
+  62% { transform: translate(-40px, 160px); }
+  75% { transform: translate(170px, -30px); }
+  87% { transform: translate(-120px, 120px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hike .crt i { animation: none; }
+}
+
+/* headlines sit right on the section edges, so there is never a blank band */
+
+/* each section ends just under its content: room for the rim of the next one and no more */
+
+/* the edge between two sections has its own space, so it never covers either of them */

@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.reanimate/
+
+# local secrets
+.env
+.env.*
+!.env.example

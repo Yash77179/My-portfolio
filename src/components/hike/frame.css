@@ -1,0 +1,28 @@
+/* GUARD LINES. The one rule for the whole site:
+   - Two thin vertical lines, 20px in from each edge (--side). Section boxes, grids and tables sit exactly between them and meet them.
+   - Text inside a box keeps its own padding, so it is always clear of the lines.
+   - Section backgrounds and every horizontal rule run edge to edge, crossing the lines (Frame.jsx does this for any new rule by itself).
+   Anything added later follows this without being touched. */
+#hike { --side: 20px; --side-px: 20; }
+html { --sbw: 0px; }
+/* while scrolling is stopped the page keeps its width: the missing scrollbar is replaced by padding */
+#hike { padding-right: var(--sbw); }
+#hike .gr { --line: rgba(var(--ink-rgb), 0.16); position: fixed; inset: 0; z-index: 18; pointer-events: none; }
+#hike .gr[data-tone='dark'] { --line: rgba(255, 255, 255, 0.24); }
+#hike .gr .v { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); transition: background 0.4s; }
+#hike .gr .l { left: var(--side); }
+#hike .gr .r { right: calc(var(--side) + var(--sbw)); }
+
+/* everything after the opening sits between the lines */
+#hike main > .eb > :not(.x-ticker), #hike main.eb > * { padding-inline: var(--side); }
+
+/* the logo and the buttons sit inside the lines, level with the text below */
+#hike header.top { top: 22px; right: calc(var(--side) + 20px + var(--sbw)); }
+#hike button.brand { top: 24px; left: calc(var(--side) + 20px); }
+
+@media (max-width: 760px) {
+  #hike { --side: 10px; --side-px: 10; }
+  #hike header.top { top: 18px; right: calc(var(--side) + 14px + var(--sbw)); }
+  #hike button.brand { top: 20px; left: calc(var(--side) + 14px); }
+}
+@media (prefers-reduced-motion: reduce) { #hike .gr .v { transition: none; } }

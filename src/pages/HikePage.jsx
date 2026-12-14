@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { registerDetails, registerScroller } from '../components/hike/tour'
 import 'lenis/dist/lenis.css'
 import { projects } from '../data/portfolioData'
 import Opening from '../components/hike/Opening'
 import useFit from '../components/hike/useFit'
 import CaseRail from '../components/hike/CaseRail'
+import ProjectReel from '../components/hike/ProjectReel'
 import Btn, { MenuButton } from '../components/hike/Btn'
 import { useTransition } from '../components/Transition'
 import { EMAIL, RESUME } from '../components/hike/contact'
@@ -16,16 +18,21 @@ import SiteMenu from '../components/hike/SiteMenu'
 import Frame from '../components/hike/Frame'
 import Stack from '../components/hike/Stack'
 import ThemePicker from '../components/hike/ThemePicker'
-import { AskMe, Numbers, TalkToMe, Ticker, Toolbox } from '../components/hike/extras'
+import { TalkToMe, Ticker, Toolbox } from '../components/hike/extras'
+import Assistant from '../components/hike/Assistant'
 import { Cross, Label, Wipe, animateBlocks } from '../components/hike/blocks'
 import certNetworks from '../assets/certificates/1.jpg'
 import certDsa from '../assets/certificates/2.jpg'
 import certGraph from '../assets/certificates/3.jpg'
+import yashPhoto from '../assets/yash-id.jpeg'
+import strapBand from '../assets/lanyard/strap-y.png'
+import { installSfx } from '../components/hike/sfx'
 import './hike.css'
 import './home.css'
+import './responsive.css'
 
 // physics and 3D are heavy, so the lanyard only loads when the visitor gets near it
-const Lanyard = lazy(() => import('../components/Lanyard'))
+const Lanyard = lazy(() => import('../components/hike/LanyardCard'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -45,23 +52,29 @@ const certificates = [
   { image: certGraph, name: 'Social Networks & Graph Theory', by: 'NPTEL · IIT Ropar', link: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs65/Course/NPTEL25CS65S64750118404446871.pdf' },
 ]
 
-function HangingCard() {
-  const ref = useRef(null)
-  const [near, setNear] = useState(false)
-  const [mounted, setMounted] = useState(false)
+const REEL = true
 
+// The hanging badge is built once, a moment after the page has loaded, and then stays. Building it takes about a second of work,
+// so it must never happen while you are scrolling, and it must not be torn down and rebuilt when you scroll away and back.
+// It pauses its own drawing whenever it is off screen.
+function HangingCard() {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => installSfx(), [])
   useEffect(() => {
-    const observer = new IntersectionObserver(([e]) => {
-      setNear(e.isIntersecting)
-      if (e.isIntersecting) setMounted(true)
-    }, { rootMargin: '300px' })
-    observer.observe(ref.current)
-    return () => observer.disconnect()
+    // wait until the opening's own animations have finished, then build it when the browser has nothing else to do
+    let idle = 0
+    const start = () => setMounted(true)
+    const wait = setTimeout(() => { idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 500) }, 4500)
+    return () => { clearTimeout(wait); if (idle && window.cancelIdleCallback) window.cancelIdleCallback(idle) }
   }, [])
 
   return (
-    <div ref={ref} className="hanging">
-      {mounted && <Suspense fallback={null}><Lanyard position={[0, 0, 24]} fov={18} inView={near} /></Suspense>}
+    <div className="hanging">
+      {mounted && (
+        <Suspense fallback={null}>
+          <Lanyard frontImage={yashPhoto} backImage="/logo.png" imageFit="cover" cardColor="#121210" strapImage={strapBand} finish="glossy" size={typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches ? 0.27 : 0.44} strapWidth={0.8} strapLength={typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches ? 0.35 : 0.8} />
+        </Suspense>
+      )}
     </div>
   )
 }
@@ -79,10 +92,20 @@ export default function HikePage() {
 
     const lenis = new Lenis({ duration: 1.45, smoothWheel: true })
     lenisRef.current = lenis
+    const unregister = registerScroller(lenis)
+    lenis.scrollTo(0, { immediate: true, force: true })
+    requestAnimationFrame(() => window.scrollTo(0, 0))
     lenis.on('scroll', ScrollTrigger.update)
     // the header steps aside while reading down and returns on the way up
     lenis.on('scroll', ({ direction, scroll }) => {
       if (direction) rootRef.current?.querySelector('.top').classList.toggle('away', direction === 1 && scroll > rootRef.current.querySelector('.op').offsetHeight)
+      // the soft veil behind the header is there whenever the header is, only after the opening has been scrolled through
+      const gr = rootRef.current?.querySelector('.gr')
+      // the bottom edge blur stays on for the whole page after the opening, whichever way you scroll
+      if (gr) gr.dataset.edge = scroll > rootRef.current.querySelector('.op').offsetHeight - 80 ? 'on' : ''
+      // the top blur stays on for the whole page after the opening too; switching it on and off with the header made it rebuild its layers
+      // every time the header came back, which is a hitch on every upward scroll
+      if (gr) gr.dataset.nav = scroll > rootRef.current.querySelector('.op').offsetHeight - 80 ? 'on' : ''
     })
     const tick = (time) => lenis.raf(time * 1000)
     gsap.ticker.add(tick)
@@ -117,6 +140,7 @@ export default function HikePage() {
       clearTimeout(arrive)
       mm.revert()
       gsap.ticker.remove(tick)
+      unregister()
       lenis.destroy()
     }
   }, [])
@@ -154,6 +178,20 @@ export default function HikePage() {
     unlock()
     setOpen(null)
   }, [])
+
+  // the assistant can open and close a project's case study during a guided tour
+  const detailsApi = useRef({})
+  detailsApi.current = { work, showDetails, closeDetails }
+  useEffect(() => registerDetails({
+    open: (name) => {
+      const re = { exanor: /exanor/i, careerbridge: /career ?bridge/i, recipe: /recipe/i, deadlock: /deadlock/i }[name]
+      const project = detailsApi.current.work.find((p) => re?.test(p.title))
+      if (!project) return false
+      detailsApi.current.showDetails(project)
+      return true
+    },
+    close: () => detailsApi.current.closeDetails(),
+  }), [])
 
   const jump = (id) => {
     setMenu(false)
@@ -210,20 +248,27 @@ export default function HikePage() {
         </section>
 
         <Ticker />
-        <Numbers />
 
         <Stack />
 
-        <AskMe />
         <Toolbox />
 
         </div>
 
-        <CaseRail
-          onOpen={showDetails}
-          onAll={() => go('/projects')}
-          onStep={(distance) => lenisRef.current.scrollTo(window.scrollY + distance, { duration: 1.2 })}
-        />
+        {/* the horizontal reel is the projects section; set REEL to false at the top of this file to get the earlier card rail back */}
+        {REEL ? (
+          <ProjectReel
+            onOpen={showDetails}
+            onAll={() => go('/projects')}
+            onStep={(distance) => lenisRef.current.scrollTo(window.scrollY + distance, { duration: 1.2 })}
+          />
+        ) : (
+          <CaseRail
+            onOpen={showDetails}
+            onAll={() => go('/projects')}
+            onStep={(distance) => lenisRef.current.scrollTo(window.scrollY + distance, { duration: 1.2 })}
+          />
+        )}
 
         <div className="eb">
         <section id="history" className="eb-trail">
@@ -289,6 +334,7 @@ export default function HikePage() {
       </main>
 
       {open && <ProjectDetails key={open.title} project={open} onOpen={setOpen} onClose={closeDetails} />}
+      <Assistant />
     </div>
   )
 }

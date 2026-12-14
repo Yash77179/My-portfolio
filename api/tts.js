@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Use GET.' })
   }
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim()
-  const result = await speak({ text: String(req.query.text || ''), ip, env: process.env })
+  const result = await speak({ text: String(req.query.text || ''), lang: String(req.query.lang || ''), voice: String(req.query.voice || ''), ip, env: process.env })
   if (result.status !== 200) return res.status(result.status).json({ error: result.error })
   res.setHeader('Content-Type', 'audio/mpeg')
   res.setHeader('Cache-Control', 'private, max-age=3600')

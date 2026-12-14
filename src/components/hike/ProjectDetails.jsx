@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -50,6 +50,7 @@ export default function ProjectDetails({ project, onClose, onOpen }) {
   const rootRef = useRef(null)
   const scrollRef = useRef(null)
   const closeRef = useRef(null)
+  const [shape, setShape] = useState('whole')
 
   const found = Object.values(SHOTS[project.title] || {})
   const files = found.length ? found : [project.image]
@@ -116,7 +117,11 @@ export default function ProjectDetails({ project, onClose, onOpen }) {
       <div className="cs-scroll" ref={scrollRef} data-lenis-prevent>
         <div>
           <header className="cs-hero">
-            <div className="media"><img className="fill" src={project.image} alt="" /><img className="whole" src={project.image} alt="" /></div>
+            <div className="media">
+              <img className="fill" src={project.image} alt="" />
+              {/* a cover whose shape is close to the screen fills the whole area; anything very tall or very wide is shown whole instead of being cropped */}
+              <img className="whole" src={project.image} alt="" data-shape={shape} onLoad={(e) => { const r = e.currentTarget.naturalWidth / e.currentTarget.naturalHeight; setShape(r >= 1.3 && r <= 2.6 ? 'cover' : 'whole') }} />
+            </div>
             <div className="front">
               <p className="kind">Case study · {project.timeline}</p>
               <h1><span>{project.title}</span></h1>

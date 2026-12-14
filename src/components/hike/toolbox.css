@@ -2,7 +2,13 @@
 /* black paper: a warm near-black sheet with a fine paper grain. Inside this section the paper and ink colours are swapped,
    so everything written for "ink on paper" below reads as cream on black. */
 #hike .eb .tb { --paper: #121210; --ink: #efeee9; --ink-rgb: 239, 238, 233; --blk: #121210; background: #121210 url(/hike/grain.png) 0 0 / 220px; color: var(--ink); }
-#hike .tb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 56px 20px 28px; border-bottom: 1px solid rgba(var(--ink-rgb), 0.38); }
+/* two rules frame the section, the same distance in from its top and bottom edges as the vertical guide lines are from the sides,
+   and they run edge to edge so they cross those lines */
+#hike .eb .tb { position: relative; padding-top: var(--side); padding-bottom: var(--side); box-sizing: border-box; height: 100vh; height: 100svh; min-height: 600px; display: flex; flex-direction: column; }
+#hike .tb::before, #hike .tb::after { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: rgba(var(--ink-rgb), 0.38); pointer-events: none; }
+#hike .tb::before { top: var(--side); }
+#hike .tb::after { bottom: var(--side); }
+#hike .tb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 28px 20px 24px; flex: none; border-bottom: 1px solid rgba(var(--ink-rgb), 0.38); }
 #hike .tb-read { display: grid; grid-template-columns: auto minmax(0, 24ch); align-items: end; column-gap: 18px; }
 #hike .tb-read b { font-weight: 500; font-size: clamp(3rem, 5.4vw, 5rem); line-height: 0.85; letter-spacing: -0.06em; color: var(--ink); font-variant-numeric: tabular-nums; }
 #hike .tb-read p { margin: 0 0 4px; font-size: 14px; line-height: 1.35; color: rgba(var(--ink-rgb), 0.7); }
@@ -16,28 +22,30 @@
 #hike .tb-key button.on { background: var(--ink); color: var(--paper); }
 
 /* the field: plain ink; the bricks are the picture */
-#hike .tb-field { position: relative; height: clamp(460px, 62vh, 580px); overflow: hidden; border-bottom: 1px solid rgba(var(--ink-rgb), 0.38); }
-#hike .tb-arena { position: relative; height: 100%; }
-#hike .tb-chip { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0.45em; padding: 0.5em 0.7em 0.6em; font: 500 14px/1 'Inter Tight', Arial, sans-serif; letter-spacing: -0.05em; white-space: nowrap; border: 1px solid rgba(var(--ink-rgb), 0.55); border-radius: 0; background: #121210; color: var(--ink); cursor: grab !important; touch-action: none; user-select: none; transition: opacity 0.25s, background-color 0.2s, color 0.2s, border-color 0.2s; }
-#hike .tb-chip .sq { display: flex; gap: 4px; }
-#hike .tb-chip .sq i { width: 7px; height: 7px; border: 1px solid currentColor; opacity: 0.5; }
-#hike .tb-chip .sq i.y { background: currentColor; opacity: 1; }
+#hike .tb-field { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; border-bottom: 1px solid rgba(var(--ink-rgb), 0.38); }
+#hike .tb-arena { position: relative; display: block; width: 100%; height: 100%; }
+#hike .tb-chip { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 0; box-sizing: border-box; width: 150px; height: 68px; position: absolute; justify-content: flex-end; padding: 10px 12px; font: 500 20px/1 'Inter Tight', Arial, sans-serif; letter-spacing: -0.05em; white-space: nowrap; border: 1px solid rgba(var(--ink-rgb), 0.55); border-radius: 0; background: #121210; color: var(--ink); cursor: grab !important; touch-action: none; user-select: none; transition: opacity 0.25s, background-color 0.2s, color 0.2s, border-color 0.2s; }
 /* bigger and bolder the more projects use it */
-#hike .tb-chip.t0 { font-size: 13px; text-transform: uppercase; letter-spacing: 0; }
-#hike .tb-chip.t1 { border-color: var(--ink); font-size: 19px; }
-#hike .tb-chip.t2 { border-color: var(--ink); background: rgba(var(--ink-rgb), 0.1); font-size: 28px; }
-#hike .tb-chip.t3 { border-color: var(--ink); background: var(--ink); color: var(--paper); font-size: 40px; }
-#hike .tb-chip.t4 { border-color: var(--ink); background: var(--hot); color: var(--blk); font-size: 58px; }
+#hike .tb-chip.t0 { }
+#hike .tb-chip.t1 { border-color: var(--ink); }
+#hike .tb-chip.t2 { border-color: var(--ink); background: rgba(var(--ink-rgb), 0.1); }
+#hike .tb-chip.t3 { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+#hike .tb-chip.t4 { border-color: var(--ink); background: var(--hot); color: var(--blk); }
 #hike .tb-chip.lit { background: var(--hot); border-color: var(--hot); color: var(--blk); z-index: 3; }
 #hike .tb-chip.dim { opacity: 0.35; }
 #hike .tb-chip:focus-visible { outline: none; }
 #hike .tb-chip.held { cursor: grabbing !important; z-index: 4; }
 #hike .tb-arena:not(.live) { display: flex; flex-wrap: wrap; align-content: flex-end; gap: 6px; padding: 20px 0; height: auto; }
-#hike .tb-arena:not(.live) .tb-chip { position: static; }
+#hike .tb-arena:not(.live) .tb-chip { position: relative; }
 #hike .tb-field:has(.tb-arena:not(.live)) { height: auto; }
 
 /* the shake button sits in the corner of the box */
-#hike .tb-field .tb-shake { position: absolute; right: 18px; top: 18px; z-index: 5; background: var(--paper); }
+/* the button and the readout form one block of the same width, edges lined up */
+#hike .tb-right { display: flex; flex-direction: column; align-items: stretch; gap: 16px; width: min(100%, 330px); }
+#hike .tb-right .tb-shake { width: 100%; justify-content: space-between; height: 48px; }
+#hike .tb-right .tb-shake .l { flex: 1; }
+#hike .tb-right .tb-read { grid-template-columns: auto 1fr; }
+#hike .tb-right .tb-shake { background: var(--paper); }
 #hike .tb-shake { display: inline-flex; align-items: stretch; height: 52px; border: 1px solid var(--ink); color: var(--ink); font: 500 13px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer; transition: background 0.3s, color 0.3s; }
 #hike .tb-shake .l { display: flex; align-items: center; padding: 0 18px; }
 #hike .tb-shake .ic { width: 56px; border-left: 1px solid var(--ink); display: grid; grid-template-columns: repeat(2, 11px); grid-template-rows: repeat(2, 11px); gap: 5px; place-content: center; }
@@ -58,9 +66,23 @@
 @media (prefers-reduced-motion: reduce) { #hike .tb-shake.go, #hike .tb-shake.go .ic i, #hike .tb-shake:hover .ic i { animation: none; } }
 
 @media (max-width: 900px) { #hike .tb-key { --n: 2; } #hike .tb-key li:nth-child(odd) { border-left: 0; } #hike .tb-key li:nth-child(n + 3) { border-top: 1px solid rgba(var(--ink-rgb), 0.38); } #hike .tb-key li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
   #hike .tb-head { flex-direction: column; align-items: flex-start; }
-  #hike .tb-field { height: 480px; }
-  #hike .tb-chip.t0 { font-size: 11px; } #hike .tb-chip.t1 { font-size: 14px; } #hike .tb-chip.t2 { font-size: 19px; } #hike .tb-chip.t3 { font-size: 26px; } #hike .tb-chip.t4 { font-size: 36px; }
-  #hike .tb-field .tb-shake { height: 44px; right: 12px; top: 12px; }
+  #hike .tb-chip { width: 118px; height: 56px; font-size: 16px; padding: 9px 10px 10px; }
+  #hike .tb-right .tb-shake { height: 44px; }
 }
+
+/* brick: one clean tile, the name low and left, how many projects used it small at the top right */
+#hike .tb-chip .nm { font-size: 22px; line-height: 1; letter-spacing: -0.05em; }
+#hike .tb-chip .x { position: absolute; top: 10px; right: 12px; font-size: 11px; letter-spacing: 0; opacity: 0.75; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) { #hike .tb-chip .nm { font-size: 16px; } #hike .tb-chip .x { top: 8px; right: 9px; font-size: 10px; } }
+
+/* a bigger section: a display-size heading, a taller box, bigger bricks */
+#hike .tb-head .cs-wipe { font-size: clamp(3.5rem, min(11vw, 17vh), 10rem); line-height: 0.88; letter-spacing: -0.065em; }
+#hike .tb-read b { font-size: clamp(3rem, min(5.4vw, 9vh), 5.5rem); }
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) { #hike .tb-head .cs-wipe { font-size: min(22vw, 14vh); } #hike .tb-right { align-items: flex-start; } }
+
+/* ═════ 3D bricks: drawn by one small WebGL canvas; the flat elements only carry the pointer ═════ */
+#hike .tb-arena .tb-gl { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; }
+/* in 3D mode the flat bricks are not drawn or moved at all: they stay in the page, tiny and invisible, only so the keyboard and screen readers can reach them */
+#hike .tb-arena.gl .tb-chip { position: absolute; left: 0; top: 0; width: 1px; height: 1px; padding: 0; overflow: hidden; opacity: 0; pointer-events: none; transform: none !important; transition: none; }

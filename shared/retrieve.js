@@ -52,7 +52,7 @@ export function offlineAnswer(question) {
   const hits = retrieve(question, 2)
   if (!hits.length) {
     return {
-      answer: 'I only know what is on this portfolio, and I could not find that in it. Try asking about Yash’s projects, skills, education or why you should hire him, or email him at yashbhosale8329@gmail.com.',
+      answer: 'Okay, that one is not in my notes, and I am not about to make stuff up. Here is what I do know cold: Yash’s projects (Exanor, CareerBridge, the recipe portal, the deadlock simulator), his skills, his education, and why he is a solid hire. Ask me any of that, or just email him at yashbhosale8329@gmail.com.',
       sources: [],
     }
   }

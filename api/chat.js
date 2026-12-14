@@ -1,4 +1,4 @@
-import { respond } from '../shared/chat.js'
+import { respond, greet } from '../shared/chat.js'
 
 // Vercel serverless endpoint: POST /api/chat  { question, history }
 export default async function handler(req, res) {
@@ -9,7 +9,11 @@ export default async function handler(req, res) {
   }
   const body = typeof req.body === 'string' ? safeParse(req.body) : req.body || {}
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim()
-  const { status, body: payload } = await respond({ question: body.question, history: body.history, ip, env: process.env })
+  if (body.greet) {
+    const out = await greet({ text: body.text, language: body.language, gender: body.gender, ip, env: process.env })
+    return res.status(out.status).json(out.body)
+  }
+  const { status, body: payload } = await respond({ question: body.question, history: body.history, language: body.language, gender: body.gender, ip, env: process.env })
   return res.status(status).json(payload)
 }
 

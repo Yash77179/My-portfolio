@@ -1,0 +1,126 @@
+/* One pass over every screen: phones (and landscape phones), tablets, laptops and very wide or very short windows.
+   Like a fluid layout system, the page is judged by its WIDTH and by its SHAPE (aspect ratio), not only by a single phone breakpoint. */
+
+/* nothing on the page may ever push it sideways */
+html, body { max-width: 100%; overflow-x: clip; }
+#hike { max-width: 100%; overflow-x: clip; }
+#hike img, #hike video, #hike canvas { max-width: 100%; }
+#hike .eb-row, #hike p, #hike h1, #hike h2, #hike h3, #hike li { overflow-wrap: break-word; }
+
+/* phones, and phones turned sideways */
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
+  /* contact: the form and the links stack instead of sharing a cramped half each */
+  #hike .x-talk .cols { grid-template-columns: 1fr; }
+  #hike .x-talk li a { min-height: 5.2rem; }
+  /* a project's page in the reel: the name is never clipped or hidden under the number */
+  #hike .pr-hero { flex: none; min-height: 8.5rem; overflow: visible; padding-bottom: 1.4rem; }
+  #hike .pr-ghost { top: auto; bottom: 0; font-size: clamp(5rem, 26vw, 9rem); }
+  #hike .pr-name { font-size: clamp(2.2rem, 10vw, 3.6rem); max-width: 100%; }
+  #hike .pr-row { grid-template-columns: 5.5rem 1fr; padding-inline: 20px; }
+  #hike .pr-bar, #hike .pr-links { padding-inline: 20px; }
+  #hike .pr-summary { -webkit-line-clamp: unset; display: block; }
+}
+
+/* only portrait phones: the closing wordmark fits the width */
+@media (max-width: 760px) {
+  /* the header keeps just the theme dot and the menu: "Talk to me" is in the menu and at the end of the page */
+  #hike .top .xb { display: none; }
+  #hike .eb footer .mark { font-size: 12.6vw; letter-spacing: -0.06em; }
+  #hike .certs .frame { width: min(360px, 78vw); }
+  /* certificates: one under another, each as wide as the screen */
+  #hike .eb-certs ul { grid-template-columns: 1fr; }
+  #hike .eb-certs li { padding-inline: 20px; }
+}
+
+/* phones on their side: short screens keep the big type from eating the whole view */
+@media (max-height: 540px) and (orientation: landscape) {
+  #hike .st-text h2, #hike .st-text .big { font-size: min(9vw, 16vh); }
+  #hike .x-talk .top-line h2 { font-size: clamp(2.4rem, 9vh, 5rem); }
+  #hike .op { min-height: 100svh; }
+}
+
+/* tablets: one set of proportions between phone and laptop */
+@media (min-width: 761px) and (max-width: 1180px) {
+  #hike .x-numbers { grid-template-columns: 1fr 1fr; }
+  #hike .x-numbers li:nth-child(odd) { border-left: 0; }
+  #hike .x-numbers li:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  #hike .pr { --info: clamp(380px, 46vw, 520px); }
+  #hike .pr .cr-card { --h: calc(100svh - 230px); }
+}
+
+/* a tall, narrow window (a tablet held upright): the pinned strips are sized by the height, never wider than the screen */
+@media (min-width: 761px) and (orientation: portrait) {
+  #hike .pr .cr-card { --h: min(calc(100svh - 230px), 118vw); }
+}
+
+/* very wide or ultrawide screens: type and rows stop growing, the content stays a comfortable reading width */
+@media (min-width: 1700px) {
+  #hike .bio { max-width: 34rem; }
+}
+@media (min-aspect-ratio: 21/9) and (min-width: 1700px) {
+  #hike .x-talk .top-line h2 { font-size: min(13vw, 24vh); }
+  #hike .eb footer .mark { font-size: min(14.5vw, 30vh); }
+}
+
+/* a finger, not a mouse: the controls are big enough to hit, and nothing waits for a hover */
+@media (hover: none) and (pointer: coarse) {
+  #hike .x-talk .chips button, #hike .pr-links a, #hike .pr-links button { min-height: 44px; }
+  #hike .x-talk li a:hover b, #hike .eb-row > button:hover { transform: none; padding-left: inherit; }
+}
+
+/* notches and rounded corners */
+@supports (padding: env(safe-area-inset-left)) {
+  #hike .x-talk .top-line, #hike .x-talk form { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+}
+
+/* ── the stack: the block of chips always fits its box, on every screen ── */
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
+  /* the drawing keeps a strip at the bottom for its title block, so the chips and the block never overlap */
+  #hike .st-iso { inset: 0 0 138px 0; }
+  #hike .st-model { width: min(46vw, 250px); }
+  #hike .st-caption { left: 12px; bottom: 12px; width: min(220px, calc(100% - 24px)); }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  #hike .st-iso { inset: 0 0 0 0; }
+  #hike .st-model { width: min(34vw, 340px); }
+}
+
+/* ── the toolbox: the shake button, the count and the project key are one tidy, even block ── */
+#hike .eb .tb .tb-key { grid-auto-rows: 1fr; }
+#hike .eb .tb .tb-key button { align-items: center; min-height: 3.4rem; }
+@media (max-width: 900px) {
+  #hike .eb .tb .tb-key { --n: 5; }
+  #hike .eb .tb .tb-key li { border-top: 0 !important; border-left: 1px solid rgba(var(--ink-rgb), 0.38) !important; grid-column: auto !important; }
+  #hike .eb .tb .tb-key li:first-child { border-left: 0 !important; }
+  #hike .eb .tb .tb-key button { padding: 12px 12px; font-size: 13px; gap: 8px; }
+}
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
+  /* phones: one clean column of equal rows, number on the left, name beside it */
+  #hike .eb .tb .tb-key { --n: 1; }
+  #hike .eb .tb .tb-key li { border-left: 0 !important; border-top: 1px solid rgba(var(--ink-rgb), 0.38) !important; }
+  #hike .eb .tb .tb-key li:first-child { border-top: 0 !important; }
+  #hike .eb .tb .tb-key button { min-height: 2.9rem; padding: 8px 20px; font-size: 14px; gap: 14px; }
+  #hike .eb .tb .tb-key button .n { width: 1.6rem; flex: none; }
+  /* the box: button and count line up as one block the full width of the page */
+  #hike .eb .tb .tb-head { padding: 22px 20px 20px; gap: 18px; }
+  #hike .eb .tb .tb-right { width: 100%; align-items: stretch; gap: 12px; }
+  #hike .eb .tb .tb-right .tb-read { grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; }
+  #hike .eb .tb .tb-right .tb-read p { margin: 0; }
+}
+/* the field keeps room for the bricks whatever the screen */
+#hike .eb .tb { min-height: 36rem; }
+
+/* ── about on a phone: the live ID card hangs in the background (it only runs while it is on screen, and rests once it has settled) ── */
+@media (max-width: 760px) {
+  #hike .eb-about { grid-template-columns: 1fr; position: relative; overflow: hidden; }
+  #hike .eb-about .portrait { position: absolute; top: 0; right: 0; bottom: 0; width: 60%; z-index: 0; min-height: 0; border: 0; pointer-events: none; opacity: 0.45; }
+  #hike .eb-about .portrait .hanging { position: absolute; inset: 0; height: 100%; min-height: 0; }
+  #hike .eb-about .story-col { position: relative; z-index: 1; order: 0; }
+  #hike .eb-about .lead { padding: 5.5rem 20px 2.2rem; }
+  #hike .eb-about .lead > p:last-child { max-width: 30ch; font-size: 1.05rem; text-shadow: 0 0 14px var(--paper), 0 0 6px var(--paper); }
+  #hike .eb-about .cards { grid-template-columns: 1fr 1fr; background: var(--paper); }
+  #hike .eb-about .cards > div { padding: 16px 16px 22px; min-width: 0; }
+  #hike .eb-about .cards > div + div { border-left: 1px solid var(--rule); border-top: 0; }
+  #hike .eb-about .cards .xb { min-width: 0; width: 100%; max-width: 190px; }
+  #hike .eb-about .cards p:not(.cs-label) { font-size: 0.92rem; margin-bottom: 18px; }
+}

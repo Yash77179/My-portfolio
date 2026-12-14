@@ -78,7 +78,6 @@ export function Numbers() {
   )
 }
 
-export { default as AskMe } from './AskMe'
 export { default as Toolbox } from './Toolbox'
 
 const REASONS = ['I’m hiring', 'I have a project', 'Just saying hi']

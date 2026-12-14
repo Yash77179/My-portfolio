@@ -12,6 +12,17 @@
     <link rel="preload" href="https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=general-sans@200,300,400,500,600,700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=tanker@400&f[]=general-sans@200,300,400,500,600,700&display=swap"></noscript>
     <title>Yash Patil</title>
+    <script>
+      // a refresh starts the whole site again from the very top (the opening, then down): never resume halfway, never jump to an old #anchor
+      try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+        var nav = performance.getEntriesByType('navigation')[0]
+        if (nav && nav.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search)
+        window.addEventListener('beforeunload', function () { window.scrollTo(0, 0) })
+        window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload() })
+        window.scrollTo(0, 0)
+      } catch (e) { /* the page still works without it */ }
+    </script>
   </head>
   <body>
     <div id="root"></div>

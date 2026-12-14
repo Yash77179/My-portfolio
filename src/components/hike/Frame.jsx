@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import GradualBlur from './GradualBlur'
 import './frame.css'
 
 // Two thin vertical guide lines, down the inside of the page. The content sits between them.
@@ -12,7 +13,7 @@ export default function Frame() {
   useEffect(() => {
     const scope = document.querySelector('#hike main')
     if (!scope) return undefined
-    const skip = '.op, .st, .cr-window, .cs, .lv, .x-ticker'
+    const skip = '.op, .st, .cr-window, .pr-window, .cs, .lv, .x-ticker'
     let queued = 0
     const bleed = () => {
       const side = parseFloat(getComputedStyle(document.getElementById('hike')).getPropertyValue('--side')) || 0
@@ -37,13 +38,22 @@ export default function Frame() {
         el.dataset.bleed = String(side)
       })
     }
-    const later = () => { cancelAnimationFrame(queued); queued = requestAnimationFrame(bleed) }
+    // scanning the whole page is expensive, so it only happens when it can matter and never during a scroll:
+    // when elements are added or removed (not when a number or a word changes), after a resize, and now and then while the page is still settling
+    const idle = window.requestIdleCallback ? (fn) => window.requestIdleCallback(fn, { timeout: 1500 }) : (fn) => setTimeout(fn, 200)
+    let busy = 0
+    const later = () => {
+      clearTimeout(busy)
+      busy = setTimeout(() => { cancelAnimationFrame(queued); queued = requestAnimationFrame(() => idle(bleed)) }, 250)
+    }
     later()
-    const watch = new MutationObserver(later)
+    const watch = new MutationObserver((records) => {
+      if (records.some((r) => [...r.addedNodes, ...r.removedNodes].some((n) => n.nodeType === 1))) later()
+    })
     watch.observe(scope, { childList: true, subtree: true })
     window.addEventListener('resize', later)
-    const settle = setInterval(later, 2000) // pictures and fonts change heights
-    return () => { watch.disconnect(); window.removeEventListener('resize', later); clearInterval(settle); cancelAnimationFrame(queued) }
+    const settle = setInterval(later, 5000) // pictures and fonts change heights
+    return () => { watch.disconnect(); window.removeEventListener('resize', later); clearInterval(settle); clearTimeout(busy); cancelAnimationFrame(queued) }
   }, [])
 
   useEffect(() => {
@@ -71,10 +81,13 @@ export default function Frame() {
       }
       root.dataset.tone = tone
     }
+    // the colour under the lines only needs checking a few times a second while scrolling
+    let lastRun = 0
     const queue = () => {
       if (waiting) return
       waiting = true
-      requestAnimationFrame(update)
+      const wait = Math.max(0, 120 - (performance.now() - lastRun))
+      setTimeout(() => requestAnimationFrame(() => { lastRun = performance.now(); update() }), wait)
     }
     update()
     window.addEventListener('scroll', queue, { passive: true })
@@ -89,6 +102,8 @@ export default function Frame() {
     <div className="gr" ref={ref} data-tone="light" aria-hidden="true">
       <i className="v l" />
       <i className="v r" />
+      <GradualBlur className="nav-blur" position="top" target="parent" height="7rem" strength={1.3} layers={6} curve="linear" exponential zIndex={1} />
+      <GradualBlur className="edge-blur" position="bottom" target="parent" height="7rem" strength={1.3} layers={6} curve="linear" exponential zIndex={1} />
     </div>
   )
 }

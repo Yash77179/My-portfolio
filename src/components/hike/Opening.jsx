@@ -161,7 +161,6 @@ export default function Opening() {
         // softening is a crossfade to pre-blurred copies of the same two layers, so nothing has to blur live
         .fromTo('.op-photo > .soft', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 1.15)
         .fromTo('.op-card', { yPercent: 105 }, { yPercent: 0, duration: 0.3, ease: 'power2.out' }, 1)
-        .fromTo('.op-chapters li', { yPercent: 101 }, { yPercent: 0, duration: 0.3, stagger: 0.08, ease: 'power2.out' }, 1.05)
         // the outline is there from the start, in ink on the sheet, and turns pale over the photograph
         .to('.op-frame', { borderColor: 'rgba(239, 238, 234, 0.35)', duration: 0.15 }, 0.85)
         .fromTo(header, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 1)
@@ -201,11 +200,6 @@ export default function Opening() {
           </div>
           <img src="/logo.png" alt="" />
         </div>
-        <ul className="op-chapters">
-          <li><b>Base camp</b>2020 — 2023</li>
-          <li><b>The climb</b>2024 — 2025</li>
-          <li><b>Summit</b>2026 — Today</li>
-        </ul>
 
         <canvas className="op-sheet" ref={canvasRef} aria-hidden="true" />
         <div className="op-lines" aria-hidden="true"><i /><i /><i /><i /></div>

@@ -29,15 +29,11 @@
 #hike .op-card h2 { margin: 0; font: 500 clamp(1.15rem, 1.9vw, 1.7rem)/1.08 'Inter Tight', Arial, sans-serif; letter-spacing: -0.035em; text-transform: none; }
 #hike .op-card p { margin: 0; font-size: 12px; }
 #hike .op-card > img { width: 64px; margin: 16px; align-self: start; filter: drop-shadow(0 0 1px #000); }
-#hike .op-chapters { position: absolute; right: 40px; bottom: 40px; margin: 0; padding: 0; list-style: none; display: flex; overflow: hidden; }
-#hike .op-chapters li { min-width: 130px; padding: 12px 14px; display: flex; flex-direction: column; gap: 22px; font: 500 11px 'Inter Tight', Arial, sans-serif; background: var(--paper); color: var(--ink); border-left: 1px solid rgba(var(--ink-rgb), 0.25); }
-#hike .op-chapters b { font-weight: 500; font-size: 1.15rem; letter-spacing: -0.03em; }
 
 @media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
   #hike .op-giant { top: 13vh; font-size: 22vw; gap: 0.22em; }
   #hike .op-lines i:nth-child(1), #hike .op-lines i:nth-child(3) { display: none; }
   #hike .op-copy .c { bottom: auto; top: 24px; }
-  #hike .op-chapters { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #hike .op { height: 100vh; }

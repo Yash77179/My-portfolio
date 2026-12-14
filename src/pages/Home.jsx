@@ -27,7 +27,7 @@ import Education from '../components/Education'
 
 
 // Lenis
-import Lenis from 'lenis'
+import { smoothScroll } from '../lib/smoothScroll'
 import 'lenis/dist/lenis.css'
 
 function Home() {
@@ -57,27 +57,8 @@ function Home() {
 
   // Initialize Lenis Smooth Scroll
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 2,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const update = (time) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.destroy();
-      lenis.off('scroll', ScrollTrigger.update);
-      gsap.ticker.remove(update);
-    };
+    const { destroy } = smoothScroll()
+    return destroy
   }, []);
 
   // Intersection Observer for Active Section

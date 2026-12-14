@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
+import { smoothScroll } from '../lib/smoothScroll'
 import 'lenis/dist/lenis.css'
 import { useTransition } from '../components/Transition'
 import Btn, { MenuButton } from '../components/hike/Btn'
@@ -36,11 +36,8 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    const lenis = new Lenis({ duration: 1.2 })
+    const { lenis, destroy: stopSmooth } = smoothScroll()
     lenisRef.current = lenis
-    lenis.on('scroll', ScrollTrigger.update)
-    const tick = (time) => lenis.raf(time * 1000)
-    gsap.ticker.add(tick)
     const ctx = gsap.context(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       // wait out the cover, then bring the page in
@@ -50,8 +47,7 @@ export default function ProjectsPage() {
     }, rootRef)
     return () => {
       ctx.revert()
-      gsap.ticker.remove(tick)
-      lenis.destroy()
+      stopSmooth()
     }
   }, [])
 

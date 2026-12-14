@@ -209,7 +209,8 @@ export default function Assistant() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, live, close, endLive, endListening])
-  useEffect(() => { if (open && !live) setTimeout(() => fieldRef.current?.focus({ preventScroll: true }), 320) }, [open, live])
+  // on a phone the keyboard must not pop up by itself: the visitor taps the box when they want to type
+  useEffect(() => { if (open && !live && !window.matchMedia('(hover: none) and (pointer: coarse)').matches) setTimeout(() => fieldRef.current?.focus({ preventScroll: true }), 320) }, [open, live])
 
   // the answer writes itself in, a few letters at a time (when it is being spoken, the voice sets the pace instead)
   useEffect(() => {
@@ -348,7 +349,7 @@ export default function Assistant() {
     setTyped(0)
     setBusy(false)
     anchored.current = -1
-    fieldRef.current?.focus()
+    if (!window.matchMedia('(hover: none) and (pointer: coarse)').matches) fieldRef.current?.focus()
   }
   const openPanel = () => { if (mounted) setOpen(true); else { setMounted(true); requestAnimationFrame(() => requestAnimationFrame(() => setOpen(true))) } }
   const startLive = () => {

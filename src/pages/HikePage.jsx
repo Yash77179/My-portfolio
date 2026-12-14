@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
+import { smoothScroll } from '../lib/smoothScroll'
 import { registerDetails, registerScroller } from '../components/hike/tour'
 import 'lenis/dist/lenis.css'
 import { projects } from '../data/portfolioData'
@@ -90,12 +90,11 @@ export default function HikePage() {
     window.history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
 
-    const lenis = new Lenis({ duration: 1.45, smoothWheel: true })
+    const { lenis, destroy: stopSmooth } = smoothScroll({ duration: 1.35 })
     lenisRef.current = lenis
     const unregister = registerScroller(lenis)
     lenis.scrollTo(0, { immediate: true, force: true })
     requestAnimationFrame(() => window.scrollTo(0, 0))
-    lenis.on('scroll', ScrollTrigger.update)
     // the header steps aside while reading down and returns on the way up
     lenis.on('scroll', ({ direction, scroll }) => {
       if (direction) rootRef.current?.querySelector('.top').classList.toggle('away', direction === 1 && scroll > rootRef.current.querySelector('.op').offsetHeight)
@@ -107,9 +106,6 @@ export default function HikePage() {
       // every time the header came back, which is a hitch on every upward scroll
       if (gr) gr.dataset.nav = scroll > rootRef.current.querySelector('.op').offsetHeight - 80 ? 'on' : ''
     })
-    const tick = (time) => lenis.raf(time * 1000)
-    gsap.ticker.add(tick)
-
     const target = window.location.hash.slice(1)
     const arrive = target && setTimeout(() => {
       ScrollTrigger.refresh()
@@ -139,9 +135,8 @@ export default function HikePage() {
       clearTimeout(settle)
       clearTimeout(arrive)
       mm.revert()
-      gsap.ticker.remove(tick)
       unregister()
-      lenis.destroy()
+      stopSmooth()
     }
   }, [])
 

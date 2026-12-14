@@ -180,6 +180,28 @@ function Caption({ words, at }) {
   )
 }
 
+// The hands-free caption: one line of words that flows in from the right and slides left as each word is said, with the current word held
+// near the left third and the edges melting away. It never grows or wraps, so the box keeps one size and nothing can overflow it.
+function TourCaption({ words, at }) {
+  const win = useRef(null)
+  const track = useRef(null)
+  const marks = useRef([])
+  useLayoutEffect(() => {
+    const el = marks.current[at]
+    const t = track.current
+    const w = win.current
+    if (!el || !t || !w) return
+    t.style.transform = `translateX(${Math.round(w.clientWidth * 0.3 - (el.offsetLeft + el.offsetWidth / 2))}px)`
+  }, [at, words])
+  return (
+    <div className="tour-tick" ref={win} aria-live="off">
+      <p className="tour-track" ref={track}>
+        {words.map((w, i) => <span key={i} ref={(el) => { marks.current[i] = el }} className={i < at ? 'said' : i === at ? 'now' : 'next'}>{w}</span>)}
+      </p>
+    </div>
+  )
+}
+
 // A hands-free conversation, like a call: you talk, when you pause it answers aloud (with the words lighting up as they are said), then it listens again.
 // `ask(question)` gets the answer; the conversation is kept in the chat when the call ends.
 export default function AssistantLive({ ask, onEnd, onMood, onTour }) {
@@ -619,7 +641,7 @@ export default function AssistantLive({ ask, onEnd, onMood, onTour }) {
             <div className="tour-say">
               {place && <p className="tour-where">{placeName[place]}</p>}
               {state === 'speaking' && reading?.words?.length > 0
-                ? <Caption words={reading.words} at={reading.at ?? 0} />
+                ? <TourCaption words={reading.words} at={reading.at ?? 0} />
                 : <p className="tour-hint">{heard && state === 'listening' ? `\u201c${heard}\u201d` : hint}</p>}
             </div>
             <button type="button" className="tour-chat" onClick={() => { tourRef.current.off = true; tourRef.current.manual = false; setTouring(false) }} aria-label="Back to the chat" title="Back to the chat">

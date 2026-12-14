@@ -31,6 +31,7 @@
 #hike .cs-hero .media img { position: absolute; inset: 0; width: 100%; height: 100%; }
 #hike .cs-hero .media .fill { object-fit: cover; filter: blur(44px) saturate(1.2); transform: scale(1.2); }
 #hike .cs-hero .media .whole { object-fit: contain; }
+#hike .cs-hero .media .whole[data-shape='cover'] { object-fit: cover; }
 #hike .cs-hero .media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(var(--ink-rgb), 0.2), rgba(var(--ink-rgb), 0.75)); }
 #hike .cs-hero .front { position: absolute; left: 20px; right: 20px; bottom: 20px; }
 #hike .cs-hero .kind { font-size: 13px; text-transform: uppercase; margin-bottom: 12px; }
@@ -133,7 +134,7 @@
 #hike .cs-end button img { width: auto; height: auto; max-width: 190px; max-height: 130px; justify-self: end; }
 #hike .cs-word { margin-top: 60px; text-align: center; font-size: 19vw; line-height: 0.84; letter-spacing: -0.075em; color: var(--ink); padding-bottom: 0.1em; white-space: nowrap; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
   #hike .cs-bar .xb { min-width: 0; }
   #hike .cs-intro, #hike .cs-grid, #hike .cs-stack .head, #hike .cs-motion { grid-template-columns: 1fr; }
   #hike .cs-intro .cs-cross, #hike .cs-stack .cs-cross { display: none; }

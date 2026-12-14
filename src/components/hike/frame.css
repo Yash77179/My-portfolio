@@ -20,9 +20,16 @@ html { --sbw: 0px; }
 #hike header.top { top: 22px; right: calc(var(--side) + 20px + var(--sbw)); }
 #hike button.brand { top: 24px; left: calc(var(--side) + 20px); }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
   #hike { --side: 10px; --side-px: 10; }
   #hike header.top { top: 18px; right: calc(var(--side) + 14px + var(--sbw)); }
   #hike button.brand { top: 20px; left: calc(var(--side) + 14px); }
 }
 @media (prefers-reduced-motion: reduce) { #hike .gr .v { transition: none; } }
+
+/* The edge blurs: React Bits' GradualBlur along the top edge and the bottom edge, each strongest at the screen edge and fading to nothing
+   toward the middle. They only show once the opening has been scrolled through. No tint and no line. */
+#hike .gr .nav-blur, #hike .gr .edge-blur { opacity: 0; transition: opacity 0.5s; }
+#hike .gr[data-nav='on'] .nav-blur, #hike .gr[data-edge='on'] .edge-blur { opacity: 1; }
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) { #hike .gr .nav-blur, #hike .gr .edge-blur { height: 6.5rem !important; } }
+@media (prefers-reduced-motion: reduce) { #hike .gr .nav-blur, #hike .gr .edge-blur { transition: none; } }

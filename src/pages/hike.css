@@ -122,9 +122,9 @@
 #hike .certs figcaption a { text-decoration: underline; }
 
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
   #hike .hanging { position: relative; height: 80vh; }
-  #hike .hanging .lanyard-wrapper { height: 80vh; }
+  #hike .hanging .lanyard { height: 80vh; }
   #hike .odometer { font-size: 30vw; }
   #hike .rail-window { position: static; height: auto; overflow: visible; }
   #hike .rail-track { display: block; width: auto; height: auto; }
@@ -149,7 +149,7 @@
 
 /* the stops, written on the photograph */
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
 }
 @media (prefers-reduced-motion: reduce) {
 }

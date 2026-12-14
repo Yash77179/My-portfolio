@@ -1,0 +1,1622 @@
+/* The assistant: an orb in the corner that opens into a ruled, numbered transcript, in the site's own language:
+   hairline rules, Antonio capitals, numbered rows that fill with ink, the rolling-label buttons and the hard offset shadow. Colours come from the page theme. */
+#hike { --as-ease: cubic-bezier(0.32, 0.72, 0, 1); --as-rule: rgba(var(--ink-rgb), 0.22); --as-pill: color-mix(in srgb, var(--hot) 55%, #fff); }
+
+/* ───────── the orb: dark glass with glowing ribbons turning inside it, a bright rim and a soft glow; the pace says what it is doing ───────── */
+#hike .as-orb { --spin: 9s; --glow: 0.45; position: relative; display: block; width: 1em; height: 1em; flex: none; border-radius: 50%; overflow: hidden; isolation: isolate; perspective: 1.6em;
+  background: radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--hot) 22%, var(--ink)) 0%, var(--ink) 62%, #000 100%);
+  box-shadow: inset 0 0 0 0.012em rgba(255, 255, 255, 0.55), inset 0 0 0.16em rgba(255, 255, 255, 0.28), inset -0.1em -0.12em 0.3em rgba(var(--hot-rgb), 0.5), 0 0.05em 0.34em rgba(var(--hot-rgb), var(--glow)), 0 0 0 0.01em rgba(var(--ink-rgb), 0.9); transition: box-shadow 0.4s; }
+#hike .as-orb > span { position: absolute; display: block; }
+#hike .as-core { inset: 14%; border-radius: 50%; background: radial-gradient(circle at 58% 62%, rgba(var(--hot-rgb), 0.65), transparent 66%); filter: blur(0.06em); animation: as-breathe calc(var(--spin) * 0.6) ease-in-out infinite; }
+/* four thin rings, each turning about its own tilted axis: seen on edge they swing like ribbons of glass */
+#hike .as-ring { inset: 7%; border-radius: 50%; will-change: transform;
+  background: conic-gradient(from var(--a, 0deg), transparent 0 8%, var(--hot) 28%, #fff 44%, var(--hot) 58%, transparent 80% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 0.075em), #000 calc(100% - 0.06em), #000 calc(100% - 0.012em), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 0.075em), #000 calc(100% - 0.06em), #000 calc(100% - 0.012em), transparent 100%);
+  filter: drop-shadow(0 0 0.03em rgba(var(--hot-rgb), 0.9)); }
+#hike .as-ring.r1 { --a: 0deg; rotate: 28deg; animation: as-swing-y var(--spin) linear infinite; }
+#hike .as-ring.r2 { --a: 140deg; rotate: -52deg; animation: as-swing-x calc(var(--spin) * 1.3) linear infinite reverse; }
+#hike .as-ring.r3 { --a: 250deg; inset: 14%; rotate: 96deg; animation: as-swing-y calc(var(--spin) * 0.8) linear infinite; opacity: 0.85; }
+#hike .as-ring.r4 { --a: 70deg; inset: 2%; rotate: -12deg; opacity: 0.55; animation: as-swing-x calc(var(--spin) * 1.7) linear infinite; }
+#hike .as-shine { inset: 0; border-radius: 50%; background: radial-gradient(ellipse 34% 20% at 32% 20%, rgba(255, 255, 255, 0.7), transparent 100%), radial-gradient(ellipse 60% 14% at 70% 94%, rgba(255, 255, 255, 0.22), transparent 100%); }
+#hike .as-orb[data-mood='thinking'] { --spin: 2.2s; --glow: 0.9; }
+#hike .as-orb[data-mood='speaking'] { --spin: 4.5s; --glow: 0.75; }
+#hike .as-orb[data-mood='listening'] { --spin: 6s; --glow: 0.85; }
+@keyframes as-swing-y { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+@keyframes as-swing-x { from { transform: rotateX(0deg); } to { transform: rotateX(360deg); } }
+@keyframes as-breathe { 50% { scale: 1.25; opacity: 0.7; } }
+#hike .as-orb-xs { font-size: 20px; }
+#hike .as-orb-sm { font-size: 36px; }
+#hike .as-orb-md { font-size: 52px; }
+#hike .as-orb.as-still, #hike .as-orb.as-still * { animation: none !important; }
+#hike .as-orb.gone { opacity: 0; }
+#hike .as-orb.as-fill { font-size: inherit; }
+
+
+
+/* ───────── the orb (the Strands orb, sized by its box; the sphere fills about 84% of it) ───────── */
+#hike .as-gl { position: relative; display: block; flex: none; width: 1em; height: 1em; }
+#hike .as-gl > div { position: relative; width: 100%; height: 100%; }
+#hike .as-gl canvas { display: block; }
+#hike .as-gl-xl { font-size: 136px; }
+#hike .as-gl-md { font-size: 60px; }
+#hike .as-gl-live { font-size: 200px; }
+#hike .as-gl-mark { font-size: 34px; position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+
+/* ───────── the launcher: two cells, like the site's buttons ───────── */
+#hike .as-launch { position: fixed; right: 24px; bottom: 24px; z-index: 59; display: flex; align-items: stretch; height: 64px; overflow: hidden; border: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 5px 5px 0 rgba(var(--ink-rgb), 0.22); transition: opacity 0.3s var(--as-ease), transform 0.3s var(--as-ease), box-shadow 0.4s var(--ease); }
+#hike .as-launch:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 7px 7px 0 var(--hot); }
+#hike .as-launch:active { transform: translate(2px, 2px); }
+#hike .as-launch-orb { display: grid; place-items: center; width: 62px; border-right: 1px solid var(--ink); }
+#hike .as-launch-text { position: relative; display: flex; align-items: center; gap: 12px; overflow: hidden; padding: 0 16px 0 14px; font: 500 12px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0; transition: background 0.5s var(--ease), color 0.5s var(--ease); }
+#hike .as-launch-text > span { position: relative; display: block; white-space: nowrap; transition: transform 0.6s var(--ease); }
+#hike .as-launch-text > span::after { content: attr(data-text); position: absolute; left: 0; bottom: 100%; margin-bottom: 14px; }
+#hike .as-launch-text > b { font-weight: 500; transition: transform 0.6s var(--ease); }
+#hike .as-launch:hover .as-launch-text { background: var(--ink); color: #fff; }
+#hike .as-launch:hover .as-launch-text > span { transform: translateY(calc(100% + 14px)); }
+#hike .as-launch:hover .as-launch-text > b { transform: translate(3px, -3px); }
+#hike .as-launch.away { pointer-events: none; opacity: 0; transform: scale(0.85); }
+
+/* ───────── the panel ───────── */
+#hike .as { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; width: 31rem; height: min(640px, calc(100svh - 48px)); overflow: hidden; background: var(--paper); color: var(--ink); border: 1px solid var(--ink);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 9px 9px 0 rgba(var(--ink-rgb), 0.2); transform-origin: bottom right;
+  opacity: 0; transform: translateY(14px) scale(0.92); filter: blur(6px); pointer-events: none; transition: opacity 0.32s var(--as-ease), transform 0.32s var(--as-ease), filter 0.32s var(--as-ease); }
+#hike .as[data-open] { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+
+#hike .as-head { display: flex; align-items: stretch; flex: none; height: 62px; border-bottom: 1px solid var(--as-rule); }
+#hike .as-id { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 18px; }
+#hike .as-title { margin: 0; font-family: var(--display); font-size: 25px; font-weight: 700; line-height: 1; text-transform: uppercase; letter-spacing: -0.005em; }
+#hike .as-sub { display: flex; align-items: center; gap: 7px; margin: 5px 0 0; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.65; }
+#hike .as-pulse { display: block; width: 6px; height: 6px; border-radius: 50%; background: rgba(var(--ink-rgb), 0.35); }
+#hike .as-pulse.ok { background: #2fb457; box-shadow: 0 0 0 2px rgba(47, 180, 87, 0.22); }
+#hike .as-pulse.on { background: var(--hot); box-shadow: 0 0 0 1px var(--ink); animation: as-blip 0.9s ease-in-out infinite; }
+@keyframes as-blip { 50% { scale: 1.5; } }
+#hike .as-cell { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; width: 62px; border-left: 1px solid var(--as-rule); color: var(--ink); font: 500 11px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; transition: background 0.4s var(--ease), color 0.4s var(--ease); }
+#hike .as-cell svg { width: 18px; height: 18px; flex: none; }
+#hike .as-cell-live { width: auto; padding: 0 16px; }
+#hike .as-cell:hover, #hike .as-cell:focus-visible { background: var(--ink); color: var(--paper); }
+#hike .as-cell-live:hover, #hike .as-cell-live:focus-visible { background: var(--hot); color: var(--ink); }
+
+#hike .as-box { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(var(--ink-rgb), 0.3) transparent; }
+#hike .as-box::-webkit-scrollbar { width: 6px; }
+#hike .as-box::-webkit-scrollbar-thumb { background: rgba(var(--ink-rgb), 0.3); }
+
+/* empty state */
+#hike .as-welcome { display: flex; flex-direction: column; min-height: 100%; text-align: center; }
+#hike .as-stage { position: relative; display: grid; place-items: center; height: 156px; flex: none; }
+#hike .as-stage::before, #hike .as-stage::after { content: ''; position: absolute; background: rgba(var(--ink-rgb), 0.16); }
+#hike .as-stage::before { left: 0; right: 0; top: 50%; height: 1px; }
+#hike .as-stage::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+#hike .as-stage .as-gl { position: relative; z-index: 1; }
+#hike .as-welcome h2 { margin: 2px 0 0; padding: 0 20px; font-size: 2.6rem; line-height: 0.94; }
+#hike .as-welcome h2 i { display: block; margin-top: 4px; font-size: 1.7rem; font-weight: 400; text-transform: none; letter-spacing: -0.01em; color: var(--accent-text, var(--ink)); }
+#hike .as-welcome > p { margin: 10px auto 0; max-width: 40ch; padding: 0 20px; font-size: 12.5px; line-height: 1.45; opacity: 0.65; }
+#hike .as-picks { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--as-rule); text-align: left; }
+#hike .as-picks li + li { border-top: 1px solid var(--as-rule); }
+#hike .as-picks button { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; width: 100%; padding: 11px 20px; overflow: hidden; isolation: isolate; text-align: left; font: 500 14px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.02em; transition: color 0.5s var(--ease), padding 0.5s var(--ease); }
+#hike .as-picks button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+#hike .as-picks button.first::before { background: var(--hot); transform: scaleX(1); }
+#hike .as-picks button:hover, #hike .as-picks button:focus-visible { padding-left: 28px; color: var(--paper); }
+#hike .as-picks button:hover::before, #hike .as-picks button:focus-visible::before { transform: scaleX(1); }
+#hike .as-picks button.first:hover, #hike .as-picks button.first:focus-visible { color: var(--hot); }
+#hike .as-picks button.first:hover::before { background: var(--ink); }
+#hike .as-picks em { font: 500 11px 'Inter Tight', Arial, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; opacity: 0.6; }
+#hike .as-picks b { font-weight: 500; transition: transform 0.4s var(--ease); }
+#hike .as-picks button:hover b { transform: translateX(6px); }
+
+/* the transcript: numbered, ruled */
+#hike .as-turn { padding: 18px 20px 22px; border-top: 1px solid var(--as-rule); animation: as-in 0.4s var(--as-ease) both; }
+#hike .as-turn:first-child { border-top: 0; }
+@keyframes as-in { from { opacity: 0; transform: translateY(8px); } }
+#hike .as-k { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; }
+#hike .as-k b { font-weight: 500; font-variant-numeric: tabular-nums; }
+#hike .as-q { margin: 6px 0 18px; font-family: 'Inter Tight', Arial, sans-serif; font-size: 16.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.025em; text-transform: none; }
+#hike .as-bot { padding-top: 14px; border-top: 1px dashed var(--as-rule); }
+#hike .as-who { height: 26px; margin-bottom: 4px; opacity: 1; }
+#hike .as-who > b { opacity: 0.6; }
+#hike .as-who em { margin-left: auto; font: 500 10.5px 'Inter Tight', Arial, sans-serif; font-style: normal; letter-spacing: 0.05em; opacity: 0.5; }
+#hike .as-mark { position: relative; display: grid; place-items: center; flex: none; width: 22px; height: 22px; }
+#hike .as-mark .as-orb { transition: opacity 0.3s; }
+#hike .as-say { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+#hike .as-say p { margin: 0 0 10px; }
+#hike .as-say p:last-child { margin-bottom: 0; }
+#hike .as-say ul { margin: 0 0 10px; padding-left: 18px; }
+#hike .as-say li + li { margin-top: 4px; }
+#hike .as-say strong { font-weight: 700; }
+#hike .as-say code { padding: 1px 5px; background: rgba(var(--ink-rgb), 0.08); font-size: 0.9em; }
+#hike .as-say a { text-decoration: underline; text-underline-offset: 3px; }
+#hike .as-caret { display: inline-block; width: 7px; height: 1.05em; margin-left: 3px; vertical-align: -0.18em; background: var(--ink); animation: as-blink 0.8s steps(2) infinite; }
+@keyframes as-blink { 50% { opacity: 0; } }
+#hike .as-note { margin: 0; font-size: 13px; opacity: 0.6; }
+#hike .as-think { display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: 0.7; }
+#hike .as-lattice { display: grid; grid-template-columns: repeat(3, 5px); gap: 2.5px; }
+#hike .as-lattice i { display: block; width: 5px; height: 5px; background: var(--ink); opacity: 0.15; animation: as-lat 1.2s linear infinite; animation-delay: calc(var(--d) * 0.15s); }
+@keyframes as-lat { 0%, 100% { opacity: 0.15; } 12% { opacity: 1; } 40% { opacity: 0.15; } }
+#hike .as-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; animation: as-in 0.35s var(--as-ease) both; }
+#hike .as-acts .xb { color: var(--ink); }
+#hike .as-src { flex: 1 1 100%; margin: 4px 0 0; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.55; }
+#hike .as-src b { font-weight: 500; opacity: 0.7; }
+
+/* the composer */
+#hike .as-foot { flex: none; padding: 12px 14px 10px; border-top: 1px solid var(--as-rule); }
+#hike .as-field { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; border: 1px solid var(--ink); background: #fff; transition: box-shadow 0.25s; }
+#hike .as-field:focus-within { box-shadow: 3px 3px 0 var(--hot); }
+#hike .as-field.hear { box-shadow: 0 0 0 3px rgba(var(--hot-rgb), 0.6); }
+#hike .as-field textarea { flex: 1; min-width: 0; min-height: 32px; max-height: 110px; padding: 6px 0; border: 0; outline: 0; resize: none; background: transparent; color: var(--ink); font: 500 14px/1.4 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; }
+#hike .as-field textarea::placeholder { color: rgba(var(--ink-rgb), 0.42); }
+#hike .as-send { flex: none; min-width: 0 !important; }
+#hike .as-send:disabled { opacity: 0.3; pointer-events: none; }
+
+/* the microphone: a pill that opens to the left with a timer and a waveform, with a red bubble that splits off it to cancel */
+#hike .as-micarea { position: relative; flex: none; box-sizing: content-box; width: 40px; height: 40px; transition: padding-left 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+#hike .as-goosvg { position: absolute; }
+#hike .as-goo { position: absolute; inset: 0; pointer-events: none; filter: url(#as-goo); opacity: 0; }
+#hike .as-gs { position: absolute; top: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--as-pill); }
+#hike .as-gb { position: absolute; top: 3px; width: 34px; height: 34px; border-radius: 50%; background: #ffe4e6; }
+@keyframes as-goo-open { 0%, 72% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes as-goo-close { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+#hike .as-cancel { position: absolute; top: 3px; right: 150px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #ffe4e6; color: #e11d48; box-shadow: inset 0 0 0 1px rgba(225, 29, 72, 0.28), 0 6px 14px -6px rgba(225, 29, 72, 0.28);
+  opacity: 0; transform: scale(0.85); pointer-events: none; transition: opacity 0.14s ease, transform 0.18s ease; }
+#hike .as-cancel svg { width: 16px; height: 16px; }
+#hike .as-cancel.on { opacity: 1; transform: none; pointer-events: auto; transition: opacity 0.2s ease 0.62s, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) 0.62s; }
+#hike .as-cancel:active { transform: scale(0.9); }
+#hike .as-mic { position: absolute; top: 0; right: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; width: 40px; height: 40px; overflow: hidden; border: 1px solid rgba(var(--ink-rgb), 0.3); border-radius: 20px; background: transparent; color: var(--ink); transition: width 0.22s var(--as-ease), background-color 0.2s, border-color 0.2s; }
+#hike .as-mic > svg { flex: none; width: 18px; height: 18px; margin-right: 10px; }
+#hike .as-mic:hover:not(:disabled) { background: rgba(var(--hot-rgb), 0.4); border-color: var(--ink); }
+#hike .as-mic:disabled { opacity: 0.3; }
+#hike .as-mic.open { width: 144px; border-color: transparent; background: var(--as-pill); }
+#hike .as-pill-in { position: absolute; left: 14px; right: 42px; top: 0; bottom: 0; display: flex; align-items: center; gap: 9px; opacity: 0; transition: opacity 0.12s; }
+#hike .as-mic.open .as-pill-in { opacity: 1; transition: opacity 0.2s 0.14s; }
+#hike .as-time { min-width: 28px; font: 600 12px 'Inter Tight', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+#hike .as-wave { display: flex; flex: 1; align-items: center; justify-content: space-between; height: 22px; }
+#hike .as-wave i { display: block; width: 2px; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(0.18); animation: as-bar 0.9s ease-in-out infinite; animation-delay: calc(var(--n) * -0.11s); }
+#hike .as-wave.talk i { animation-name: as-bar-talk; animation-duration: 0.6s; }
+@keyframes as-bar { 50% { transform: scaleY(0.5); } }
+@keyframes as-bar-talk { 25% { transform: scaleY(0.9); } 60% { transform: scaleY(0.35); } 85% { transform: scaleY(1); } }
+
+#hike .as-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.65; }
+#hike .as-meta button { display: inline-flex; align-items: center; gap: 8px; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+#hike .as-meta button:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+#hike .as-meta i { position: relative; display: block; width: 22px; height: 12px; border: 1px solid currentColor; transition: background 0.25s; }
+#hike .as-meta i::after { content: ''; position: absolute; left: 1px; top: 1px; width: 8px; height: 8px; background: currentColor; transition: translate 0.25s var(--as-ease); }
+#hike .as-meta button[aria-checked='true'] i { background: var(--hot); }
+#hike .as-meta button[aria-checked='true'] i::after { translate: 10px 0; }
+
+/* Live: a hands-free call */
+#hike .as-live { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+#hike .as-live-top { display: flex; justify-content: space-between; margin: 0; padding: 10px 20px; border-bottom: 1px solid var(--as-rule); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+#hike .as-live-top span { display: flex; align-items: center; gap: 8px; }
+#hike .as-dot { display: block; width: 7px; height: 7px; border-radius: 50%; background: #ff3b30; animation: as-blip 1.2s ease-in-out infinite; }
+#hike .as-live-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 22px; text-align: center; }
+#hike .as-live-orb { display: grid; place-items: center; padding: 0; transition: transform 0.2s; }
+#hike .as-live-orb:active { transform: scale(0.97); }
+#hike .as-live-stage h2 { margin: 0; font-size: 2.4rem; line-height: 1; animation: as-in 0.4s var(--as-ease) both; }
+#hike .as-live-hint { margin: 6px 0 0; font-size: 12px; opacity: 0.6; }
+#hike .as-live-cap { min-height: 86px; margin-top: 14px; max-width: 36ch; }
+#hike .as-live-cap p { margin: 0; }
+#hike .as-live-cap .heard { font: italic 400 19px/1.3 'Newsreader', Georgia, serif; }
+#hike .as-live-cap .read { font-size: 14.5px; line-height: 1.5; }
+#hike .as-live-cap .read span { opacity: 0.3; transition: opacity 0.2s; }
+#hike .as-live-cap .read .said { opacity: 1; }
+#hike .as-live-cap .read .now { opacity: 1; background: var(--hot); }
+#hike .as-live-bar { display: flex; flex: none; height: 58px; border-top: 1px solid var(--as-rule); }
+#hike .as-live-mute { display: grid; place-items: center; flex: none; width: 58px; border-right: 1px solid var(--as-rule); transition: background 0.3s, color 0.3s; }
+#hike .as-live-mute svg { width: 20px; height: 20px; }
+#hike .as-live-mute:hover { background: var(--ink); color: var(--paper); }
+#hike .as-live-mute.on { background: var(--hot); }
+#hike .as-live-bar .as-live-end { flex: 1; height: 100%; min-width: 0; border-width: 0; font-size: 12px; text-transform: uppercase; }
+#hike .as-live-bar .as-live-end .xb-icon { width: 58px; }
+
+#hike .as button:focus-visible, #hike .as-launch:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+#hike .as-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  #hike .as { inset: 10px; width: auto; height: auto; }
+  #hike .as-launch { right: 14px; bottom: 14px; }
+  #hike .as-launch-text { display: none; }
+  #hike .as-launch-orb { border-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hike .as, #hike .as-launch, #hike .as-orb *, #hike .as-turn, #hike .as-acts, #hike .as-live-stage h2 { animation: none !important; transition: opacity 0.2s !important; }
+  #hike .as { filter: none; transform: none; }
+}
+
+/* ═════ Room look: soft rounded glass, haze in the theme colour, pill questions, bubbles ═════ */
+#hike .as { border: 0; border-radius: 28px; background:
+  radial-gradient(120% 55% at 50% -8%, rgba(var(--hot-rgb), 0.38), transparent 62%),
+  radial-gradient(90% 40% at 100% 100%, rgba(var(--hot-rgb), 0.18), transparent 70%),
+  color-mix(in srgb, var(--paper) 94%, #fff);
+  box-shadow: 0 30px 70px -22px rgba(var(--ink-rgb), 0.45), 0 2px 0 rgba(255, 255, 255, 0.7) inset; }
+#hike .as::before { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.14), inset 0 0 0 2px rgba(255, 255, 255, 0.55); }
+#hike .as-head { border-bottom: 0; height: 66px; padding-right: 12px; gap: 4px; align-items: center; }
+#hike .as-title { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; text-transform: none; font-size: 26px; letter-spacing: -0.02em; }
+#hike .as-sub { text-transform: none; font-size: 11.5px; letter-spacing: 0; }
+#hike .as-cell { width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.12); }
+#hike .as-cell-live { width: auto; padding: 0 14px; border-radius: 20px; text-transform: none; font-size: 12.5px; }
+#hike .as-cell:hover, #hike .as-cell:focus-visible { background: var(--ink); color: var(--paper); }
+#hike .as-cell-live:hover, #hike .as-cell-live:focus-visible { background: var(--hot); color: var(--ink); }
+#hike .as-stage::before, #hike .as-stage::after { display: none; }
+#hike .as-welcome h2 { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; text-transform: none; font-size: 2.1rem; letter-spacing: -0.03em; line-height: 1.02; }
+#hike .as-welcome h2 i { font-size: inherit; color: var(--ink); opacity: 0.55; }
+#hike .as-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 20px 18px; border: 0; }
+#hike .as-picks li + li { border: 0; }
+#hike .as-picks button { display: flex; align-items: center; gap: 6px; width: auto; padding: 9px 15px; border-radius: 999px; background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.14); font-size: 13px; transition: background 0.3s, transform 0.3s var(--as-ease), box-shadow 0.3s; }
+#hike .as-picks button::before { display: none; }
+#hike .as-picks button.first { background: rgba(255, 255, 255, 0.6); }
+#hike .as-picks button:hover, #hike .as-picks button:focus-visible, #hike .as-picks button.first:hover { padding-left: 15px; color: var(--ink); background: rgba(var(--hot-rgb), 0.55); transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.3); }
+#hike .as-picks em, #hike .as-picks b { display: none; }
+#hike .as-turn { border-top: 0; padding: 10px 18px 14px; }
+#hike .as-turn > .as-k { display: none; }
+#hike .as-q { margin: 0 0 14px auto; width: fit-content; max-width: 86%; padding: 10px 15px; border-radius: 20px 20px 6px 20px; background: rgba(var(--hot-rgb), 0.5); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.12); font-size: 14px; font-weight: 500; }
+#hike .as-bot { border-top: 0; padding-top: 0; }
+#hike .as-who > b { display: none; }
+#hike .as-who em { margin-left: 0; font-size: 11px; text-transform: none; letter-spacing: 0; }
+#hike .as-say { padding-left: 2px; }
+#hike .as-say code { border-radius: 4px; }
+#hike .as-caret { width: 3px; border-radius: 2px; background: var(--hot); box-shadow: 0 0 0 1px var(--ink); }
+#hike .as-lattice i { border-radius: 50%; }
+#hike .as-foot { border-top: 0; padding: 8px 14px 12px; }
+#hike .as-field { padding: 4px 4px 4px 16px; border: 0; border-radius: 26px; background: rgba(255, 255, 255, 0.78); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.16), 0 10px 24px -14px rgba(var(--ink-rgb), 0.4); backdrop-filter: blur(10px); }
+#hike .as-field:focus-within { box-shadow: inset 0 0 0 1px var(--ink), 0 10px 24px -14px rgba(var(--ink-rgb), 0.4); }
+#hike .as-field.hear { box-shadow: inset 0 0 0 1px var(--ink), 0 0 0 4px rgba(var(--hot-rgb), 0.55); }
+#hike .as .xb { border-radius: 999px; overflow: hidden; }
+#hike .as-meta { text-transform: none; font-size: 11px; letter-spacing: 0; }
+#hike .as-meta i { border-radius: 8px; }
+#hike .as-meta i::after { border-radius: 50%; }
+#hike .as-live-top { border-bottom: 0; }
+#hike .as-live-cap .read .now { border-radius: 4px; }
+#hike .as-live-stage h2 { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 500; text-transform: none; font-size: 2.2rem; letter-spacing: -0.03em; }
+#hike .as-live-bar { border-top: 0; height: auto; padding: 10px 14px 14px; gap: 8px; align-items: center; }
+#hike .as-live-mute { width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.16); }
+#hike .as-live-bar .as-live-end { height: 48px; border-radius: 999px; }
+#hike .as-launch { height: 60px; border: 0; border-radius: 30px; background: color-mix(in srgb, var(--paper) 92%, #fff); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.16), 0 16px 34px -12px rgba(var(--ink-rgb), 0.5); }
+#hike .as-launch:hover { box-shadow: inset 0 0 0 1px var(--ink), 0 16px 34px -12px rgba(var(--ink-rgb), 0.5); }
+#hike .as-launch-orb { width: 60px; border-right: 0; }
+#hike .as-launch-text { padding: 0 20px 0 2px; background: transparent !important; color: var(--ink) !important; text-transform: none; font-size: 14px; }
+#hike .as-launch:hover .as-launch-text > span { transform: none; }
+@media (max-width: 560px) { #hike .as { border-radius: 24px; } #hike .as-launch-orb { width: 60px; } }
+
+/* ═════ Squared: edges almost square, with only a tiny curve ═════ */
+#hike { --as-r: 3px; }
+#hike .as, #hike .as::before { border-radius: var(--as-r); }
+#hike .as-cell, #hike .as-cell-live, #hike .as-picks button, #hike .as-field, #hike .as .xb,
+#hike .as-live-mute, #hike .as-live-bar .as-live-end, #hike .as-launch, #hike .as-mic, #hike .as-cancel { border-radius: var(--as-r); }
+#hike .as-q { border-radius: var(--as-r); }
+#hike .as-meta i, #hike .as-meta i::after, #hike .as-lattice i, #hike .as-caret { border-radius: 1px; }
+#hike .as-gs, #hike .as-gb { border-radius: 8px; }
+#hike .as-launch-orb { border-radius: var(--as-r) 0 0 var(--as-r); }
+@media (max-width: 560px) { #hike .as { border-radius: var(--as-r); } }
+
+/* ═════ Minimised: only the orb ═════ */
+#hike .as-launch { width: 72px; height: 72px; padding: 0; overflow: visible; background: transparent; box-shadow: none; border-radius: 50%; }
+#hike .as-launch:hover { box-shadow: none; transform: scale(1.08); }
+#hike .as-launch:active { transform: scale(0.96); }
+#hike .as-launch-orb { width: 72px; height: 72px; border-radius: 50%; filter: drop-shadow(0 10px 16px rgba(var(--ink-rgb), 0.35)); }
+#hike .as-launch-text { display: none; }
+
+/* ═════ Typography: the site's own (Antonio capitals, Newsreader italic accent, Inter Tight) ═════ */
+#hike .as-head { height: 72px; }
+#hike .as-id { padding-left: 20px; }
+#hike .as-title { font-family: var(--display); font-style: normal; font-weight: 700; text-transform: uppercase; font-size: 30px; line-height: 0.95; letter-spacing: 0; }
+#hike .as-sub { margin-top: 6px; font: 500 10.5px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6; }
+#hike .as-cell-live { font: 500 11px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+#hike .as-welcome h2 { font-family: var(--display); font-style: normal; font-weight: 700; text-transform: uppercase; font-size: 2.7rem; line-height: 0.92; letter-spacing: 0; }
+#hike .as-welcome h2 i { display: block; margin-top: 2px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-weight: 400; text-transform: none; font-size: 1.9rem; letter-spacing: -0.02em; color: var(--accent-text, var(--ink)); opacity: 1; }
+#hike .as-welcome > p { font-size: 12.5px; }
+#hike .as-live-stage h2 { font-family: var(--display); font-style: normal; font-weight: 700; text-transform: uppercase; font-size: 2.5rem; letter-spacing: 0; }
+#hike .as-picks button { font: 500 13px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; }
+#hike .as-meta { font: 500 10px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ═════ Header status: a small chip with a live pulse ═════ */
+#hike .as-head { height: 76px; border-bottom: 1px solid rgba(var(--ink-rgb), 0.14); }
+#hike .as-id { gap: 7px; }
+#hike .as-sub { align-self: flex-start; gap: 7px; margin: 0; padding: 3px 9px 3px 7px; border-radius: 2px; background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.2); font: 600 9.5px/1 'Inter Tight', Arial, sans-serif; letter-spacing: 0.1em; opacity: 1; transition: background 0.3s; }
+#hike .as-pulse { position: relative; width: 7px; height: 7px; background: #1fb455; box-shadow: none; animation: none; }
+#hike .as-pulse.ok::after, #hike .as-pulse.on::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: as-ping 1.8s ease-out infinite; }
+#hike .as-pulse.on { background: var(--ink); box-shadow: none; animation: none; }
+#hike .as-head:has(.as-pulse.on) .as-sub { background: var(--hot); }
+@keyframes as-ping { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+
+/* no status line in the header */
+
+#hike .as-head { height: 64px; }
+#hike .as-title { font-size: 28px; }
+
+/* ═════ Premium pass ═════ */
+#hike .as { background:
+  radial-gradient(110% 50% at 50% -10%, rgba(var(--hot-rgb), 0.3), transparent 65%),
+  linear-gradient(180deg, color-mix(in srgb, var(--paper) 96%, #fff), var(--paper)); }
+#hike .as-head { height: 72px; align-items: center; border-bottom: 1px solid var(--ink); }
+#hike .as-id { display: block; justify-content: initial; padding: 0 20px; }
+#hike .as-title { display: block; font-size: 29px; line-height: 0.9; }
+#hike .as-sub { display: block; align-self: auto; margin: 3px 0 0; padding: 0; background: none; box-shadow: none; font: italic 400 15px/1 'Newsreader', Georgia, serif; text-transform: none; letter-spacing: -0.01em; opacity: 0.65; }
+#hike .as-cell, #hike .as-cell-live { height: 100%; width: 72px; border-radius: 0; background: transparent; box-shadow: none; border-left: 1px solid var(--ink); }
+#hike .as-cell-live { width: auto; padding: 0 18px; }
+#hike .as-head { padding-right: 0; gap: 0; }
+#hike .as-cell:hover, #hike .as-cell:focus-visible { background: var(--ink); color: var(--paper); }
+#hike .as-cell-live:hover, #hike .as-cell-live:focus-visible { background: var(--hot); color: var(--ink); }
+
+#hike .as-stage { height: 168px; }
+#hike .as-stage::before { display: block; inset: auto; left: 50%; top: 50%; width: 214px; height: 214px; translate: -50% -50%; background: none; border: 1px solid rgba(var(--ink-rgb), 0.16); border-radius: 50%; }
+#hike .as-stage::after { display: block; inset: auto; left: 50%; top: 50%; width: 156px; height: 156px; translate: -50% -50%; background: none; border: 1px dashed rgba(var(--ink-rgb), 0.2); border-radius: 50%; }
+#hike .as-welcome h2 { margin-top: 10px; font-size: 2.5rem; }
+#hike .as-welcome > p { max-width: 36ch; margin-top: 12px; font-size: 12px; }
+
+#hike .as-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 20px 18px 18px; padding: 0; border: 1px solid var(--ink); background: rgba(255, 255, 255, 0.5); text-align: left; }
+#hike .as-picks li { display: block; border: 0 !important; border-bottom: 1px solid rgba(var(--ink-rgb), 0.22) !important; }
+#hike .as-picks li:nth-child(odd) { border-right: 1px solid rgba(var(--ink-rgb), 0.22) !important; }
+#hike .as-picks li:nth-last-child(-n+2) { border-bottom: 0 !important; }
+#hike .as-picks button, #hike .as-picks button.first { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; width: 100%; min-height: 88px; padding: 11px 13px 12px; border-radius: 0; background: transparent; box-shadow: none; text-align: left; font: 500 14px/1.18 'Inter Tight', Arial, sans-serif; letter-spacing: -0.02em; transform: none; transition: color 0.45s var(--ease); }
+#hike .as-picks button::before { display: block; content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform 0.45s var(--ease); }
+#hike .as-picks button.first::before { background: var(--hot); transform: scaleY(1); }
+#hike .as-picks button:hover, #hike .as-picks button:focus-visible, #hike .as-picks button.first:hover { padding: 11px 13px 12px; color: var(--paper); background: transparent; transform: none; box-shadow: none; }
+#hike .as-picks button:hover::before, #hike .as-picks button:focus-visible::before { transform: scaleY(1); }
+#hike .as-picks button.first:hover { color: var(--paper); }
+#hike .as-picks button.first:hover::before { background: var(--ink); }
+#hike .as-picks em, #hike .as-picks b { display: block; }
+#hike .as-picks em { position: absolute; top: 10px; right: 12px; font-size: 10px; letter-spacing: 0.06em; opacity: 0.55; }
+#hike .as-picks span { max-width: 14ch; }
+#hike .as-picks b { align-self: flex-start; font-size: 15px; line-height: 1; }
+#hike .as-picks button:hover b { transform: translateX(5px); }
+
+#hike .as-q { background: var(--ink); color: var(--paper); box-shadow: none; font-weight: 500; }
+#hike .as-foot { border-top: 1px solid var(--ink); padding: 12px 14px 10px; background: rgba(255, 255, 255, 0.35); }
+#hike .as-field { box-shadow: inset 0 0 0 1px var(--ink); background: #fff; backdrop-filter: none; }
+#hike .as-field:focus-within { box-shadow: inset 0 0 0 1px var(--ink), 3px 3px 0 var(--hot); }
+#hike .as-stage { height: 150px; overflow: hidden; }
+#hike .as-stage::before { width: 176px; height: 176px; }
+#hike .as-stage::after { width: 134px; height: 134px; }
+#hike .as-gl-xl { font-size: 118px; }
+#hike .as-welcome h2 { margin-top: 6px; font-size: 2.2rem; }
+#hike .as-welcome h2 i { font-size: 1.6rem; }
+#hike .as-welcome > p { display: none; }
+#hike .as-picks { margin-top: 16px; }
+#hike .as-picks button, #hike .as-picks button.first { align-items: flex-start; grid-template-columns: none; min-height: 76px; }
+#hike .as-picks span { display: block; padding: 0; text-align: left; }
+
+/* ═════ Cleaner: no rings, plain question list, flat mic + cancel ═════ */
+#hike .as-stage::before, #hike .as-stage::after { display: none; }
+#hike .as-stage { height: 136px; overflow: visible; }
+#hike .as-welcome h2 { font-size: 2.1rem; }
+#hike .as-picks { display: block; margin: 18px 0 0; padding: 0; border: 0; border-top: 1px solid rgba(var(--ink-rgb), 0.18); background: none; }
+#hike .as-picks li, #hike .as-picks li:nth-child(odd), #hike .as-picks li:nth-last-child(-n+2) { border: 0 !important; border-bottom: 1px solid rgba(var(--ink-rgb), 0.18) !important; }
+#hike .as-picks button, #hike .as-picks button.first { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding: 12px 22px; font: 500 14px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.015em; }
+#hike .as-picks button::before, #hike .as-picks button.first::before { background: rgba(var(--hot-rgb), 0.6); transform: scaleX(0); transform-origin: left; }
+#hike .as-picks button:hover, #hike .as-picks button:focus-visible, #hike .as-picks button.first:hover { padding: 12px 22px; color: var(--ink); }
+#hike .as-picks button:hover::before, #hike .as-picks button:focus-visible::before, #hike .as-picks button.first:hover::before { transform: scaleX(1); background: rgba(var(--hot-rgb), 0.6); }
+#hike .as-picks em { display: none; }
+#hike .as-picks span { max-width: none; }
+#hike .as-picks b { align-self: center; font-size: 14px; opacity: 0.5; }
+#hike .as-picks button:hover b { opacity: 1; }
+
+/* mic: a flat square button that widens into a flat bar; the cancel is a small red square */
+#hike .as-goo { display: none; }
+#hike .as-mic { border-radius: var(--as-r); border: 1px solid rgba(var(--ink-rgb), 0.35); }
+#hike .as-mic.open { border-color: var(--ink); background: var(--hot); }
+#hike .as-cancel { width: 40px; height: 40px; top: 0; border-radius: var(--as-r); background: #ffe4e6; color: #e11d48; box-shadow: inset 0 0 0 1px #e11d48; transition: opacity 0.2s, background 0.2s; transform: none; }
+#hike .as-cancel.on { transition: opacity 0.2s 0.1s, background 0.2s; transform: none; }
+#hike .as-cancel:hover { background: #e11d48; color: #fff; }
+#hike .as-micarea { transition: padding-left 0.25s var(--as-ease); }
+
+/* smaller mic and send; the open mic bar and the cancel spread further left */
+#hike .as-field { padding: 3px 3px 3px 14px; gap: 6px; }
+#hike .as-micarea { width: 32px; height: 32px; }
+#hike .as-mic { width: 32px; height: 32px; }
+#hike .as-mic > svg { width: 15px; height: 15px; margin-right: 8px; }
+#hike .as-mic.open { width: 190px; }
+#hike .as-pill-in { left: 12px; right: 32px; gap: 10px; }
+#hike .as-time { font-size: 11px; }
+#hike .as-wave { height: 18px; }
+#hike .as-cancel { width: 32px; height: 32px; right: 196px; }
+#hike .as-cancel svg { width: 14px; height: 14px; }
+#hike .as-field textarea { min-height: 28px; padding: 4px 0; font-size: 13.5px; }
+#hike .as-send, #hike .as-send.xb { height: 28px; font-size: 10px; }
+#hike .as-send .xb-icon { width: 28px; }
+#hike .as .xb.xb-sm.as-send { height: 28px; }
+#hike .as .xb.xb-sm.as-send .xb-icon { width: 28px; }
+#hike .as .xb.xb-sm.as-send .xb-text { padding: 0 10px; }
+
+/* one easing and one duration drive the whole mic: the space, the bar and the cancel move together, in both directions */
+#hike .as-micarea, #hike .as-mic, #hike .as-cancel, #hike .as-pill-in { --mt: 0.42s; --me: cubic-bezier(0.32, 0.72, 0, 1); }
+#hike .as-micarea { transition: padding-left var(--mt) var(--me); }
+#hike .as-mic { transition: width var(--mt) var(--me), background-color 0.3s, border-color 0.3s; }
+#hike .as-cancel, #hike .as-cancel.on { transform-origin: right center; transition: transform var(--mt) var(--me), opacity 0.28s ease; }
+#hike .as-cancel { opacity: 0; transform: translateX(150px) scaleX(0.4); }
+#hike .as-cancel.on { opacity: 1; transform: none; }
+#hike .as-pill-in, #hike .as-mic.open .as-pill-in { transition: opacity 0.2s ease; }
+#hike .as-mic.open .as-pill-in { transition-delay: 0.18s; }
+
+/* ═════ Questions: a label and outlined tags that flow, filling with ink on hover ═════ */
+#hike .as-try { display: flex; align-items: center; gap: 12px; margin: 20px 20px 12px; font: 500 10px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+#hike .as-try::before, #hike .as-try::after { content: ''; flex: 1; height: 1px; background: rgba(var(--ink-rgb), 0.25); }
+#hike .as-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0 20px 20px; border: 0; }
+#hike .as-picks li, #hike .as-picks li:nth-child(odd), #hike .as-picks li:nth-last-child(-n+2) { display: block; border: 0 !important; }
+#hike .as-picks button, #hike .as-picks button.first { display: inline-flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 9px; width: auto; min-height: 0; padding: 9px 12px 9px 13px; border-radius: var(--as-r); background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.3); font: 500 13px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; transition: color 0.35s var(--ease), box-shadow 0.35s, transform 0.35s var(--ease); }
+#hike .as-picks button::before, #hike .as-picks button.first::before { background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s var(--ease); }
+#hike .as-picks button:hover, #hike .as-picks button:focus-visible, #hike .as-picks button.first:hover { padding: 9px 12px 9px 13px; color: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); transform: translateY(-2px); }
+#hike .as-picks button:hover::before, #hike .as-picks button:focus-visible::before, #hike .as-picks button.first:hover::before { background: var(--ink); transform: scaleY(1); }
+#hike .as-picks b { display: block; font-size: 12px; opacity: 0.45; transition: transform 0.4s var(--ease), opacity 0.3s; }
+#hike .as-picks button:hover b { opacity: 1; transform: translate(2px, -2px); }
+#hike .as-welcome > p.as-try { display: flex; max-width: none; padding: 0; margin: 26px 20px 14px; }
+#hike .as-picks li button:hover, #hike .as-picks li button:focus-visible { color: var(--paper); }
+#hike .as-picks li button:hover span, #hike .as-picks li button:hover b { color: var(--paper); opacity: 1; }
+#hike .as-stage { height: 160px; }
+#hike .as-welcome h2 { margin-top: 10px; }
+
+/* ═════ Questions as an index, like the site's project list: big Antonio lines, hairline rules, a wipe on hover. No tags, no label. ═════ */
+#hike .as-welcome > p.as-try { display: none; }
+#hike .as-stage { height: 128px; }
+#hike .as-gl-xl { font-size: 104px; }
+#hike .as-welcome h2 { font-size: 1.9rem; margin-top: 4px; }
+#hike .as-welcome h2 i { font-size: 1.4rem; }
+#hike .as-picks { display: block; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+#hike .as-picks li { display: block; border: 0 !important; border-bottom: 1px solid rgba(var(--ink-rgb), 0.2) !important; }
+#hike .as-picks li:last-child { border-bottom: 0 !important; }
+#hike .as-picks button, #hike .as-picks button.first { display: grid; grid-template-columns: 30px minmax(0, 1fr) 18px; align-items: center; gap: 6px; width: 100%; padding: 9px 20px; border-radius: 0; background: none; box-shadow: none; font: 700 19px/1.1 var(--display); text-transform: uppercase; letter-spacing: 0.005em; text-align: left; transform: none; transition: color 0.4s var(--ease); }
+#hike .as-picks button::before, #hike .as-picks button.first::before { background: var(--hot); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+#hike .as-picks li button:hover, #hike .as-picks li button:focus-visible, #hike .as-picks li button.first:hover { padding: 9px 20px; color: var(--ink); box-shadow: none; transform: none; }
+#hike .as-picks li button:hover::before, #hike .as-picks li button:focus-visible::before { background: var(--hot); transform: scaleX(1); }
+#hike .as-picks em { display: block; position: static; font: 500 10px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.06em; opacity: 0.5; }
+#hike .as-picks span { display: block; max-width: none; }
+#hike .as-picks b { font: 500 15px 'Inter Tight', Arial, sans-serif; opacity: 0.4; }
+#hike .as-picks li button:hover b { opacity: 1; transform: translateX(3px); }
+#hike .as-picks li button:hover span, #hike .as-picks li button:hover b, #hike .as-picks li button:focus-visible span { color: var(--ink); }
+#hike .as-picks li { border-bottom: 1px solid rgba(var(--ink-rgb), 0.2) !important; }
+
+/* ═════ The welcome is just the orb and the line; questions live behind "/ask" ═════ */
+#hike .as-welcome { justify-content: center; padding-bottom: 24px; }
+#hike .as-stage { height: 190px; }
+#hike .as-gl-xl { font-size: 150px; }
+#hike .as-welcome h2 { font-size: 2.4rem; margin-top: 8px; }
+#hike .as-welcome h2 i { font-size: 1.7rem; }
+#hike .as-welcome > p { display: block; margin-top: 12px; }
+
+#hike .as-tip { margin: 0 2px 9px; font: 500 11px 'Inter Tight', Arial, sans-serif; opacity: 0.75; }
+#hike .as-tip button { padding: 1px 6px; border-radius: 2px; background: rgba(var(--ink-rgb), 0.08); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.18); font: 600 11px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; transition: background 0.3s, color 0.3s; }
+#hike .as-tip button:hover { background: var(--ink); color: var(--paper); }
+
+#hike .as-menu { margin: 0 0 9px; border: 1px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 rgba(var(--ink-rgb), 0.18); animation: as-in 0.2s var(--as-ease) both; }
+#hike .as-menu-h { display: flex; justify-content: space-between; margin: 0; padding: 7px 12px; border-bottom: 1px solid rgba(var(--ink-rgb), 0.18); font: 500 9.5px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+#hike .as-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; text-align: left; font: 500 13.5px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; transition: background 0.2s; }
+#hike .as-menu button + button { border-top: 1px solid rgba(var(--ink-rgb), 0.1); }
+#hike .as-menu button.on { background: var(--hot); }
+#hike .as-menu .cmd { font: 600 13px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+#hike .as-menu em { font-style: normal; opacity: 0.6; font-size: 12px; }
+#hike .as-menu b { margin-left: auto; font-weight: 500; opacity: 0; }
+#hike .as-menu button.on b { opacity: 0.7; }
+/* the menu floats over the conversation instead of squeezing it */
+#hike .as-foot { position: relative; }
+#hike .as-menu { position: absolute; left: 14px; right: 14px; bottom: calc(100% - 10px); z-index: 6; margin: 0; }
+
+/* Live: a bigger icon with a tiny word beneath; on hover the bars rise and fall like music */
+#hike .as-cell-live { flex-direction: column; gap: 5px; width: 64px; padding: 0; font: 600 8px/1 'Inter Tight', Arial, sans-serif; letter-spacing: 0.14em; }
+#hike .as-eq { display: flex; align-items: center; justify-content: center; gap: 3px; height: 26px; }
+#hike .as-eq i { display: block; width: 3px; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(var(--h)); transform-origin: center; transition: transform 0.3s var(--ease); }
+#hike .as-eq i:nth-child(1) { --h: 0.35; } #hike .as-eq i:nth-child(2) { --h: 0.7; } #hike .as-eq i:nth-child(3) { --h: 1; } #hike .as-eq i:nth-child(4) { --h: 0.6; } #hike .as-eq i:nth-child(5) { --h: 0.3; }
+#hike .as-cell-live:hover .as-eq i, #hike .as-cell-live:focus-visible .as-eq i { animation: as-eq 0.9s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -0.17s); }
+#hike .as-eq i:nth-child(2) { --n: 1; } #hike .as-eq i:nth-child(3) { --n: 2; } #hike .as-eq i:nth-child(4) { --n: 3; } #hike .as-eq i:nth-child(5) { --n: 4; }
+@keyframes as-eq { 0%, 100% { transform: scaleY(0.25); } 30% { transform: scaleY(1); } 55% { transform: scaleY(0.45); } 80% { transform: scaleY(0.85); } }
+#hike .as-cell-live { gap: 4px; font: 600 5.5px/1 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; }
+
+/* ═════ A calmer menu and a flat input ═════ */
+#hike .as-field, #hike .as-field:focus-within, #hike .as-field.hear { box-shadow: none; border: 1px solid rgba(var(--ink-rgb), 0.35); background: #fff; transition: border-color 0.25s, box-shadow 0.25s; }
+#hike .as-field:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(var(--hot-rgb), 0.35); }
+#hike .as-field.hear { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(var(--hot-rgb), 0.5); }
+
+#hike .as-menu { border: 1px solid rgba(var(--ink-rgb), 0.55); background: color-mix(in srgb, var(--paper) 88%, #fff); box-shadow: 0 18px 40px -16px rgba(var(--ink-rgb), 0.45); backdrop-filter: blur(14px); overflow: hidden; }
+#hike .as-menu-h { padding: 11px 16px 9px; border-bottom: 1px solid rgba(var(--ink-rgb), 0.12); font: 500 9px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; opacity: 0.5; }
+#hike .as-menu button { position: relative; gap: 14px; padding: 11px 16px; font: 500 13.5px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.015em; }
+#hike .as-menu button + button { border-top: 1px solid rgba(var(--ink-rgb), 0.07); }
+#hike .as-menu button::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--hot); box-shadow: 0 0 0 0.5px var(--ink); transform: scaleY(0); transition: transform 0.25s var(--ease); }
+#hike .as-menu button.on { background: rgba(var(--hot-rgb), 0.16); }
+#hike .as-menu button.on::before { transform: scaleY(1); }
+#hike .as-menu i { font: 500 9.5px 'Inter Tight', Arial, sans-serif; font-style: normal; font-variant-numeric: tabular-nums; letter-spacing: 0.06em; opacity: 0.4; }
+#hike .as-menu .cmd { padding: 2px 7px; border-radius: 2px; background: rgba(var(--ink-rgb), 0.06); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.18); font: 600 12px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+#hike .as-menu em { margin-left: auto; font: italic 400 14px 'Newsreader', Georgia, serif; opacity: 0.55; }
+#hike .as-menu b { margin-left: 4px; font-size: 12px; transition: transform 0.25s var(--ease), opacity 0.2s; }
+#hike .as-menu button.on b { transform: translateX(2px); opacity: 0.8; }
+#hike .as-menu button:not(:has(em)) b { margin-left: auto; }
+#hike .as-send:not(:disabled) { box-shadow: none; }
+#hike .as-menu { box-shadow: 0 -14px 30px -18px rgba(var(--ink-rgb), 0.4); }
+
+/* ═════ Minimal menu: small, no header, no boxes inside boxes ═════ */
+#hike .as-menu { left: 14px; right: auto; width: max-content; min-width: 220px; max-width: calc(100% - 28px); bottom: calc(100% - 8px); padding: 4px 0; border: 1px solid rgba(var(--ink-rgb), 0.4); background: var(--paper); box-shadow: 0 -8px 22px -14px rgba(var(--ink-rgb), 0.35); backdrop-filter: none; }
+#hike .as-menu-h { display: none; }
+#hike .as-menu button { gap: 12px; padding: 6px 12px; font: 500 12.5px/1.2 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; }
+#hike .as-menu button + button { border-top: 0; }
+#hike .as-menu button::before { display: none; }
+#hike .as-menu button.on { background: rgba(var(--hot-rgb), 0.45); }
+#hike .as-menu i { display: none; }
+#hike .as-menu .cmd { padding: 0; background: none; box-shadow: none; font: 600 12px ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+#hike .as-menu em { margin-left: auto; padding-left: 14px; font: 400 11.5px 'Inter Tight', Arial, sans-serif; font-style: normal; opacity: 0.5; }
+#hike .as-menu b { display: none; }
+#hike .as-menu { min-width: 270px; padding: 5px 0; }
+#hike .as-menu button { gap: 14px; padding: 8px 15px; font-size: 13.5px; }
+#hike .as-menu .cmd { font-size: 13px; }
+#hike .as-menu em { font-size: 12px; }
+
+/* Listen and Copy: plain square buttons; the icons do the talking (play becomes pause, the two sheets come together and a tick draws) */
+#hike .as-acts { gap: 8px; }
+#hike .as-act { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 13px 0 10px; border-radius: var(--as-r); background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.32); font: 600 10px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.08em; transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
+#hike .as-act:hover, #hike .as-act:focus-visible { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
+#hike .as-act.on { background: rgba(var(--hot-rgb), 0.55); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+#hike .as-act.on:hover { background: var(--ink); color: var(--paper); }
+#hike .as-act span { color: inherit; }
+#hike .as-ico { width: 15px; height: 15px; flex: none; overflow: visible; fill: currentColor; stroke: none; }
+#hike .as-ico-play path { transition: d 0.38s cubic-bezier(0.65, 0, 0.35, 1); }
+#hike .as-act.on .as-ico-play .l { d: path('M6 4L10 4V20L6 20Z'); }
+#hike .as-act.on .as-ico-play .r { d: path('M14 4L18 4V20L14 20Z'); }
+#hike .as-ico-copy { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#hike .as-ico-copy rect { transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1), fill 0.3s; }
+#hike .as-ico-copy .tick { stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset 0.3s ease; }
+#hike .as-act.on .as-ico-copy .back { transform: translate(-5px, -5px); }
+#hike .as-act.on .as-ico-copy .front { transform: translate(2.5px, 2.5px); }
+#hike .as-act.on .as-ico-copy .tick { stroke-dashoffset: 0; transition-delay: 0.3s; transform: translate(2.5px, 2.5px); }
+
+/* ═════ Live: a calm call screen ═════ */
+#hike .as-live { animation: as-live-in 0.55s var(--as-ease) both; }
+@keyframes as-live-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+#hike .as-live-stage .as-live-orb { animation: as-orb-in 0.8s var(--as-ease) both; }
+@keyframes as-orb-in { from { opacity: 0; transform: scale(0.6); filter: blur(8px); } }
+#hike .as-live-top { justify-content: center; gap: 10px; padding: 14px 20px 0; border: 0; }
+#hike .as-live-top .as-eq-live { height: 12px; gap: 2px; opacity: 0.7; }
+#hike .as-live-top .as-eq-live i { width: 2px; animation: as-eq 1s ease-in-out infinite; animation-delay: calc(var(--n, 0) * -0.17s); }
+#hike .as-live-clock { font: 500 11px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.12em; opacity: 0.6; }
+#hike .as-live-bar { display: flex; gap: 10px; height: auto; padding: 12px 16px 16px; border-top: 0; }
+#hike .as-live-mute, #hike .as-live-end { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; border-radius: var(--as-r); font: 600 11px 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.1em; transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
+#hike .as-live-mute { width: auto; padding: 0 18px; background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.35); border: 0; }
+#hike .as-live-mute svg, #hike .as-live-end svg { width: 18px; height: 18px; flex: none; }
+#hike .as-live-mute:hover { background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
+#hike .as-live-mute .slash { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.35s var(--ease); }
+#hike .as-live-mute.on { background: rgba(var(--hot-rgb), 0.55); box-shadow: inset 0 0 0 1px var(--ink); }
+#hike .as-live-mute.on:hover { background: var(--ink); }
+#hike .as-live-mute.on .slash { stroke-dashoffset: 0; }
+#hike .as-live-end { flex: 1; background: var(--ink); color: var(--paper); border: 0; }
+#hike .as-live-end svg { transition: transform 0.4s var(--ease); }
+#hike .as-live-end:hover { background: #e11d48; color: #fff; }
+#hike .as-live-end:hover svg { transform: rotate(135deg) scale(1.05); }
+#hike .as-live-end svg { width: 26px; height: 26px; }
+
+/* Live buttons: same size, same type, small movements */
+#hike .as-live-bar { gap: 8px; }
+#hike .as-live-mute, #hike .as-live-end { flex: 1 1 0; width: auto; min-width: 0; height: 46px; padding: 0 14px; gap: 10px; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.12em; transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease; }
+#hike .as-live-mute:active, #hike .as-live-end:active { transform: scale(0.97); }
+#hike .as-live-mute svg, #hike .as-live-end svg, #hike .as-live-end svg { width: 17px; height: 17px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+#hike .as-live-end svg.hang { transform: rotate(135deg); }
+#hike .as-live-end:hover svg.hang { transform: rotate(135deg) scale(1.12) translate(1px, -1px); }
+#hike .as-live-mute:hover svg { transform: translateY(-2px) scale(1.08); }
+#hike .as-live-mute span, #hike .as-live-end span { transition: letter-spacing 0.4s var(--ease); }
+#hike .as-live-mute:hover span, #hike .as-live-end:hover span { letter-spacing: 0.17em; }
+
+/* header cells: a bigger icon with a tiny label beneath, like Live */
+#hike .as-cell-new, #hike .as-cell-close { flex-direction: column; gap: 5px; width: 64px; padding: 0; font: 600 5.5px/1 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; }
+#hike .as-cell-new svg, #hike .as-cell-close svg { width: 24px; height: 24px; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+#hike .as-cell-close:hover svg, #hike .as-cell-close:focus-visible svg { transform: rotate(90deg) scale(1.1); }
+#hike .as-cell-new:hover svg, #hike .as-cell-new:focus-visible svg { transform: translate(1px, -2px) rotate(-8deg) scale(1.08); }
+#hike .as-cell:active { transform: none; }
+#hike .as-cell:active svg { transform: scale(0.88); }
+
+/* the Voice switch: a proper track with a centred knob */
+#hike .as-meta i { box-sizing: border-box; position: relative; display: block; flex: none; width: 32px; height: 18px; padding: 0; border: 1px solid rgba(var(--ink-rgb), 0.55); border-radius: 3px; background: transparent; transition: background-color 0.3s ease, border-color 0.3s ease; }
+#hike .as-meta i::after { content: ''; position: absolute; left: 2px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 2px; background: var(--ink); translate: 0 0; transition: translate 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.3s ease; }
+#hike .as-meta button[aria-checked='true'] i { background: var(--hot); border-color: var(--ink); }
+#hike .as-meta button[aria-checked='true'] i::after { translate: 14px 0; }
+#hike .as-meta button:active i::after { width: 15px; }
+#hike .as-meta button[aria-checked='true']:active i::after { translate: 11px 0; }
+#hike .as-meta i { display: flex; align-items: center; width: 34px; height: 20px; padding: 0 2px; }
+#hike .as-meta i::after { position: static; flex: none; width: 14px; height: 14px; margin: 0; translate: 0 0; transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), background-color 0.3s ease; }
+#hike .as-meta button[aria-checked='true'] i::after { translate: 0 0; transform: translateX(14px); }
+#hike .as-meta button:active i::after { width: 17px; }
+#hike .as-meta button[aria-checked='true']:active i::after { translate: 0 0; transform: translateX(11px); }
+/* explicit positions, so nothing depends on baseline or line-height */
+#hike .as-meta i { display: block; position: relative; box-sizing: border-box; width: 34px; height: 20px; padding: 0; line-height: 0; font-size: 0; transform: translateY(-0.5px); }
+#hike .as-meta i::after { position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; margin: 0; line-height: 0; }
+#hike .as-meta button[aria-checked='true'] i::after { transform: translateX(14px); }
+#hike .as-meta button:active i::after { width: 17px; }
+#hike .as-meta button[aria-checked='true']:active i::after { transform: translateX(11px); }
+#hike .as-meta button { align-items: center; line-height: 1; }
+#hike .as-meta i { transform: none; }
+
+/* ═════ One line system: a single hairline weight everywhere, one 20px gutter, the footer as three ruled rows ═════ */
+#hike { --as-line: rgba(var(--ink-rgb), 0.2); --as-gut: 20px; }
+#hike .as::before { box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.5); }
+#hike .as-head { border-bottom: 1px solid var(--as-line); }
+#hike .as-id { padding-left: var(--as-gut); }
+#hike .as-cell { border-left: 1px solid var(--as-line); }
+#hike .as-cell-live, #hike .as-cell-new, #hike .as-cell-close { width: 68px; }
+#hike .as-foot { padding: 0; border-top: 1px solid var(--as-line); background: rgba(255, 255, 255, 0.4); }
+#hike .as-tip { margin: 0; padding: 10px var(--as-gut); border-bottom: 1px solid var(--as-line); }
+#hike .as-field { margin: 12px var(--as-gut); }
+#hike .as-meta { margin: 0; padding: 10px var(--as-gut); border-top: 1px solid var(--as-line); }
+#hike .as-menu { left: var(--as-gut); }
+#hike .as-box .as-turn { padding-left: var(--as-gut); padding-right: var(--as-gut); }
+#hike .as-turn + .as-turn { border-top: 1px solid var(--as-line); }
+#hike .as-live-bar { padding: 12px var(--as-gut) 16px; border-top: 1px solid var(--as-line); }
+#hike .as-live-top { border-bottom: 1px solid var(--as-line); padding: 12px var(--as-gut); }
+#hike .as-send:disabled, #hike .as-send[disabled] { opacity: 0.45; }
+
+/* ═════ Live controls: two ruled, full-width cells, like the header. The hover is a clean wipe, nothing wobbles. ═════ */
+#hike .as-live-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; border-top: 1px solid var(--as-line); }
+#hike .as-live-mute, #hike .as-live-end { position: relative; isolation: isolate; overflow: hidden; height: 62px; padding: 0 18px; border: 0; border-radius: 0; box-shadow: none; gap: 11px; font: 600 11px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.12em; transform: none; transition: color 0.45s var(--ease); }
+#hike .as-live-mute { background: transparent; color: var(--ink); }
+#hike .as-live-end { background: transparent; color: var(--ink); border-left: 1px solid var(--as-line); }
+#hike .as-live-mute::before, #hike .as-live-end::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s var(--ease); }
+#hike .as-live-mute::before { background: var(--ink); }
+#hike .as-live-end::before { background: #e11d48; }
+#hike .as-live-mute:hover, #hike .as-live-mute:focus-visible { color: var(--paper); background: transparent; box-shadow: none; }
+#hike .as-live-end:hover, #hike .as-live-end:focus-visible { color: #fff; background: transparent; }
+#hike .as-live-mute:hover::before, #hike .as-live-mute:focus-visible::before, #hike .as-live-end:hover::before, #hike .as-live-end:focus-visible::before { transform: scaleY(1); }
+#hike .as-live-mute.on { background: rgba(var(--hot-rgb), 0.5); box-shadow: none; }
+#hike .as-live-mute.on:hover { background: transparent; }
+#hike .as-live-mute:active::before, #hike .as-live-end:active::before { transition-duration: 0.15s; }
+#hike .as-live-mute span, #hike .as-live-end span, #hike .as-live-mute:hover span, #hike .as-live-end:hover span { letter-spacing: 0.12em; transition: none; }
+#hike .as-live-mute svg, #hike .as-live-end svg { width: 18px; height: 18px; transition: transform 0.5s var(--ease); }
+#hike .as-live-mute:hover svg { transform: translateY(-1px); }
+#hike .as-live-end svg.hang, #hike .as-live-end:hover svg.hang { transform: rotate(135deg); }
+#hike .as-live-end:hover svg.hang { transform: rotate(135deg) translate(0, 1px); }
+#hike .as-live-bar .as-live-mute, #hike .as-live-bar .as-live-end { height: 62px; border-radius: 0; align-self: stretch; }
+#hike .as-live-bar .as-live-end { border-left: 1px solid var(--as-line); border-width: 0 0 0 1px; }
+
+/* ═════ Live controls, plainly: one outlined button and one solid button, same size, simple colour fades ═════ */
+#hike .as-live-bar { display: flex; gap: 10px; padding: 14px var(--as-gut) 18px; border-top: 1px solid var(--as-line); }
+#hike .as-live-bar .as-live-mute, #hike .as-live-bar .as-live-end { flex: 1 1 0; position: static; overflow: visible; isolation: auto; height: 48px; padding: 0 16px; border-radius: 3px; gap: 10px; font: 600 12px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease; }
+#hike .as-live-bar .as-live-mute::before, #hike .as-live-bar .as-live-end::before { content: none; }
+#hike .as-live-bar .as-live-mute { background: transparent; color: var(--ink); border: 1px solid rgba(var(--ink-rgb), 0.4); box-shadow: none; }
+#hike .as-live-bar .as-live-mute:hover, #hike .as-live-bar .as-live-mute:focus-visible { background: rgba(var(--ink-rgb), 0.07); color: var(--ink); border-color: var(--ink); box-shadow: none; }
+#hike .as-live-bar .as-live-mute.on { background: rgba(var(--hot-rgb), 0.55); border-color: var(--ink); }
+#hike .as-live-bar .as-live-end { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-width: 1px; }
+#hike .as-live-bar .as-live-end:hover, #hike .as-live-bar .as-live-end:focus-visible { background: #e11d48; border-color: #e11d48; color: #fff; }
+#hike .as-live-bar .as-live-mute:active, #hike .as-live-bar .as-live-end:active { transform: scale(0.98); }
+#hike .as-live-bar svg { width: 18px; height: 18px; transition: none; }
+#hike .as-live-bar .as-live-mute:hover svg, #hike .as-live-bar .as-live-end:hover svg { transform: none; }
+#hike .as-live-bar .as-live-end svg.hang, #hike .as-live-bar .as-live-end:hover svg.hang { transform: rotate(135deg); }
+
+/* ═════ Open and close: the panel grows out of the orb and folds back into it ═════ */
+#hike .as { transform: none; filter: none; opacity: 0; visibility: hidden; clip-path: inset(calc(100% - 72px) 0 0 calc(100% - 72px) round 36px);
+  transition: clip-path 0.65s cubic-bezier(0.76, 0, 0.18, 1), opacity 0s linear 0.65s, visibility 0s linear 0.65s; }
+#hike .as[data-open] { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0 round 3px);
+  transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0s, visibility 0s; }
+#hike .as > * { opacity: 0; transform: translateY(14px); transition: opacity 0.2s ease, transform 0.2s ease; }
+#hike .as[data-open] > * { opacity: 1; transform: none; transition: opacity 0.45s ease 0.28s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.28s; }
+#hike .as[data-open] > .as-foot { transition-delay: 0.36s; }
+/* the orb softens away as the panel takes its place, and returns after it has folded back */
+#hike .as-launch { transition: opacity 0.25s ease 0.38s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.38s; }
+#hike .as-launch.away { opacity: 0; transform: scale(0.6); transition: opacity 0.18s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { #hike .as, #hike .as[data-open], #hike .as > *, #hike .as[data-open] > * { transition-duration: 0.01s !important; transition-delay: 0s !important; } }
+
+/* ═════ The answer: a quieter label, easier reading ═════ */
+#hike .as-who > b { display: inline; opacity: 1; font: italic 500 15px 'Newsreader', Georgia, serif; text-transform: none; letter-spacing: -0.01em; }
+#hike .as-who { gap: 9px; margin-bottom: 8px; }
+#hike .as-who em { font: 500 10px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.45; }
+#hike .as-bot { padding-top: 0; }
+#hike .as-say { padding: 0 0 0 31px; font-size: 14.5px; line-height: 1.68; letter-spacing: -0.005em; color: rgba(var(--ink-rgb), 0.92); }
+#hike .as-think { padding-left: 31px; }
+#hike .as-say p { margin: 0 0 12px; }
+#hike .as-say ul { margin: 0 0 12px; padding: 0; list-style: none; }
+#hike .as-say li { position: relative; padding-left: 16px; }
+#hike .as-say li + li { margin-top: 6px; }
+#hike .as-say li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 6px; height: 1px; background: var(--ink); }
+#hike .as-say strong { font-weight: 650; color: var(--ink); }
+#hike .as-say a { text-decoration: none; background: linear-gradient(var(--hot), var(--hot)) 0 100% / 100% 0.45em no-repeat; transition: background-size 0.3s var(--ease); }
+#hike .as-say a:hover { background-size: 100% 100%; }
+#hike .as-acts { padding-left: 31px; }
+#hike .as-src { padding-left: 0; }
+
+/* ═════ Answer typography: editorial serif for reading, Antonio for the label ═════ */
+#hike .as-who > b { font: 700 15px/1 var(--display); font-style: normal; text-transform: uppercase; letter-spacing: 0.07em; }
+#hike .as-who em { margin-left: auto; }
+#hike .as-say { font-family: 'Newsreader', Georgia, serif; font-size: 17px; font-weight: 400; line-height: 1.58; letter-spacing: 0; font-optical-sizing: auto; color: var(--ink); }
+#hike .as-say p { margin: 0 0 0.85em; }
+#hike .as-say strong { font-weight: 600; }
+#hike .as-say li::before { top: 0.78em; }
+#hike .as-say code { font: 500 0.78em ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+#hike .as-say > p:first-child::first-line { font-weight: 500; }
+#hike .as-think { font-family: 'Inter Tight', Arial, sans-serif; }
+#hike .as-say { font-size: 16px; line-height: 1.55; padding-left: 31px; }
+
+/* ═════ Conversation: two clearly different voices. You: a dark block on the right. Yash's assistant: a ruled card on the left with an accent edge. ═════ */
+#hike .as-turn { padding: 20px var(--as-gut) 22px; }
+#hike .as-turn > .as-you { display: block; margin: 0 0 6px; text-align: right; font: 600 9px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.45; }
+#hike .as-q { margin: 0 0 16px auto; max-width: 84%; padding: 11px 15px; border-radius: 3px; background: var(--ink); color: var(--paper); font: 500 14px/1.35 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; }
+#hike .as-bot { position: relative; padding: 13px 16px 14px 18px; border: 1px solid var(--as-line); border-radius: 3px; background: rgba(255, 255, 255, 0.72); }
+#hike .as-bot::before { content: ''; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: var(--hot); box-shadow: 0 0 0 0.5px rgba(var(--ink-rgb), 0.5); }
+#hike .as-who { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--as-line); }
+#hike .as-say, #hike .as-think, #hike .as-note { padding-left: 0; }
+#hike .as-acts { margin-top: 14px; padding: 12px 0 0; border-top: 1px solid var(--as-line); }
+#hike .as-src { margin-top: 8px; }
+
+/* ═════ Same shape for both sides; only the colour differs. You: ink. Yash's assistant: a soft tint of the accent. ═════ */
+#hike .as-turn > .as-you { display: none; }
+#hike .as-q { max-width: 84%; margin: 0 0 12px auto; padding: 11px 15px; border-radius: 3px; background: var(--ink); color: var(--paper); }
+#hike .as-bot { max-width: 94%; padding: 12px 15px 13px; border: 0; border-radius: 3px; background: rgba(var(--hot-rgb), 0.3); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.1); }
+#hike .as-bot::before { display: none; }
+#hike .as-who { margin-bottom: 8px; padding-bottom: 0; border-bottom: 0; }
+#hike .as-acts { margin-top: 12px; padding: 0; border-top: 0; }
+
+/* the name sits outside the block, as a caption above it */
+#hike .as-bot { max-width: 94%; padding: 0; border: 0; background: none; box-shadow: none; }
+#hike .as-who { margin: 0 0 7px; padding: 0 1px; }
+#hike .as-card { padding: 12px 15px 13px; border-radius: 3px; background: rgba(var(--hot-rgb), 0.3); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.1); }
+
+/* no rule between exchanges, and the source line sits outside the block */
+#hike .as-turn, #hike .as-turn + .as-turn { border-top: 0; }
+#hike .as-bot > .as-src { margin: 8px 1px 0; }
+
+/* Listen and Copy sit under the block, smaller */
+#hike .as-bot > .as-acts { margin: 8px 0 0; padding: 0; gap: 6px; }
+#hike .as-bot .as-act { height: 24px; gap: 6px; padding: 0 10px 0 8px; font-size: 9px; letter-spacing: 0.1em; }
+#hike .as-bot .as-ico { width: 12px; height: 12px; }
+#hike .as-bot .as-acts .as-src { flex: 0 0 auto; margin: 0 0 0 6px; }
+#hike .as-bot > .as-src { margin-top: 8px; }
+
+/* the site's own Y beside the name */
+#hike .as-logo { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 3px; background: var(--ink); overflow: hidden; }
+#hike .as-logo img { display: block; width: 78%; height: 78%; object-fit: contain; }
+#hike .as-logo.busy img { animation: as-logo 1.1s ease-in-out infinite; }
+@keyframes as-logo { 50% { transform: scale(0.82); opacity: 0.6; } }
+
+/* just the Y, in the page's ink colour (no square behind it) */
+#hike .as-logo { width: 22px; height: 22px; border-radius: 0; background: var(--ink); overflow: visible; -webkit-mask: url(/logo-mask.png) center / contain no-repeat; mask: url(/logo-mask.png) center / contain no-repeat; }
+#hike .as-logo.busy { animation: as-logo 1.1s ease-in-out infinite; }
+
+/* the name in the site's small label type, to sit quietly beside the logo */
+#hike .as-who > b { font: 600 10.5px/1 'Inter Tight', Arial, sans-serif; text-transform: uppercase; letter-spacing: 0.16em; }
+#hike .as-who { gap: 10px; }
+
+/* the name in the same italic serif as the subtitle in the header, which echoes the slant of the Y */
+#hike .as-who > b { font: italic 500 16px/1 'Newsreader', Georgia, serif; text-transform: none; letter-spacing: -0.005em; }
+#hike .as-who { gap: 9px; }
+#hike .as-who > b { background: none; padding: 0; box-shadow: none; color: var(--ink); }
+
+/* ═════ Language & voice (inside the call) and phone fit ═════ */
+#hike .as-live { position: relative; }
+#hike .as-live-top { position: relative; }
+#hike .as-live-lang { position: absolute; right: var(--as-gut); top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: 6px; max-width: 42%; height: 28px; padding: 0 9px; border: 1px solid var(--as-line); border-radius: var(--as-r); background: transparent; color: var(--ink); cursor: pointer; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+#hike .as-live-lang svg { width: 14px; height: 14px; flex: none; }
+#hike .as-live-lang span { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#hike .as-live-lang:hover, #hike .as-live-lang[aria-expanded='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+#hike .as-vp { position: absolute; z-index: 6; inset: 49px 0 0 0; display: flex; flex-direction: column; min-height: 0; background: var(--paper); border-top: 1px solid var(--as-line); animation: as-vp-in 0.28s var(--as-ease) both; }
+@keyframes as-vp-in { from { opacity: 0; transform: translateY(10px); } }
+#hike .as-vp-head { display: flex; align-items: stretch; flex: none; border-bottom: 1px solid var(--as-line); }
+#hike .as-vp-tabs { display: flex; flex: 1; min-width: 0; }
+#hike .as-vp-tabs button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px var(--as-gut); border: 0; border-right: 1px solid var(--as-line); background: transparent; color: var(--ink); cursor: pointer; text-align: left; transition: background-color 0.25s ease; }
+#hike .as-vp-tabs button:disabled { opacity: 0.4; cursor: default; }
+#hike .as-vp-tabs i { font: 600 9.5px 'Inter Tight', Arial, sans-serif; font-style: normal; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }
+#hike .as-vp-tabs b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 500 17px/1.1 'Newsreader', Georgia, serif; }
+#hike .as-vp-tabs button[aria-selected='true'] { background: rgba(var(--hot-rgb), 0.3); }
+#hike .as-vp-x { flex: none; width: 52px; border: 0; background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color 0.25s ease, color 0.25s ease; }
+#hike .as-vp-x svg { width: 16px; height: 16px; }
+#hike .as-vp-x:hover { background: var(--ink); color: var(--paper); }
+#hike .as-vp-search { flex: none; display: block; padding: 10px var(--as-gut); border-bottom: 1px solid var(--as-line); }
+#hike .as-vp-search input { width: 100%; box-sizing: border-box; border: 0; outline: 0; background: transparent; color: var(--ink); font: 500 14px 'Inter Tight', Arial, sans-serif; }
+#hike .as-vp-search input::placeholder { color: rgba(var(--ink-rgb), 0.5); }
+#hike .as-vp-sex { flex: none; display: flex; border-bottom: 1px solid var(--as-line); }
+#hike .as-vp-sex button { flex: 1; padding: 10px 0; border: 0; border-right: 1px solid var(--as-line); background: transparent; color: var(--ink); cursor: pointer; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+#hike .as-vp-sex button:last-child { border-right: 0; }
+#hike .as-vp-sex button b { font-weight: 500; opacity: 0.55; }
+#hike .as-vp-sex button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+#hike .as-vp-sex button:disabled { opacity: 0.35; cursor: default; }
+#hike .as-vp-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+#hike .as-vp-list > button, #hike .as-vp-row > button:first-child { width: 100%; min-width: 0; display: flex; align-items: baseline; gap: 12px; padding: 12px var(--as-gut); border: 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.12); background: transparent; color: var(--ink); cursor: pointer; text-align: left; transition: background-color 0.2s ease; }
+#hike .as-vp-list > button:hover, #hike .as-vp-row > button:first-child:hover { background: rgba(var(--ink-rgb), 0.05); }
+#hike .as-vp-list span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; }
+#hike .as-vp-list em { flex: 0 1 auto; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: italic 400 14px 'Newsreader', Georgia, serif; opacity: 0.6; text-transform: capitalize; }
+#hike .as-vp-list i { flex: none; width: 8px; height: 8px; align-self: center; border-radius: 50%; border: 1px solid rgba(var(--ink-rgb), 0.3); }
+#hike .as-vp-list [aria-selected='true'], #hike .as-vp-row[data-on='true'] > button:first-child { background: rgba(var(--hot-rgb), 0.3); }
+#hike .as-vp-list [aria-selected='true'] i, #hike .as-vp-row[data-on='true'] i { background: var(--ink); border-color: var(--ink); }
+#hike .as-vp-row { display: flex; align-items: stretch; }
+#hike .as-vp-row[data-on='true'] { background: rgba(var(--hot-rgb), 0.3); }
+#hike .as-vp-play { flex: none; width: 48px; border: 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.12); border-left: 1px solid rgba(var(--ink-rgb), 0.12); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color 0.2s ease, color 0.2s ease; }
+#hike .as-vp-play svg { width: 14px; height: 14px; }
+#hike .as-vp-play:hover, #hike .as-vp-play.on { background: var(--ink); color: var(--paper); }
+#hike .as-vp-play:disabled { opacity: 0.35; cursor: default; }
+#hike .as-vp-none { margin: 0; padding: 26px var(--as-gut); text-align: center; font: italic 400 15px 'Newsreader', Georgia, serif; opacity: 0.6; }
+
+/* nothing may spill sideways: long words wrap, the panel is never wider than the screen and never taller than it */
+#hike .as { max-width: calc(100vw - 20px); max-height: calc(100dvh - 20px); box-sizing: border-box; }
+#hike .as * { min-width: 0; }
+#hike .as-say, #hike .as-q, #hike .as-card, #hike .as-live-cap p, #hike .as-src { overflow-wrap: anywhere; word-break: normal; }
+#hike .as-live-stage { overflow: hidden auto; }
+#hike .as-live-stage h2 { font-size: clamp(1.7rem, 9vw, 2.5rem); max-width: 100%; }
+#hike .as-live-cap { max-width: 100%; }
+@media (max-width: 560px) {
+  #hike .as { inset: 10px; width: auto; height: auto; max-height: none; }
+  #hike .as-live-lang { max-width: 38%; }
+  #hike .as-vp-list em { display: none; }
+  #hike .as-live-bar { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-height: 560px) { #hike .as-live-stage .as-live-orb { transform: scale(0.8); } #hike .as-live-hint { display: none; } }
+#hike .as-live-top { justify-content: flex-start; }
+
+/* language button: a ruled cell flush with the edge of the top row, like the header cells; the picker covers the whole call screen so no gap shows */
+#hike .as-live-top { min-height: 48px; padding: 0 0 0 var(--as-gut); align-items: stretch; }
+#hike .as-live-top > span { align-self: center; }
+#hike .as-live-lang { right: 0; top: 0; bottom: 0; translate: none; height: auto; max-width: 56%; padding: 0 var(--as-gut); gap: 8px; border: 0; border-left: 1px solid var(--as-line); border-radius: 0; background: transparent; color: var(--ink); font: 600 10px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.12em; }
+#hike .as-live-lang:hover, #hike .as-live-lang[aria-expanded='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#hike .as-vp { inset: 0; border-top: 0; }
+#hike .as-vp-list { scrollbar-width: thin; scrollbar-color: rgba(var(--ink-rgb), 0.3) transparent; }
+#hike .as-vp-list::-webkit-scrollbar { width: 6px; }
+#hike .as-vp-list::-webkit-scrollbar-thumb { background: rgba(var(--ink-rgb), 0.28); }
+#hike .as-vp-list::-webkit-scrollbar-track { background: transparent; }
+
+/* search field that looks like one, and the voice filter without the stray numbers */
+#hike .as-vp-search { display: flex; align-items: center; gap: 10px; margin: 12px var(--as-gut); padding: 0 12px; height: 42px; border: 1px solid rgba(var(--ink-rgb), 0.4); border-radius: var(--as-r); background: rgba(255, 255, 255, 0.55); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+#hike .as-vp-search:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(var(--hot-rgb), 0.45); }
+#hike .as-vp-search > svg { width: 17px; height: 17px; flex: none; opacity: 0.6; }
+#hike .as-vp-search input { flex: 1; min-width: 0; height: 100%; padding: 0; font: 500 14.5px 'Inter Tight', Arial, sans-serif; }
+#hike .as-vp-clear { flex: none; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: rgba(var(--ink-rgb), 0.12); color: var(--ink); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+#hike .as-vp-clear svg { width: 11px; height: 11px; }
+#hike .as-vp-clear:hover { background: var(--ink); color: var(--paper); }
+#hike .as-vp-search { border-bottom-width: 1px; }
+#hike .as-vp-sex { margin: 12px var(--as-gut) 0; border: 1px solid rgba(var(--ink-rgb), 0.4); border-radius: var(--as-r); overflow: hidden; }
+#hike .as-vp-sex button { padding: 11px 0; font-size: 10.5px; letter-spacing: 0.14em; transition: background-color 0.2s ease, color 0.2s ease; }
+#hike .as-vp-sex button:not([aria-pressed='true']):not(:disabled):hover { background: rgba(var(--ink-rgb), 0.06); }
+#hike .as-vp-count { flex: none; margin: 0; padding: 12px var(--as-gut) 10px; border-bottom: 1px solid var(--as-line); font: italic 400 14px 'Newsreader', Georgia, serif; opacity: 0.7; }
+#hike .as-vp-count b { font: 600 12px 'Inter Tight', Arial, sans-serif; font-style: normal; letter-spacing: 0.04em; }
+#hike .as-vp-sex { border-bottom-width: 1px; }
+
+/* ═════ Live captions: a calm karaoke line, and long answers scroll inside their own space ═════ */
+#hike .as-live-stage { overflow: hidden; justify-content: flex-start; padding-top: 18px; padding-bottom: 6px; }
+#hike .as-live-stage .as-live-orb { flex: 0 1 auto; min-height: 0; }
+#hike .as-live-stage h2, #hike .as-live-hint { flex: none; }
+#hike .as-live-cap { flex: 1 1 0; min-height: 0; width: 100%; max-width: 40ch; margin-top: 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; text-align: center;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14px, #000 calc(100% - 22px), transparent 100%); }
+#hike .as-live-cap::-webkit-scrollbar { display: none; }
+#hike .as-live-cap .read { padding: 10px 0 18px; font: 400 18px/1.55 'Newsreader', Georgia, serif; letter-spacing: -0.005em; }
+#hike .as-live-cap .heard { padding: 10px 0; font: italic 400 20px/1.35 'Newsreader', Georgia, serif; }
+#hike .as-live-cap .read span { opacity: 0.26; background: none; border-radius: 0; transition: opacity 0.3s ease; }
+#hike .as-live-cap .read .said { opacity: 0.9; }
+#hike .as-live-cap .read .now { opacity: 1; background: none; border-radius: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--hot); box-shadow: inset 0 -0.42em 0 rgba(var(--hot-rgb), 0.55); }
+
+/* ═════ Live captions, sentence by sentence: words come into focus as they are said, finished sentences lift away, the next rises in ═════ */
+#hike .as-live-stage { overflow: hidden; }
+#hike .as-live-cap { flex: 1 1 0; min-height: 0; width: 100%; max-width: 40ch; margin-top: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; text-align: center; -webkit-mask-image: none; mask-image: none; }
+#hike .as-live-cap .heard { margin: 0 0 8px; padding: 0; font: italic 400 clamp(1rem, 3.6vw, 1.2rem)/1.35 'Newsreader', Georgia, serif; opacity: 0.75; }
+#hike .cap-grid { display: grid; align-items: end; justify-items: center; }
+#hike .cap { grid-area: 1 / 1; margin: 0; padding: 4px 0 8px; font: 400 clamp(1.08rem, 4.2vw, 1.3rem)/1.5 'Newsreader', Georgia, serif; letter-spacing: -0.008em; overflow-wrap: anywhere; }
+#hike .cap.in { animation: cap-in 0.56s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#hike .cap.out { pointer-events: none; animation: cap-out 0.52s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes cap-in { from { opacity: 0; filter: blur(8px); transform: translateY(14px); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes cap-out { from { opacity: 1; filter: none; transform: none; } to { opacity: 0; filter: blur(8px); transform: translateY(-16px); } }
+#hike .cap span { display: inline-block; transition: opacity 0.3s ease, filter 0.3s ease, background-color 0.25s ease; }
+#hike .cap .said { opacity: 0.82; }
+#hike .cap .next { opacity: 0.22; filter: blur(2.5px); }
+#hike .cap .now { opacity: 1; background: var(--hot); color: var(--ink); border-radius: 4px; box-shadow: 0 0 0 3px var(--hot); }
+@media (prefers-reduced-motion: reduce) { #hike .cap.in, #hike .cap.out { animation-duration: 1ms; } }
+
+/* ═════ Picker refinements: nothing clipped, the close cell lines up with the header's, a different colour for it, and the search as an inset band ═════ */
+#hike .as-vp-tabs button { justify-content: center; gap: 4px; padding: 11px var(--as-gut) 12px; }
+#hike .as-vp-tabs b { display: block; padding: 3px 0 4px; font-size: 18px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; }
+#hike .as-vp-tabs i { line-height: 1; }
+#hike .as-vp-x { width: 72px; border-left: 1px solid var(--as-line); background: rgba(var(--hot-rgb), 0.55); color: var(--ink); }
+#hike .as-vp-x:hover, #hike .as-vp-x:focus-visible { background: var(--ink); color: var(--paper); }
+#hike .as-vp-x svg { width: 18px; height: 18px; }
+/* the search is a band, edge to edge, with a fixed inner stroke: it separates itself without floating */
+#hike .as-vp-search { margin: 0; height: 52px; padding: 0 var(--as-gut); gap: 12px; border: 0; border-bottom: 1px solid var(--as-line); border-radius: 0; background: rgba(var(--ink-rgb), 0.045); box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(var(--ink-rgb), 0.38); transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+#hike .as-vp-search:focus-within { background: rgba(255, 255, 255, 0.6); border-color: var(--as-line); box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--ink), inset 0 0 0 9px rgba(var(--hot-rgb), 0.5); }
+#hike .as-vp-search > svg { margin-left: 6px; }
+#hike .as-vp-search input { font-size: 15px; }
+#hike .as-vp-clear { margin-right: 6px; }
+#hike .as-head .as-cell-close { box-sizing: border-box; flex: none; width: 72px; min-width: 72px; padding: 0; }
+#hike .as-vp-x { box-sizing: border-box; flex: none; width: 72px; min-width: 72px; }
+
+/* the pill never touches an edge: the caption has room on both sides, and the pill's own padding sits outside the text instead of being cut */
+#hike .as-live-stage { padding-left: 14px; padding-right: 14px; }
+#hike .as-live-cap { overflow: clip; overflow-clip-margin: 14px; margin-top: 8px; padding: 0 10px; box-sizing: border-box; }
+#hike .cap { padding: 6px 0 10px; line-height: 1.62; }
+#hike .cap span { padding: 1px 0; }
+#hike .cap .now { padding: 1px 5px; margin: 0 -5px; border-radius: 5px; box-shadow: none; }
+
+/* picker, tighter: a compact tab row, and the search as a full-width band with a hairline inner border just inside its edge */
+#hike .as-vp-tabs button { padding: 7px var(--as-gut) 8px; gap: 2px; }
+#hike .as-vp-tabs i { font-size: 9px; }
+#hike .as-vp-tabs b { padding: 1px 0 2px; font-size: 16px; line-height: 1.55; }
+#hike .as-vp-x svg { width: 16px; height: 16px; }
+#hike .as-vp-search { height: 44px; padding: 0 calc(var(--as-gut) - 3px); gap: 10px; background: rgba(var(--ink-rgb), 0.04); border-bottom: 1px solid var(--as-line); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(var(--ink-rgb), 0.4); }
+#hike .as-vp-search:focus-within { background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--ink); }
+#hike .as-vp-search > svg { margin-left: 4px; }
+#hike .as-vp-clear { margin-right: 4px; }
+
+/* picker, clearer: "Back" is on the left with an arrow and a word (it returns to the call), "Close" stays on the right of the header (it closes the assistant),
+   the tabs are told apart by an underline bar and bold text, and the search is one band told apart by its tint alone */
+#hike .as-vp-x { display: none; }
+#hike .as-vp-back { flex: none; box-sizing: border-box; width: 84px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0; border: 0; border-right: 1px solid var(--as-line); background: rgba(var(--ink-rgb), 0.06); color: var(--ink); cursor: pointer; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; transition: background-color 0.25s ease, color 0.25s ease; }
+#hike .as-vp-back svg { width: 16px; height: 16px; flex: none; transition: transform 0.25s var(--as-ease); }
+#hike .as-vp-back:hover, #hike .as-vp-back:focus-visible { background: var(--ink); color: var(--paper); }
+#hike .as-vp-back:hover svg { transform: translateX(-3px); }
+#hike .as-vp-tabs button { position: relative; background: transparent !important; }
+#hike .as-vp-tabs button:last-child { border-right: 0; }
+#hike .as-vp-tabs button::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--as-ease); }
+#hike .as-vp-tabs button[aria-selected='true']::after { transform: none; }
+#hike .as-vp-tabs button[aria-selected='false'] b { opacity: 0.55; }
+#hike .as-vp-tabs button[aria-selected='true'] i { opacity: 0.8; }
+#hike .as-vp-search { box-shadow: none !important; background: rgba(var(--ink-rgb), 0.07); border: 0; border-bottom: 1px solid var(--as-line); padding: 0 var(--as-gut); }
+#hike .as-vp-search:focus-within { background: rgba(var(--ink-rgb), 0.11); box-shadow: inset 0 -2px 0 var(--ink) !important; }
+
+/* ═════ Picker, final: ink and paper only, one close at the end, everything tight ═════ */
+#hike .as-vp-back, #hike .as-vp-x { display: none; }
+#hike .as-vp-head { align-items: stretch; }
+#hike .as-vp-tabs button { padding: 7px var(--as-gut) 8px; background: transparent !important; }
+#hike .as-vp-tabs button[aria-selected='true'] { background: transparent !important; }
+#hike .as-vp-tabs button::after { height: 2px; }
+#hike .as-vp-end { flex: none; box-sizing: border-box; width: 52px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid var(--as-line); background: transparent; color: var(--ink); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
+#hike .as-vp-end svg { width: 15px; height: 15px; }
+#hike .as-vp-end:hover, #hike .as-vp-end:focus-visible { background: var(--ink); color: var(--paper); }
+
+/* search: one quiet row, a hairline under it, nothing floating */
+#hike .as-vp-search { margin: 0; height: 40px; padding: 0 var(--as-gut); gap: 10px; border: 0; border-bottom: 1px solid var(--as-line); border-radius: 0; background: transparent; box-shadow: none !important; }
+#hike .as-vp-search:focus-within { background: rgba(var(--ink-rgb), 0.05); box-shadow: inset 0 -2px 0 var(--ink) !important; }
+#hike .as-vp-search > svg { margin: 0; width: 16px; height: 16px; opacity: 0.55; }
+#hike .as-vp-search input { font-size: 14.5px; }
+#hike .as-vp-clear { margin: 0; }
+
+/* the voice filter and the count share one slim row */
+#hike .as-vp-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 40px; padding: 0 var(--as-gut); border-bottom: 1px solid var(--as-line); }
+#hike .as-vp-sex { display: flex; margin: 0; border: 0; border-radius: 0; overflow: visible; gap: 18px; }
+#hike .as-vp-sex button { flex: none; padding: 0; height: 40px; border: 0; background: transparent; color: var(--ink); opacity: 0.5; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; position: relative; transition: opacity 0.2s ease; }
+#hike .as-vp-sex button:hover:not(:disabled) { opacity: 0.85; }
+#hike .as-vp-sex button[aria-pressed='true'] { background: transparent; color: var(--ink); opacity: 1; }
+#hike .as-vp-sex button::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--as-ease); }
+#hike .as-vp-sex button[aria-pressed='true']::after { transform: none; }
+#hike .as-vp-count { margin: 0; padding: 0; border: 0; font: italic 400 14px 'Newsreader', Georgia, serif; opacity: 0.65; white-space: nowrap; }
+#hike .as-vp-count b { font: 600 12px 'Inter Tight', Arial, sans-serif; font-style: normal; }
+
+/* the lists: no coloured fills, the chosen row is marked by a bar and a filled dot */
+#hike .as-vp-list > button, #hike .as-vp-row > button:first-child { padding: 11px var(--as-gut); }
+#hike .as-vp-list [aria-selected='true'], #hike .as-vp-row[data-on='true'], #hike .as-vp-row[data-on='true'] > button:first-child { background: rgba(var(--ink-rgb), 0.06); }
+#hike .as-vp-list [aria-selected='true'], #hike .as-vp-row[data-on='true'] { box-shadow: inset 3px 0 0 var(--ink); }
+#hike .as-vp-list i { width: 7px; height: 7px; }
+#hike .as-vp-list [aria-selected='true'] i, #hike .as-vp-row[data-on='true'] i { background: var(--hot); border-color: var(--ink); }
+#hike .as-vp-play { width: 44px; border-left: 1px solid rgba(var(--ink-rgb), 0.12); }
+#hike .as-vp-play svg { width: 12px; height: 12px; }
+#hike .as-vp-row[data-on='true'] > button:first-child { background: transparent; }
+
+/* the boxed three-part switch (All / Female / Male), as it was: one bordered block of three cells, the chosen one filled; the count sits right under it, tight */
+#hike .as-vp-bar { display: block; height: auto; padding: 10px var(--as-gut) 0; border-bottom: 0; }
+#hike .as-vp-sex { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; border: 1px solid rgba(var(--ink-rgb), 0.45); border-radius: var(--as-r); overflow: hidden; }
+#hike .as-vp-sex button { height: 38px; padding: 0; border: 0; border-right: 1px solid rgba(var(--ink-rgb), 0.45); border-radius: 0; background: transparent; color: var(--ink); opacity: 1; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 0.2s ease, color 0.2s ease; }
+#hike .as-vp-sex button:last-child { border-right: 0; }
+#hike .as-vp-sex button::after { display: none; }
+#hike .as-vp-sex button:hover:not(:disabled):not([aria-pressed='true']) { background: rgba(var(--ink-rgb), 0.07); }
+#hike .as-vp-sex button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+#hike .as-vp-sex button:disabled { opacity: 0.35; }
+#hike .as-vp-count { margin: 0; padding: 8px 0 9px; border-bottom: 1px solid var(--as-line); margin-inline: calc(var(--as-gut) * -1); padding-inline: var(--as-gut); }
+
+/* ═════ the highlight: one soft pill that glides from word to word, with room around each word and more space between them ═════ */
+#hike .cap { position: relative; word-spacing: 0.3em; line-height: 1.85; padding: 8px 8px 12px; }
+#hike .cap span { position: relative; z-index: 1; display: inline-block; padding: 0; }
+#hike .cap .now { background: none; box-shadow: none; padding: 0; margin: 0; border-radius: 0; opacity: 1; filter: none; font-weight: 500; }
+#hike .cap .said { opacity: 0.8; }
+#hike .cap .next { opacity: 0.24; filter: blur(2px); }
+#hike .cap-pill { position: absolute; left: 0; top: 0; z-index: 0; width: 0; height: 0; opacity: 0; pointer-events: none; border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%), var(--hot);
+  box-shadow: 0 0 0 1px rgba(var(--ink-rgb), 0.14), 0 6px 16px -6px rgba(var(--hot-rgb), 0.85);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { #hike .cap-pill { transition-duration: 1ms; } }
+#hike .cap span { transition: opacity 0.16s ease, filter 0.16s ease; }
+
+/* language button in the chat footer, beside the voice switch: opens the same picker as in the call */
+#hike .as-meta { gap: 10px; }
+#hike .as-meta > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#hike .as-meta .as-meta-lang { flex: none; display: inline-flex; align-items: center; gap: 6px; max-width: 42%; height: 26px; padding: 0 9px; border: 1px solid var(--as-line); border-radius: var(--as-r); background: transparent; color: var(--ink); cursor: pointer; font: 600 10px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+#hike .as-meta .as-meta-lang svg { width: 13px; height: 13px; flex: none; }
+#hike .as-meta .as-meta-lang:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* picker: a real "Cancel · esc" button, and room for slanted/tall scripts so nothing is cut at the left or right edge */
+#hike .as-vp-tabs button { overflow: visible; }
+#hike .as-vp-tabs b { overflow: hidden; max-width: calc(100% + 0px); padding-inline: 6px 10px; margin-inline: -6px -10px; box-sizing: content-box; text-overflow: clip; }
+#hike .as-vp-tabs button { padding-inline: calc(var(--as-gut) + 4px) calc(var(--as-gut) - 2px); }
+#hike .as-vp-end { width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: rgba(var(--ink-rgb), 0.06); }
+#hike .as-vp-end b { font: 700 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+#hike .as-vp-end kbd { font: 600 9px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; opacity: 0.7; }
+#hike .as-vp-end:hover kbd, #hike .as-vp-end:focus-visible kbd { opacity: 1; }
+
+/* Cancel is the same width as the header Close cell above it */
+#hike .as-vp-end { width: 72px; }
+/* search: a clearly separate tinted band, bounded top and bottom by firm lines, with a bold accent edge on the left */
+#hike .as-vp-search { height: 46px; background: rgba(var(--ink-rgb), 0.08); border-top: 1px solid rgba(var(--ink-rgb), 0.35); border-bottom: 1px solid rgba(var(--ink-rgb), 0.35); box-shadow: inset 3px 0 0 var(--ink) !important; padding-left: calc(var(--as-gut) + 2px); }
+#hike .as-vp-search > svg { opacity: 0.8; }
+#hike .as-vp-search input::placeholder { opacity: 0.6; }
+#hike .as-vp-search:focus-within { background: rgba(var(--ink-rgb), 0.13); box-shadow: inset 3px 0 0 var(--ink), inset 0 -2px 0 var(--ink) !important; }
+
+/* search: a darker, thicker border all the way round all the time, like it looks when pressed */
+#hike .as-vp-search { box-sizing: border-box; height: 48px; border: 2px solid var(--ink); background: rgba(var(--ink-rgb), 0.12); box-shadow: none !important; padding-left: calc(var(--as-gut) - 2px); }
+#hike .as-vp-search:hover { background: rgba(var(--ink-rgb), 0.15); }
+#hike .as-vp-search:focus-within { background: rgba(var(--ink-rgb), 0.18); box-shadow: none !important; }
+#hike .as-vp-search > svg { opacity: 0.9; }
+#hike .as-vp-search input::placeholder { opacity: 0.7; }
+
+/* ═════ picker: which tab is open, and which item is chosen, read at a glance ═════ */
+/* the open tab is a solid ink block; the other is plain paper */
+#hike .as-vp-tabs button[aria-selected='true'] { background: var(--ink) !important; color: var(--paper); }
+#hike .as-vp-tabs button[aria-selected='true'] i, #hike .as-vp-tabs button[aria-selected='true'] b { opacity: 1; color: var(--paper); }
+#hike .as-vp-tabs button[aria-selected='true'] i { opacity: 0.7; }
+#hike .as-vp-tabs button::after { display: none; }
+#hike .as-vp-tabs button[aria-selected='false']:hover:not(:disabled) { background: rgba(var(--ink-rgb), 0.07) !important; }
+/* the chosen row: a hot-colour band with a tick, text stays dark, no left bar and no stray borders */
+#hike .as-vp-list [aria-selected='true'], #hike .as-vp-row[data-on='true'] { box-shadow: none; background: var(--hot); }
+#hike .as-vp-list [aria-selected='true'], #hike .as-vp-row[data-on='true'] > button:first-child { background: transparent; border-bottom-color: transparent; color: var(--blk, #121210); }
+#hike .as-vp-list > [aria-selected='true'] { background: var(--hot); }
+#hike .as-vp-list [aria-selected='true'] em, #hike .as-vp-row[data-on='true'] em { opacity: 0.75; }
+#hike .as-vp-row[data-on='true'] .as-vp-play { border-left-color: rgba(18, 18, 16, 0.25); color: #121210; }
+#hike .as-vp-list i { display: grid; place-items: center; width: 18px; height: 18px; border: 1.5px solid rgba(var(--ink-rgb), 0.3); border-radius: 50%; color: transparent; }
+#hike .as-vp-list i svg { width: 11px; height: 11px; }
+#hike .as-vp-list [aria-selected='true'] i, #hike .as-vp-row[data-on='true'] i { background: #121210; border-color: #121210; color: var(--hot); }
+
+/* picker, calmer: no tick circles (colour alone shows the choice), soft grey instead of black, an even hairline round the search */
+#hike .as-vp-list i { display: none; }
+#hike .as-vp-tabs button[aria-selected='true'] { background: rgba(var(--ink-rgb), 0.16) !important; color: var(--ink); }
+#hike .as-vp-tabs button[aria-selected='true'] i, #hike .as-vp-tabs button[aria-selected='true'] b { color: var(--ink); }
+#hike .as-vp-tabs button[aria-selected='true'] i { opacity: 0.7; }
+#hike .as-vp-sex button[aria-pressed='true'] { background: rgba(var(--ink-rgb), 0.16); color: var(--ink); }
+#hike .as-vp-head { border-bottom: 0; }
+#hike .as-vp-search { height: 46px; border: 1.5px solid rgba(var(--ink-rgb), 0.45); margin: 0; background: rgba(var(--ink-rgb), 0.06); }
+#hike .as-vp-search:hover { background: rgba(var(--ink-rgb), 0.08); }
+#hike .as-vp-search:focus-within { background: rgba(var(--ink-rgb), 0.1); border-color: rgba(var(--ink-rgb), 0.7); }
+#hike .as-vp-list > button:first-child, #hike .as-vp-row:first-child { border-top: 0; }
+
+/* All / Female / Male: one box joined edge to edge across the panel, each cell carrying its own count */
+#hike .as-vp-bar { padding: 0; }
+#hike .as-vp-sex { border: 0; border-radius: 0; border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.45); }
+#hike .as-vp-sex button { height: 46px; display: flex; align-items: baseline; justify-content: center; gap: 8px; padding-top: 15px; border-right: 1px solid rgba(var(--ink-rgb), 0.3); }
+#hike .as-vp-sex button:last-child { border-right: 0; }
+#hike .as-vp-sex button b { font: italic 400 15px 'Newsreader', Georgia, serif; letter-spacing: 0; text-transform: none; opacity: 0.6; }
+#hike .as-vp-sex button[aria-pressed='true'] b { opacity: 0.85; }
+#hike .as-vp-count { display: none; }
+#hike .as-vp-bar { border-top: 1.5px solid rgba(var(--ink-rgb), 0.45); }
+
+/* the counts: big, faint figures sitting in the background of each cell (static), the label stays crisp on top */
+#hike .as-vp-sex button { position: relative; overflow: hidden; padding-top: 0; align-items: center; }
+#hike .as-vp-sex button span { position: relative; z-index: 1; }
+#hike .as-vp-sex button b { position: absolute; right: 8px; bottom: -8px; z-index: 0; font: 400 50px/1 'Antonio', 'Inter Tight', Arial, sans-serif; letter-spacing: -0.02em; opacity: 0.13; pointer-events: none; }
+#hike .as-vp-sex button[aria-pressed='true'] b { opacity: 0.2; }
+#hike .as-vp-sex button b { font-size: 42px; right: 12px; bottom: -3px; }
+#hike .as-vp-sex button { justify-content: flex-start; padding-left: var(--as-gut); }
+/* the chosen tab / filter: a clearer mid-grey, a step darker than before and without the washed-out tint */
+#hike .as-vp-tabs button[aria-selected='true'] { background: rgba(var(--ink-rgb), 0.28) !important; }
+#hike .as-vp-sex button[aria-pressed='true'] { background: rgba(var(--ink-rgb), 0.28); }
+#hike .as-vp-sex button[aria-pressed='true'] b { opacity: 0.28; }
+#hike .as-vp-tabs button[aria-selected='true'] { background: rgba(var(--ink-rgb), 0.5) !important; }
+#hike .as-vp-sex button[aria-pressed='true'] { background: rgba(var(--ink-rgb), 0.5); }
+#hike .as-vp-tabs button[aria-selected='true'] i, #hike .as-vp-tabs button[aria-selected='true'] b, #hike .as-vp-sex button[aria-pressed='true'] span { color: #fff; }
+#hike .as-vp-sex button[aria-pressed='true'] b { opacity: 0.35; color: #fff; }
+#hike .as-vp-tabs button[aria-selected='true'] { background: rgba(var(--ink-rgb), 0.74) !important; }
+#hike .as-vp-sex button[aria-pressed='true'] { background: rgba(var(--ink-rgb), 0.74); }
+
+/* chat footer: the language button takes the left, the voice switch sits at the right, both one line and level */
+#hike .as-meta > span { display: none; }
+#hike .as-meta { justify-content: space-between; align-items: center; }
+#hike .as-meta .as-meta-lang { flex: 0 1 auto; max-width: 62%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 30px; padding: 0 12px; }
+#hike .as-meta .as-meta-lang svg { margin-right: 0; }
+
+/* the picker is a closed box in the chat too: a firm outline all round and a soft shadow, so the page behind never blends into it */
+#hike .as > .as-vp { inset: 0; border: 1.5px solid var(--ink); border-radius: inherit; overflow: hidden; box-shadow: 0 20px 50px -14px rgba(0, 0, 0, 0.5); }
+#hike .as > .as-vp .as-vp-list { background: var(--paper); }
+
+/* play / pause on a voice: always readable, also on the chosen (coloured) row */
+#hike .as-vp-play { width: 52px; background: transparent; }
+#hike .as-vp-play svg { width: 15px; height: 15px; }
+#hike .as-vp-play:hover:not(:disabled) { background: rgba(var(--ink-rgb), 0.12); color: var(--ink); }
+#hike .as-vp-row[data-on='true'] .as-vp-play:hover:not(:disabled) { background: rgba(18, 18, 16, 0.14); color: #121210; }
+#hike .as-vp-play.on, #hike .as-vp-row[data-on='true'] .as-vp-play.on { background: #121210; color: #fff; }
+#hike .as-vp-play.on svg { animation: as-vp-beat 1s ease-in-out infinite; }
+@keyframes as-vp-beat { 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { #hike .as-vp-play.on svg { animation: none; } }
+
+/* ═════ Open and close, smoother: the orb stays on top while the panel grows out of it, then eases away; closing is the same thing backwards ═════ */
+#hike .as-launch { z-index: 61; }
+#hike .as { --as-rad: 28px; visibility: hidden; opacity: 1; clip-path: inset(calc(100% - 72px) 0 0 calc(100% - 72px) round 36px);
+  transition: clip-path 0.62s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.22s ease 0.4s, visibility 0s linear 0.62s; }
+#hike .as:not([data-open]) { opacity: 0; }
+#hike .as[data-open] { opacity: 1; visibility: visible; clip-path: inset(0 0 0 0 round var(--as-rad));
+  transition: clip-path 0.72s cubic-bezier(0.22, 1, 0.3, 1), opacity 0s, visibility 0s; }
+@media (max-width: 560px) { #hike .as { --as-rad: 24px; } }
+/* the inside: it fades out fast on the way in, so it is never seen squashed; it arrives once the box is nearly full size */
+#hike .as > * { opacity: 0; transform: none; transition: opacity 0.14s ease; }
+#hike .as[data-open] > * { opacity: 1; transform: none; transition: opacity 0.35s ease 0.3s; }
+#hike .as[data-open] > .as-foot { transition-delay: 0.38s; }
+/* the orb: pressed down a touch as the panel starts to grow, gone once the panel has taken over; it comes back as the panel folds in */
+#hike .as-launch { transition: opacity 0.3s ease 0.32s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.32s; }
+#hike .as-launch.away { opacity: 0; transform: scale(0.7); transition: opacity 0.22s ease 0.1s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s; }
+#hike .as-launch:focus:not(:focus-visible) { outline: none; }
+
+/* ═════ Open and close, final: the panel stays a plain rectangle with its own edge and shadow (nothing is clipped); it simply grows out of the orb's circle and folds back into it ═════ */
+#hike .as, #hike .as[data-open] { clip-path: none; }
+#hike .as { width: 72px; height: 72px; border-radius: 36px; visibility: hidden; opacity: 0;
+  transition: width 0.55s cubic-bezier(0.65, 0, 0.25, 1) 0.05s, height 0.6s cubic-bezier(0.65, 0, 0.25, 1), border-radius 0.5s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.18s ease 0.42s, visibility 0s linear 0.62s; }
+#hike .as[data-open] { width: 31rem; height: min(640px, calc(100svh - 48px)); border-radius: var(--as-r); opacity: 1; visibility: visible;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.3, 1), height 0.72s cubic-bezier(0.22, 1, 0.3, 1) 0.04s, border-radius 0.5s cubic-bezier(0.22, 1, 0.3, 1), opacity 0.12s ease, visibility 0s; }
+#hike .as > * { min-width: 31rem; }
+@media (max-width: 560px) {
+  /* on a phone the box fills the screen, so it scales out of the orb corner instead */
+  #hike .as, #hike .as[data-open] { width: auto; height: auto; min-width: 0; transform-origin: 100% 100%; }
+  #hike .as { border-radius: var(--as-r); transform: scale(0.14); transition: transform 0.55s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.2s ease 0.35s, visibility 0s linear 0.6s; }
+  #hike .as[data-open] { transform: none; transition: transform 0.65s cubic-bezier(0.22, 1, 0.3, 1), opacity 0.12s ease, visibility 0s; }
+  #hike .as > * { min-width: 0; }
+}
+
+/* the orb becomes the panel: it stays visible, drifts to the middle of the growing box and swells into the big orb there, while the box opens around it */
+#hike .as-launch { transition: transform 0.62s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.22s ease 0.1s; }
+#hike .as-launch.away { opacity: 0; transform: translate(var(--ox, 0), var(--oy, 0)) scale(1.75); transition: transform 0.7s cubic-bezier(0.22, 1, 0.3, 1), opacity 0.3s ease 0.42s; pointer-events: none; }
+#hike .as { transition-delay: 0s; }
+
+/* ═════ the orb really turns into the panel: one shape. The orb stays where it is and the box swells out of it (same circle, same place); the orb softens away inside the growing box. Closing is the reverse: the box shrinks onto the orb, which comes back in the same place. ═════ */
+#hike .as-launch { transition: opacity 0.28s ease 0.34s; }
+#hike .as-launch.away { opacity: 0; transform: none; transition: opacity 0.42s ease 0.1s; pointer-events: none; }
+#hike .as { transition: width 0.6s cubic-bezier(0.65, 0, 0.25, 1), height 0.6s cubic-bezier(0.65, 0, 0.25, 1), border-radius 0.5s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.12s ease 0.5s, visibility 0s linear 0.62s; }
+#hike .as[data-open] { transition: width 0.7s cubic-bezier(0.22, 1, 0.3, 1), height 0.7s cubic-bezier(0.22, 1, 0.3, 1), border-radius 0.45s cubic-bezier(0.22, 1, 0.3, 1), opacity 0s, visibility 0s; }
+
+/* ═════ A real morph: ONE orb. It lives inside the panel, at the corner, exactly where the launcher orb is. The box swells out from under it while the same orb glides and grows to the middle of the box and settles there as the big orb. Closing runs it backwards: the orb slides back to the corner as the box shrinks onto it, and the launcher takes over in the very same spot. ═════ */
+#hike .as { --pw: min(31rem, calc(100vw - 20px)); --ph: min(640px, calc(100dvh - 48px)); }
+@media (max-width: 560px) { #hike .as { --pw: calc(100vw - 20px); --ph: calc(100dvh - 20px); } }
+#hike .as, #hike .as:not([data-open]) { opacity: 1; }
+#hike .as:not([data-open]) { box-shadow: none; }
+#hike .as { transition: width 0.62s cubic-bezier(0.65, 0, 0.25, 1), height 0.62s cubic-bezier(0.65, 0, 0.25, 1), border-radius 0.5s cubic-bezier(0.65, 0, 0.25, 1), box-shadow 0.4s ease, visibility 0s linear 0.62s; }
+#hike .as[data-open] { transition: width 0.74s cubic-bezier(0.22, 1, 0.3, 1), height 0.74s cubic-bezier(0.22, 1, 0.3, 1), border-radius 0.5s cubic-bezier(0.22, 1, 0.3, 1), box-shadow 0.5s ease 0.2s, visibility 0s; }
+#hike .as > .as-seed { position: absolute; right: 0; bottom: 0; z-index: 8; min-width: 0; width: 136px; height: 136px; display: grid; place-items: center; pointer-events: none; transform-origin: 100% 100%; opacity: 1;
+  transform: translate(0, 0) scale(0.5294); transition: transform 0.62s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.2s ease; }
+#hike .as[data-open] > .as-seed { transform: translate(calc(-1 * (var(--pw) / 2 - 68px)), calc(-1 * (var(--ph) * 0.675 - 68px))) scale(1); transition: transform 0.74s cubic-bezier(0.22, 1, 0.3, 1), opacity 0.3s ease; }
+/* once there are answers (or a call) the orb has done its job and softens away at the middle */
+#hike .as[data-open]:not([data-empty]) > .as-seed { opacity: 0; transition: transform 0.74s cubic-bezier(0.22, 1, 0.3, 1), opacity 0.3s ease 0.45s; }
+/* the launcher: it hands over instantly (the panel's orb is in the same place), and takes back only once the box has fully folded in */
+#hike .as-launch { transition: opacity 0s linear 0.62s; }
+#hike .as-launch.away { opacity: 0; transform: none; transition: none; }
+
+/* the message box: the same room (4px) all round, the mic and the send button the same height, the text centred */
+#hike .as-field { padding: 4px; gap: 4px; align-items: stretch; }
+#hike .as-field textarea { min-height: 34px; padding: 7px 10px; font-size: 14px; line-height: 20px; box-sizing: border-box; }
+#hike .as-mic { width: 34px; height: 34px; }
+#hike .as-mic.open { width: 190px; }
+#hike .as-send, #hike .as-send.xb, #hike .as .xb.xb-sm.as-send { height: 34px; }
+#hike .as-send .xb-icon, #hike .as .xb.xb-sm.as-send .xb-icon { width: 34px; }
+
+/* chat footer: the same 10px room above, below and at the left of the language button; the voice switch never moves when it flips */
+#hike .as-meta { padding: 10px; }
+#hike .as-meta .as-meta-lang { margin: 0; }
+#hike .as-meta button[role='switch'] { flex: none; box-sizing: border-box; width: 112px; justify-content: flex-start; white-space: nowrap; margin-right: 4px; }
+#hike .as-meta button[role='switch'] i { flex: none; }
+
+/* the "Ask about Yash" box: the same 12px of room at its left and right as above and below it */
+#hike .as-field { margin: 12px; }
+#hike .as-tip { padding-left: 12px; padding-right: 12px; }
+
+/* dictation: the original pill (timer, waveform, red cancel bubble on its left) is back; the finish is the mic itself on the right.
+   The words you say float just above the box in a small frosted bubble, so you can see they are being picked up. */
+#hike .as-micarea { width: 34px; height: 34px; }
+#hike .as-foot { position: relative; }
+#hike .as-dict { position: absolute; left: 12px; right: 12px; bottom: calc(100% + 4px); z-index: 7; margin: 0; padding: 10px 14px; max-height: 96px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid rgba(var(--ink-rgb), 0.28); border-radius: var(--as-r);
+  background: color-mix(in srgb, var(--paper) 78%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.45);
+  font: italic 400 16px/1.45 'Newsreader', Georgia, serif; overflow-wrap: anywhere; animation: as-dict-in 0.3s cubic-bezier(0.22, 1, 0.3, 1) both; pointer-events: none; }
+#hike .as-dict em { opacity: 0.5; }
+@keyframes as-dict-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* the message box stays one line high however much is said or typed: the words slide along side by side */
+#hike .as-field textarea { height: 34px; min-height: 34px; max-height: 34px; white-space: pre; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; text-overflow: clip; }
+#hike .as-field textarea::-webkit-scrollbar { display: none; }
+/* the cancel bubble is exactly as tall as the pill and level with it */
+#hike .as-cancel { top: 0; width: 34px; height: 34px; }
+#hike .as-cancel svg { width: 15px; height: 15px; }
+#hike .as-done { background: var(--hot) !important; color: #121210 !important; }
+
+/* Done: one plain green button, a single cell with just the word */
+#hike .as .xb.as-done .xb-icon { display: none; }
+#hike .as .xb.as-done { background: #22c55e !important; border-color: #15803d !important; color: #06280f !important; }
+#hike .as .xb.as-done .xb-text { padding: 0 18px; background: transparent; color: inherit; border: 0; }
+#hike .as .xb.as-done:hover { background: #16a34a !important; color: #fff !important; }
+
+/* ═════ dictation, one flowing motion ═════
+   The text field gives its width to the mic and the mic stretches left into the pill; at the same moment the red cancel bubble splits off the
+   pill's left end and springs to the very left of the box, and Done pops in where Send was. Closing plays it all backwards. Nothing appears or
+   disappears: every part is moving from, or to, the mic. */
+#hike .as-goo, #hike .as-goosvg { display: none; }
+#hike .as-field { --dm: cubic-bezier(0.32, 0.72, 0, 1); --dt: 0.55s; }
+#hike .as-field textarea { flex: 1 1 0%; width: auto; margin-right: 0; transition: flex-grow var(--dt) var(--dm), opacity 0.2s ease, margin-right var(--dt) var(--dm), padding var(--dt) var(--dm); }
+#hike .as-field.hear textarea { flex: 0 1 0%; opacity: 0; margin-right: -4px; padding-left: 0; padding-right: 0; pointer-events: none; }
+#hike .as-field .as-micarea { position: relative; flex: 0 0 34px; width: auto; min-width: 34px; padding-left: 0 !important; transition: flex-grow var(--dt) var(--dm); }
+#hike .as-field.hear .as-micarea { flex: 1 1 34px; }
+#hike .as-field .as-mic, #hike .as-field .as-mic.open { position: absolute; top: 0; right: 0; left: calc(100% - 34px); width: auto; transition: left var(--dt) var(--dm), background-color 0.3s ease, border-color 0.3s ease; }
+#hike .as-field.hear .as-mic { left: 38px; }
+#hike .as-field .as-pill-in { left: 16px; right: 40px; gap: 12px; opacity: 0; transition: opacity 0.15s ease; }
+#hike .as-field.hear .as-pill-in { opacity: 1; transition: opacity 0.3s ease 0.25s; }
+#hike .as-field .as-cancel { top: 0; right: auto; left: calc(100% - 34px); width: 34px; height: 34px; opacity: 0; transform: scale(0.35); pointer-events: none; transition: left var(--dt) cubic-bezier(0.22, 1.12, 0.36, 1), opacity 0.22s ease, transform var(--dt) cubic-bezier(0.34, 1.56, 0.64, 1); }
+#hike .as-field.hear .as-cancel { left: 0; opacity: 1; transform: none; pointer-events: auto; transition: left var(--dt) cubic-bezier(0.22, 1.12, 0.36, 1) 0.06s, opacity 0.2s ease 0.06s, transform var(--dt) cubic-bezier(0.34, 1.56, 0.64, 1) 0.06s; }
+#hike .as-field .as-send { animation: as-pop 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@keyframes as-pop { from { opacity: 0; transform: scale(0.82); } }
+@media (prefers-reduced-motion: reduce) { #hike .as-field { --dt: 0.01s; } #hike .as-field .as-send { animation: none; } }
+
+/* the voice switch: the knob sits exactly in the middle of its track, top and bottom */
+#hike .as-meta i { box-sizing: border-box; height: 20px; }
+#hike .as-meta i::after { top: 50%; bottom: auto; height: 14px; margin-top: -7px; }
+
+/* the language/voice picker always sits in front of the orb */
+#hike .as > .as-vp { z-index: 12; }
+/* with a chat already going there is no empty-state orb to arrive at: the corner orb just melts into the box as it grows (no travelling, no flash) and comes back at the very end when it folds */
+#hike .as[data-open]:not([data-empty]) > .as-seed { opacity: 0; transform: translate(0, 0) scale(0.5294); transition: opacity 0.16s ease, transform 0s; }
+#hike .as:not([data-open]) > .as-seed { transition: transform 0.62s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.22s ease 0.4s; }
+#hike .as:not([data-open]):not([data-empty]) > .as-seed { transition: transform 0s, opacity 0.22s ease 0.4s; }
+/* starting a call or a chat while the panel is open: the orb softens away right where it is, it does not jump to the corner first */
+#hike .as[data-open]:not([data-empty]) > .as-seed { transform: translate(calc(-1 * (var(--pw) / 2 - 68px)), calc(-1 * (var(--ph) * 0.675 - 68px))) scale(1); transition: opacity 0.14s ease, transform 0.74s cubic-bezier(0.22, 1, 0.3, 1); }
+
+/* ═════ minimising: the orb leads. It glides back to the corner first, and only then does the box close in around it, so the box never cuts the orb or leaves it somewhere odd ═════ */
+#hike .as { transition: width 0.52s cubic-bezier(0.65, 0, 0.25, 1) 0.16s, height 0.52s cubic-bezier(0.65, 0, 0.25, 1) 0.16s, border-radius 0.45s cubic-bezier(0.65, 0, 0.25, 1) 0.16s, box-shadow 0.3s ease, visibility 0s linear 0.68s; }
+#hike .as:not([data-open]) > .as-seed { transition: transform 0.4s cubic-bezier(0.45, 0, 0.2, 1), opacity 0.22s ease 0.45s; }
+#hike .as:not([data-open]):not([data-empty]) > .as-seed { transition: transform 0s, opacity 0.22s ease 0.45s; }
+#hike .as-launch { transition: opacity 0s linear 0.68s; }
+
+/* ═════ minimising, hand in hand: the box and the orb close at exactly the same pace and on the same curve, and the orb lands on the launcher at exactly its size and place ═════ */
+#hike .as-gl-md { font-size: 72px; }
+#hike .as { transition: width 0.56s cubic-bezier(0.65, 0, 0.25, 1), height 0.56s cubic-bezier(0.65, 0, 0.25, 1), border-radius 0.5s cubic-bezier(0.65, 0, 0.25, 1), box-shadow 0.3s ease, visibility 0s linear 0.56s; }
+#hike .as:not([data-open]) > .as-seed { transition: transform 0.56s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.2s ease 0.4s; }
+#hike .as:not([data-open]):not([data-empty]) > .as-seed { transition: transform 0s, opacity 0.2s ease 0.36s; }
+#hike .as-launch { transition: opacity 0s linear 0.56s; }
+
+/* ═════ the Rive bot ═════ */
+/* the top row's two tools (bot, language) sit together at the right end, as joined cells */
+#hike .as-live-tools { position: absolute; right: 0; top: 0; bottom: 0; display: flex; }
+#hike .as-live-tools .as-live-lang { position: static; translate: none; height: auto; max-width: none; border-right: 0; }
+#hike .as-live-tools .as-live-lang span { max-width: 120px; }
+#hike .as-live-botbtn span { max-width: none; }
+/* a square frame that shows only the bot's own 600 x 600 corner of the rig's page; the canvas behind it is the whole page */
+#hike .as-rive { --s: 200px; position: absolute; inset: 0; margin: auto; width: var(--s); height: var(--s); overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; }
+#hike .as-rive.on { opacity: 1; }
+#hike .as-rive canvas { position: absolute; display: block; max-width: none; width: calc(var(--s) * 2.4); height: calc(var(--s) * 1.6); left: calc(var(--s) * -0.046667); top: calc(var(--s) * -0.133333); }
+#hike .as-live-orb { position: relative; }
+#hike .as-live-orb .as-gl-live { transition: opacity 0.4s ease; }
+/* the choosing drawer: over the lower part of the call, the bot stays in view above it */
+#hike .as-live { position: relative; }
+#hike .as-bp { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; padding: 0 var(--as-gut) 16px; background: var(--paper); border-top: 1.5px solid var(--ink); box-shadow: 0 -18px 40px -18px rgba(0, 0, 0, 0.4); animation: as-bp-in 0.35s cubic-bezier(0.22, 1, 0.3, 1) both; }
+@keyframes as-bp-in { from { transform: translateY(24px); opacity: 0; } }
+#hike .as-bp-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 0 4px; }
+#hike .as-bp-head p { margin: 0; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
+#hike .as-bp-head button { height: 30px; padding: 0 16px; border: 1px solid #15803d; border-radius: var(--as-r); background: #22c55e; color: #06280f; font: 700 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+#hike .as-bp-k { margin: 10px 0 6px; font: 600 9.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
+#hike .as-bp-k b { margin-left: 6px; opacity: 1; font-weight: 700; }
+#hike .as-bp-shapes { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; max-height: 118px; overflow-y: auto; scrollbar-width: none; }
+#hike .as-bp-shapes button { aspect-ratio: 1; padding: 5px; border: 1px solid var(--as-line); border-radius: var(--as-r); background: transparent; cursor: pointer; display: grid; place-items: center; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+#hike .as-bp-shapes button:hover { background: rgba(var(--ink-rgb), 0.07); transform: translateY(-1px); }
+#hike .as-bp-shapes button[aria-checked='true'] { background: var(--hot); border-color: var(--ink); }
+#hike .as-bp-shapes img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+#hike .as-bp-colours { display: flex; flex-wrap: wrap; gap: 8px; }
+#hike .as-bp-colours button { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(var(--ink-rgb), 0.35); border-radius: 50%; background: var(--c); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+#hike .as-bp-colours button:hover { transform: scale(1.12); }
+#hike .as-bp-colours button[aria-checked='true'] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+
+/* ═════ the Rive bot ═════ */
+#hike .as-live-tools { position: absolute; right: 0; top: 0; bottom: 0; display: flex; }
+#hike .as-live-tools .as-live-lang { position: static; translate: none; height: auto; max-width: none; }
+#hike .as-live-tools .as-live-lang span { max-width: 120px; }
+#hike .as-live-tools .as-live-botbtn span { max-width: none; }
+/* a square frame that shows only the bot's 600 x 600 corner of the rig's page; the canvas behind it is the whole page */
+#hike .as-live-orb { position: relative; }
+#hike .as-rive { --s: 200px; position: absolute; inset: 0; margin: auto; width: var(--s); height: var(--s); overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; }
+#hike .as-rive.on { opacity: 1; }
+#hike .as-rive canvas { position: absolute; display: block; max-width: none; width: calc(var(--s) * 2.4); height: calc(var(--s) * 1.6); left: calc(var(--s) * -0.046667); top: calc(var(--s) * -0.133333); }
+/* the choosing drawer */
+#hike .as-live { position: relative; }
+#hike .as-bp { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; padding: 0 var(--as-gut) 16px; background: var(--paper); border-top: 1.5px solid var(--ink); box-shadow: 0 -18px 40px -18px rgba(0, 0, 0, 0.4); animation: as-bp-in 0.35s cubic-bezier(0.22, 1, 0.3, 1) both; }
+@keyframes as-bp-in { from { transform: translateY(24px); opacity: 0; } }
+#hike .as-bp-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 0 4px; }
+#hike .as-bp-head p { margin: 0; font: 600 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
+#hike .as-bp-head button { height: 30px; padding: 0 16px; border: 1px solid #15803d; border-radius: var(--as-r); background: #22c55e; color: #06280f; font: 700 10.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+#hike .as-bp-k { margin: 10px 0 6px; font: 600 9.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
+#hike .as-bp-k b { margin-left: 6px; font-weight: 700; }
+#hike .as-bp-shapes { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; max-height: 118px; overflow-y: auto; scrollbar-width: none; }
+#hike .as-bp-shapes button { aspect-ratio: 1; padding: 5px; border: 1px solid var(--as-line); border-radius: var(--as-r); background: transparent; cursor: pointer; display: grid; place-items: center; transition: background-color 0.2s ease, border-color 0.2s ease; }
+#hike .as-bp-shapes button:hover { background: rgba(var(--ink-rgb), 0.07); }
+#hike .as-bp-shapes button[aria-checked='true'] { background: var(--hot); border-color: var(--ink); }
+#hike .as-bp-shapes img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+#hike .as-bp-colours { display: flex; flex-wrap: wrap; gap: 8px; }
+#hike .as-bp-colours button { width: 26px; height: 26px; padding: 0; border: 1px solid rgba(var(--ink-rgb), 0.35); border-radius: 50%; background: var(--c); cursor: pointer; transition: transform 0.2s ease; }
+#hike .as-bp-colours button:hover { transform: scale(1.12); }
+#hike .as-bp-colours button[aria-checked='true'] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+/* the bot's frame takes the orb's place in the layout, and its page colour fades out toward the edges so no square shows */
+#hike .as-live-orb { width: 200px; height: 200px; flex: none; }
+@media (max-height: 640px) { #hike .as-live-orb { width: 150px; height: 150px; } #hike .as-rive { --s: 150px; } }
+#hike .as-rive { -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%); mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%); }
+
+/* the top row: clock on the left, then two joined full-height cells (language, bot) at the right, nothing clipped */
+#hike .as-live-tools { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: stretch; }
+#hike .as-live-tools .as-live-lang, #hike .as-live-tools .as-live-botbtn { position: static; translate: none; display: flex; align-items: center; justify-content: center; align-self: stretch; height: auto; max-width: none; margin: 0; padding: 0 16px; gap: 8px; border: 0; border-left: 1px solid var(--as-line); border-radius: 0; background: transparent; color: var(--ink); white-space: nowrap; }
+#hike .as-live-tools .as-live-lang:hover, #hike .as-live-tools .as-live-botbtn:hover, #hike .as-live-tools [aria-expanded='true'] { background: var(--ink); color: var(--paper); }
+#hike .as-live-tools .as-live-lang span { max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
+#hike .as-live-tools .as-live-botbtn span { max-width: none; overflow: visible; }
+#hike .as-live-top > .as-live-tools { align-self: stretch; }
+#hike .as-live-tools .as-live-lang span { max-width: 170px; }
+
+/* the bot cell is exactly as wide as the Close cell above it; no gap between the two cells; hover/open colour is a dark grey, not near-black */
+#hike .as-live-tools { gap: 0; column-gap: 0; }
+#hike .as-live-tools .as-live-lang { margin: 0; }
+#hike .as-live-tools .as-live-botbtn { box-sizing: border-box; width: 72px; padding: 0; margin: 0; }
+#hike .as-live-tools .as-live-lang:hover, #hike .as-live-tools .as-live-botbtn:hover, #hike .as-live-tools [aria-expanded='true'] { background: rgba(var(--ink-rgb), 0.74); color: #fff; }
+#hike .as-live-top > .as-live-tools { gap: 0 !important; column-gap: 0 !important; width: max-content; }
+#hike .as-live-tools > button { margin: 0 !important; }
+/* while the bot is still arriving: a quiet empty ring, no orb to swap out */
+#hike .as-rive { display: block; }
+#hike .as-rive-wait { position: absolute; inset: 0; margin: auto; width: 110px; height: 110px; border-radius: 50%; border: 1px dashed rgba(var(--ink-rgb), 0.25); transition: opacity 0.4s ease; animation: as-wait 2.4s linear infinite; pointer-events: none; }
+#hike .as-rive-wait.gone { opacity: 0; }
+@keyframes as-wait { to { transform: rotate(360deg); } }
+
+/* ═════ choosing the bot: same frame as the language / voice picker ═════ */
+#hike .as-bp { bottom: auto; padding: 0; border-top: 0; box-shadow: none; animation: none; display: flex; flex-direction: column; background: var(--paper); border: 0; }
+#hike .as > .as-vp.as-bp, #hike .as-live > .as-vp.as-bp { inset: 0; }
+#hike .as-bp .as-bp-done { background: rgba(34, 197, 94, 0.9); color: #06280f; }
+#hike .as-bp .as-bp-done:hover, #hike .as-bp .as-bp-done:focus-visible { background: #16a34a; color: #fff; }
+#hike .as-bp-grid { flex: 1; min-height: 0; overflow-y: auto; padding: 14px var(--as-gut) 18px; display: grid; gap: 8px; align-content: start; scrollbar-width: thin; }
+#hike .as-bp-grid.shapes { grid-template-columns: repeat(5, 1fr); }
+#hike .as-bp-grid.colours { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+#hike .as-bp-grid button { position: relative; aspect-ratio: 1; padding: 0; display: grid; place-items: center; border: 1px solid var(--as-line); border-radius: var(--as-r); background: rgba(var(--ink-rgb), 0.03); cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.3, 1); }
+#hike .as-bp-grid button:hover { transform: translateY(-2px); background: rgba(var(--ink-rgb), 0.07); }
+#hike .as-bp-grid button[aria-checked='true'] { background: rgba(var(--ink-rgb), 0.74); border-color: var(--ink); transform: none; }
+#hike .as-bp-grid.shapes i { width: 64%; height: 64%; background: var(--c); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+#hike .as-bp-grid.colours button { aspect-ratio: auto; padding: 14px 6px 10px; gap: 8px; grid-template-rows: auto auto; }
+#hike .as-bp-grid.colours i { width: 38px; height: 38px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.25); }
+#hike .as-bp-grid.colours span { font: 600 9.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; }
+#hike .as-bp-grid.colours button[aria-checked='true'] span { color: #fff; }
+/* the chosen tile: a white tile with a firm ink frame, so the shape and colour inside are always seen true */
+#hike .as-bp-grid button[aria-checked='true'] { background: #fff; border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#hike .as-bp-grid.colours button[aria-checked='true'] span { color: var(--ink); }
+
+/* ═════ picker tabs in the call's own style: one icon at the left, the choice in bold capitals beside it, thin dividers, a dark-grey fill when open ═════ */
+#hike .as-vp-tabs button { flex-direction: row; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 14px; text-align: left; transition: background-color 0.25s ease, color 0.25s ease; }
+#hike .as-vp-tabs button b { flex: 0 1 auto; min-width: 0; padding: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 11.5px/1.2 'Inter Tight', Arial, sans-serif; font-style: normal; letter-spacing: 0.1em; text-transform: uppercase; }
+#hike .as-vp-ic { flex: none; width: 16px; height: 16px; opacity: 0.9; transition: transform 0.3s cubic-bezier(0.22, 1, 0.3, 1); }
+#hike .as-vp-tabs button:hover:not(:disabled) .as-vp-ic { transform: scale(1.15); }
+#hike .as-vp-tabs button[aria-selected='false'] { color: var(--ink); }
+#hike .as-vp-tabs button[aria-selected='false'] b { opacity: 0.7; }
+#hike .as-vp-tabs button[aria-selected='true'] b { color: #fff; opacity: 1; }
+#hike .as-vp-tabs button[aria-selected='true'] .as-vp-ic { color: #fff; opacity: 1; }
+#hike .as-vp-end { height: 48px; width: 72px; }
+#hike .as-vp-tabs button { flex: 1 1 auto; padding: 0 12px; gap: 8px; }
+#hike .as-vp-tabs button:first-child { flex-grow: 1.7; }
+#hike .as-vp-tabs button b { font-size: 11px; letter-spacing: 0.08em; }
+
+/* the bot picker's tab row gets its line underneath, like the others; the language picker's Cancel is a light red accent */
+#hike .as-bp .as-vp-head { border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.45); }
+#hike .as-vp-end:not(.as-bp-done) { background: #fde2e4; color: #b4162f; }
+#hike .as-vp-end:not(.as-bp-done) kbd { border-color: rgba(180, 22, 47, 0.55); }
+#hike .as-vp-end:not(.as-bp-done):hover, #hike .as-vp-end:not(.as-bp-done):focus-visible { background: #e5384f; color: #fff; }
+#hike .as-vp-end:not(.as-bp-done):hover kbd, #hike .as-vp-end:not(.as-bp-done):focus-visible kbd { border-color: rgba(255, 255, 255, 0.7); }
+
+/* colour tiles are exactly the shape tiles' size: five across, square */
+#hike .as-bp-grid.colours { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+#hike .as-bp-grid.colours button { aspect-ratio: 1; padding: 0; gap: 5px; align-content: center; grid-template-rows: auto auto; }
+#hike .as-bp-grid.colours i { width: 30px; height: 30px; }
+#hike .as-bp-grid.colours span { font-size: 8.5px; letter-spacing: 0.06em; }
+
+/* picker tabs: no divider lines inside the row (the fill says which is open); in the bot picker the two tabs are exactly the same width */
+#hike .as-vp-tabs button, #hike .as-vp-tabs button:last-child { border-right: 0 !important; border-left: 0 !important; box-shadow: none !important; }
+#hike .as-vp-tabs button::before, #hike .as-vp-tabs button::after { display: none !important; }
+#hike .as-bp .as-vp-tabs button, #hike .as-bp .as-vp-tabs button:first-child { flex: 1 1 0; }
+
+/* Cancel follows exactly the logic of the bot picker's Done (a filled cell with dark text and an outlined badge), in a light cherry red; no darkening on hover */
+#hike .as-vp-end:not(.as-bp-done), #hike .as-vp-end:not(.as-bp-done):hover, #hike .as-vp-end:not(.as-bp-done):focus-visible { background: rgba(240, 98, 110, 0.9); color: #3d0711; }
+#hike .as-vp-end:not(.as-bp-done) kbd, #hike .as-vp-end:not(.as-bp-done):hover kbd, #hike .as-vp-end:not(.as-bp-done):focus-visible kbd { border-color: rgba(61, 7, 17, 0.6); opacity: 0.85; }
+/* hover, exactly like Done: a deeper shade of the cell's colour and white text */
+#hike .as-vp-end:not(.as-bp-done):hover, #hike .as-vp-end:not(.as-bp-done):focus-visible { background: #e04a5a; color: #fff; }
+#hike .as-vp-end:not(.as-bp-done):hover kbd, #hike .as-vp-end:not(.as-bp-done):focus-visible kbd { border-color: rgba(255, 255, 255, 0.75); opacity: 1; }
+
+/* Send: the arrow itself performs. On hover it takes off out of the top of its cell and drops back in from below with a small spring (no second arrow sliding in beside it) */
+#hike .as-send .xb-icon > span::after { display: none; }
+#hike .as-send:hover .xb-icon > span, #hike .as-send:focus-visible .xb-icon > span { transform: none; }
+#hike .as-send:not(:disabled):hover .xb-icon > span, #hike .as-send:not(:disabled):focus-visible .xb-icon > span { animation: as-takeoff 0.75s cubic-bezier(0.34, 1.2, 0.5, 1) both; }
+#hike .as-send:not(:disabled):active .xb-icon > span { animation: as-takeoff 0.45s cubic-bezier(0.5, 0, 0.5, 1) both; }
+@keyframes as-takeoff {
+  0% { transform: translateY(0) scaleY(1); opacity: 1; }
+  30% { transform: translateY(-4px) scaleY(1.35); opacity: 1; }
+  48% { transform: translateY(-190%) scaleY(1.6); opacity: 0; }
+  49% { transform: translateY(190%) scaleY(1.2); opacity: 0; }
+  75% { transform: translateY(-12%) scaleY(0.9); opacity: 1; }
+  100% { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { #hike .as-send:hover .xb-icon > span { animation: none !important; } }
+/* bigger, cleaner tab icons */
+#hike .as-vp-ic { width: 20px; height: 20px; opacity: 1; }
+#hike .as-vp-tabs button { gap: 10px; }
+#hike .as-vp-ic-lg { width: 24px; height: 24px; }
+
+/* ═════ bot options, in the language list's own style ═════ */
+/* colours: a row each, swatch on the left, name, then the code; the chosen row takes the lime band */
+#hike .as-bp-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+#hike .as-bp-list > button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 9px var(--as-gut); border: 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.12); background: transparent; color: var(--ink); cursor: pointer; text-align: left; transition: background-color 0.2s ease; }
+#hike .as-bp-list > button:hover { background: rgba(var(--ink-rgb), 0.05); }
+#hike .as-bp-list > button[aria-checked='true'] { background: rgba(var(--hot-rgb), 0.3); }
+#hike .as-bp-list i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.3); transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1); }
+#hike .as-bp-list > button:hover i, #hike .as-bp-list > button[aria-checked='true'] i { transform: scale(1.14); }
+#hike .as-bp-list span { flex: 1; font: 600 15px 'Inter Tight', Arial, sans-serif; letter-spacing: -0.01em; text-transform: capitalize; }
+#hike .as-bp-list em { font: italic 400 14px 'Newsreader', Georgia, serif; opacity: 0.6; text-transform: uppercase; }
+/* shapes: four across, bigger, numbered; chosen = lime */
+#hike .as-bp-grid.shapes { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#hike .as-bp-grid.shapes button { background: rgba(var(--ink-rgb), 0.04); }
+#hike .as-bp-grid.shapes i { width: 68%; height: 68%; }
+#hike .as-bp-grid.shapes small { position: absolute; left: 7px; top: 5px; font: 600 9.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.08em; opacity: 0.5; }
+#hike .as-bp-grid.shapes button[aria-checked='true'] { background: rgba(var(--hot-rgb), 0.5); border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#hike .as-bp-grid.shapes button[aria-checked='true'] small { opacity: 1; }
+
+/* colours: exactly the shape tiles (four across, same size, same lime when chosen); a round swatch where the shape would be */
+#hike .as-bp-grid.colours { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#hike .as-bp-grid.colours button { aspect-ratio: 1; padding: 0; display: grid; place-items: center; background: rgba(var(--ink-rgb), 0.04); }
+#hike .as-bp-grid.colours i { width: 52%; height: 52%; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.3); }
+#hike .as-bp-grid.colours small { position: absolute; left: 7px; top: 5px; font: 600 9.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.5; }
+#hike .as-bp-grid.colours button[aria-checked='true'] { background: rgba(var(--hot-rgb), 0.5); border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#hike .as-bp-grid.colours button[aria-checked='true'] small { opacity: 1; }
+
+/* colour tiles: the whole box is the colour */
+#hike .as-bp-grid.colours button { background: var(--c); border-color: rgba(var(--ink-rgb), 0.25); }
+#hike .as-bp-grid.colours button:hover { background: var(--c); filter: brightness(1.06); }
+#hike .as-bp-grid.colours i { display: none; }
+#hike .as-bp-grid.colours small { color: #fff; mix-blend-mode: difference; opacity: 1; }
+#hike .as-bp-grid.colours button[aria-checked='true'] { background: var(--c); border-color: var(--ink); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 4px var(--ink); }
+/* names: plain dark or white, whichever reads on that colour (no blending) */
+#hike .as-bp-grid.colours small { mix-blend-mode: normal; color: #fff; opacity: 1; text-shadow: none; }
+#hike .as-bp-grid.colours button:nth-child(1) small, #hike .as-bp-grid.colours button:nth-child(4) small, #hike .as-bp-grid.colours button:nth-child(5) small, #hike .as-bp-grid.colours button:nth-child(6) small, #hike .as-bp-grid.colours button:nth-child(7) small { color: rgba(0, 0, 0, 0.78); }
+
+/* Mute and End call: two compact tiles like the picker's options (icon over label), centred, not bars across the whole bottom */
+#hike .as-live-bar { justify-content: center; gap: 8px; padding: 14px var(--as-gut) 18px; }
+#hike .as-live-bar .as-live-mute, #hike .as-live-bar .as-live-end { flex: none; width: 96px; height: 84px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; border-radius: var(--as-r); font: 600 9.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+#hike .as-live-bar svg { width: 22px; height: 22px; }
+#hike .as-live-bar .as-live-mute { background: rgba(var(--ink-rgb), 0.04); border: 1px solid var(--as-line); }
+#hike .as-live-bar .as-live-mute:hover, #hike .as-live-bar .as-live-mute:focus-visible { background: rgba(var(--ink-rgb), 0.74); color: #fff; border-color: var(--ink); }
+#hike .as-live-bar .as-live-mute.on { background: rgba(var(--hot-rgb), 0.5); box-shadow: inset 0 0 0 1.5px var(--ink); border-color: var(--ink); }
+#hike .as-live-bar .as-live-end { background: rgba(240, 98, 110, 0.9); color: #3d0711; border: 1px solid rgba(var(--ink-rgb), 0.25); }
+#hike .as-live-bar .as-live-end:hover, #hike .as-live-bar .as-live-end:focus-visible { background: #e04a5a; border-color: var(--ink); color: #fff; }
+#hike .as-live-bar .as-live-end .xb-icon, #hike .as-live-bar .as-live-end .xb-text { all: unset; display: contents; }
+
+/* ═════ bottom bar = the top row's cells: two flat halves split by a hairline, no buttons ═════ */
+#hike .as-live-bar { display: flex; gap: 0; padding: 0; justify-content: stretch; border-top: 1px solid var(--as-line); }
+#hike .as-live-bar .as-live-mute, #hike .as-live-bar .as-live-end { flex: 1 1 0; width: auto; min-width: 0; height: 56px; padding: 0 16px; flex-direction: row; gap: 10px; border: 0; border-radius: 0; box-shadow: none; background: transparent; color: var(--ink); font: 700 11.5px 'Inter Tight', Arial, sans-serif; letter-spacing: 0.1em; transition: background-color 0.25s ease, color 0.25s ease; }
+#hike .as-live-bar .as-live-end { border-left: 1px solid var(--as-line); background: rgba(240, 98, 110, 0.9); color: #3d0711; }
+#hike .as-live-bar svg { width: 18px; height: 18px; }
+#hike .as-live-bar .as-live-mute:hover, #hike .as-live-bar .as-live-mute:focus-visible { background: rgba(var(--ink-rgb), 0.74); color: #fff; border: 0; }
+#hike .as-live-bar .as-live-mute.on { background: rgba(var(--hot-rgb), 0.5); box-shadow: none; border: 0; }
+#hike .as-live-bar .as-live-mute.on:hover { background: rgba(var(--ink-rgb), 0.74); }
+#hike .as-live-bar .as-live-end:hover, #hike .as-live-bar .as-live-end:focus-visible { background: #e04a5a; color: #fff; border-left: 1px solid var(--as-line); }
+
+/* mute: plain when the mic is on; a soft amber when muted (never the theme orange, which read as red). End call: a clearer red. */
+#hike .as-live-bar .as-live-mute { background: transparent; }
+#hike .as-live-bar .as-live-mute.on { background: rgba(252, 211, 77, 0.55); color: var(--ink); }
+#hike .as-live-bar .as-live-mute.on:hover, #hike .as-live-bar .as-live-mute.on:focus-visible { background: rgba(var(--ink-rgb), 0.74); color: #fff; }
+#hike .as-live-bar .as-live-end { background: #ec4a5c; color: #fff; }
+#hike .as-live-bar .as-live-end:hover, #hike .as-live-bar .as-live-end:focus-visible { background: #d92c42; color: #fff; }
+#hike .as-live-bar .as-live-mute:not(.on) { background: #fff; }
+#hike .as-live-bar .as-live-mute:not(.on):hover, #hike .as-live-bar .as-live-mute:not(.on):focus-visible { background: rgba(var(--ink-rgb), 0.74); color: #fff; }
+
+/* ═════ the welcome backdrop: Yash's projects and strengths, drifting in big outlined rows behind the orb (clipped, fades out around the orb and toward the text) ═════ */
+#hike .as-welcome { position: relative; overflow: hidden; isolation: isolate; }
+#hike .as-welcome > * { position: relative; z-index: 1; }
+#hike .as-welcome > .as-poster { position: absolute; z-index: 0; left: 0; right: 0; top: 0; height: 300px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; -webkit-mask: radial-gradient(ellipse 62% 56% at 50% 50%, transparent 0 34%, #000 100%); mask: radial-gradient(ellipse 62% 56% at 50% 50%, transparent 0 34%, #000 100%); }
+#hike .as-poster-row { overflow: hidden; white-space: nowrap; line-height: 1; }
+#hike .as-poster-row > span { display: inline-flex; animation: as-drift 60s linear infinite; }
+#hike .as-poster-row.rev > span { animation-direction: reverse; animation-duration: 75s; }
+#hike .as-poster-row b { display: inline-flex; align-items: center; gap: 22px; padding-right: 22px; font: 400 44px/1 'Antonio', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: 0.01em; color: transparent; -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.2); }
+#hike .as-poster-row b i { font: 400 18px/1 'Inter Tight', sans-serif; font-style: normal; -webkit-text-stroke: 0; color: rgba(var(--hot-rgb), 0.9); }
+#hike .as-poster-row:nth-child(2n) b { -webkit-text-stroke-color: rgba(var(--ink-rgb), 0.12); }
+@keyframes as-drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { #hike .as-poster-row > span { animation: none; } }
+#hike .as-welcome .as-stage::before, #hike .as-welcome .as-stage::after { display: none; }
+#hike .as-welcome > .as-poster { height: 218px; }
+#hike .as-poster-row b { font-size: 38px; }
+
+/* the backdrop fills the whole welcome area, quieter and finer: small outlined capitals, hairline stroke, tiny dim sparks; clear around the orb and the heading */
+#hike .as-welcome > .as-poster { top: 0; bottom: 0; height: auto; -webkit-mask: radial-gradient(ellipse 58% 40% at 50% 46%, transparent 0 55%, #000 100%), linear-gradient(#0000, #000 12%, #000 88%, #0000); -webkit-mask-composite: source-in; mask: radial-gradient(ellipse 58% 40% at 50% 46%, transparent 0 55%, #000 100%), linear-gradient(#0000, #000 12%, #000 88%, #0000); mask-composite: intersect; }
+#hike .as-poster-row b { font-size: 28px; gap: 18px; padding-right: 18px; letter-spacing: 0.06em; -webkit-text-stroke: 0.8px rgba(var(--ink-rgb), 0.11); }
+#hike .as-poster-row:nth-child(2n) b { -webkit-text-stroke-color: rgba(var(--ink-rgb), 0.07); }
+#hike .as-poster-row b i { font-size: 10px; color: rgba(var(--hot-rgb), 0.55); }
+/* a little stronger: readable but still quiet */
+#hike .as-poster-row b { -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.24); }
+#hike .as-poster-row:nth-child(2n) b { -webkit-text-stroke-color: rgba(var(--ink-rgb), 0.15); }
+#hike .as-poster-row b i { color: rgba(var(--hot-rgb), 0.95); font-size: 11px; }
+/* middle ground */
+#hike .as-poster-row b { -webkit-text-stroke: 1px rgba(var(--ink-rgb), 0.16); }
+#hike .as-poster-row:nth-child(2n) b { -webkit-text-stroke-color: rgba(var(--ink-rgb), 0.1); }
+#hike .as-poster-row b i { color: rgba(var(--hot-rgb), 0.75); }
+
+/* ═════ the bottom section on one grid: 16px sides everywhere, equal rhythm between the three rows (tip, input, language + voice) ═════ */
+#hike .as { --as-side: 16px; }
+#hike .as-tip { padding: 12px var(--as-side); }
+#hike .as-foot .as-field { margin: 14px var(--as-side) 14px; }
+#hike .as-foot .as-meta { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 var(--as-side); border-top: 1px solid var(--as-line); box-sizing: border-box; }
+#hike .as-foot .as-meta-lang { margin: 0; height: 32px; }
+#hike .as-foot .as-meta [role='switch'] { margin: 0; }
+
+/* the language search gets the chat input's own focus glow: a firm ink edge and a soft ring of the theme colour */
+#hike .as-vp-search { transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; }
+#hike .as-vp-search:focus-within { background: #fff; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(var(--hot-rgb), 0.35) !important; }
+
+/* no glow: the search box is simply whiter and a little taller */
+#hike .as-vp-search, #hike .as-vp-search:hover { height: 54px; background: #fff; }
+#hike .as-vp-search:focus-within { background: #fff; border-color: var(--ink); box-shadow: none !important; }
+
+/* bot picker: one plain thin black line under the tabs, nothing heavier or greyer; no extra edge on the left */
+#hike .as-bp .as-vp-head { border-bottom: 1px solid var(--ink); box-shadow: none; }
+#hike .as-bp, #hike .as > .as-vp.as-bp, #hike .as-live > .as-vp.as-bp { border-left: 0; border-right: 0; border-bottom: 0; box-shadow: none; }
+#hike .as-bp-grid { scrollbar-width: thin; scrollbar-color: rgba(var(--ink-rgb), 0.35) transparent; }
+
+/* the panel's frame: one plain black hairline all round (no grey ring and no white ring inside it) */
+#hike .as::before { box-shadow: inset 0 0 0 1px var(--ink); }
+#hike .as { box-shadow: 0 30px 70px -22px rgba(var(--ink-rgb), 0.45); }
+
+/* language and voice picker: the search box and the All / Female / Male row run edge to edge, so they only need lines above and below (the side lines doubled up with the panel's own frame) */
+#hike .as-vp-search { border-left: 0 !important; border-right: 0 !important; border-radius: 0; }
+#hike .as-vp-sex { border-left: 0 !important; border-right: 0 !important; box-shadow: none !important; }
+#hike .as-vp-sex button:first-child { border-left: 0 !important; }
+#hike .as-vp-sex button:last-child { border-right: 0 !important; }
+
+/* the panel's black frame line is drawn above the pickers too, so it runs unbroken all the way round */
+#hike .as::before { z-index: 30; }
+
+/* every line inside the language / voice picker: one thin black hairline (1px), the same everywhere */
+#hike .as-vp .as-vp-head { border-bottom: 1px solid var(--ink) !important; }
+#hike .as-vp .as-vp-bar { border-top: 1px solid var(--ink) !important; border-bottom: 0 !important; }
+#hike .as-vp .as-vp-sex { border-top: 0 !important; border-bottom: 1px solid var(--ink) !important; }
+#hike .as-vp .as-vp-search { border-top: 0 !important; border-bottom: 1px solid var(--ink) !important; }
+#hike .as-vp .as-vp-sex button { border-right: 1px solid rgba(var(--ink-rgb), 0.3) !important; }
+#hike .as-vp .as-vp-sex button:last-child { border-right: 0 !important; }
+/* the tab row already draws the line above the filter row; don't draw it twice */
+#hike .as-vp .as-vp-bar { border-top: 0 !important; }
+
+/* outlines are black, not grey: every divider and frame line in the chat and the call (header cells, tab rows, filter row, search, bottom bar, input) uses the ink colour */
+#hike { --as-line: var(--ink); --as-rule: var(--ink); }
+#hike .as-vp .as-vp-sex button { border-right-color: var(--ink) !important; }
+#hike .as-field, #hike .as-field.hear { border-color: var(--ink); }
+#hike .as-meta-lang { border-color: var(--ink); }
+
+/* captions: nothing jumps when a line lifts away. The new line always starts at the top of the block (the old one floats off over it, taking no room),
+   the words are closer together, and only the active word's neighbours step aside to give the highlight room (a shift, so lines never re-wrap) */
+#hike .cap-grid { align-items: start; position: relative; }
+#hike .cap.out { position: absolute; left: 0; right: 0; top: 0; }
+#hike .cap { word-spacing: 0.16em; }
+#hike .cap span { transition: opacity 0.16s ease, filter 0.16s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+#hike .cap .said { transform: translateX(-5px); }
+#hike .cap .next { transform: translateX(5px); }
+#hike .cap .now { transform: none; }
+
+/* ═════ colour-coded header buttons: each has its own colour, softly tinted at rest, full colour on hover ═════ */
+#hike .as-head .as-cell { transition: background-color 0.25s ease, color 0.25s ease; }
+#hike .as-head .as-cell-live { --c: 34, 197, 94; background: rgba(var(--c), 0.2); color: #0b6b32; }
+#hike .as-head .as-cell-new { --c: 59, 130, 246; background: rgba(var(--c), 0.18); color: #1d4fb8; }
+#hike .as-head .as-cell-close { --c: 239, 68, 68; background: rgba(var(--c), 0.16); color: #b42323; }
+#hike .as-head .as-cell-live:hover, #hike .as-head .as-cell-live:focus-visible { background: rgb(var(--c)); color: #052e16; }
+#hike .as-head .as-cell-new:hover, #hike .as-head .as-cell-new:focus-visible { background: rgb(var(--c)); color: #fff; }
+#hike .as-head .as-cell-close:hover, #hike .as-head .as-cell-close:focus-visible { background: rgb(var(--c)); color: #fff; }
+#hike .as-head .as-cell:active { filter: brightness(0.95); }
+/* New: amber instead of blue */
+#hike .as-head .as-cell-new { --c: 245, 166, 35; background: rgba(var(--c), 0.22); color: #8a5300; }
+#hike .as-head .as-cell-new:hover, #hike .as-head .as-cell-new:focus-visible { background: rgb(var(--c)); color: #3b2300; }
+
+/* the call's top row, colour-coded like the header: language is purple, bot is teal; a soft tint at rest, the full colour on hover or while open */
+#hike .as-live-tools .as-live-lang { --c: 139, 92, 246; background: rgba(var(--c), 0.16); color: #5b2fc4; transition: background-color 0.25s ease, color 0.25s ease; }
+#hike .as-live-tools .as-live-botbtn { --c: 20, 184, 166; background: rgba(var(--c), 0.2); color: #0b6b62; }
+#hike .as-live-tools .as-live-lang:hover, #hike .as-live-tools .as-live-lang[aria-expanded='true'], #hike .as-live-tools .as-live-lang:focus-visible { background: rgb(var(--c)); color: #fff; }
+#hike .as-live-tools .as-live-botbtn:hover, #hike .as-live-tools .as-live-botbtn[aria-expanded='true'], #hike .as-live-tools .as-live-botbtn:focus-visible { background: rgb(var(--c)); color: #032e2a; }
+
+/* ═════ a brighter, friendlier palette for the colour-coded cells: mint, sunshine, coral, bubblegum, orange. Soft tint at rest, the full colour on hover or while open; the writing stays dark ink so it always reads. ═════ */
+#hike .as-head .as-cell-live { --c: 56, 217, 169; }
+#hike .as-head .as-cell-new { --c: 255, 212, 59; }
+#hike .as-head .as-cell-close { --c: 255, 107, 107; }
+#hike .as-live-tools .as-live-lang { --c: 255, 143, 171; }
+#hike .as-live-tools .as-live-botbtn { --c: 255, 169, 77; }
+#hike .as-head .as-cell-live, #hike .as-head .as-cell-new, #hike .as-head .as-cell-close, #hike .as-live-tools .as-live-lang, #hike .as-live-tools .as-live-botbtn { background: rgba(var(--c), 0.3); color: var(--ink); }
+#hike .as-head .as-cell-live:hover, #hike .as-head .as-cell-new:hover, #hike .as-head .as-cell-close:hover, #hike .as-live-tools .as-live-lang:hover, #hike .as-live-tools .as-live-botbtn:hover,
+#hike .as-head .as-cell-live:focus-visible, #hike .as-head .as-cell-new:focus-visible, #hike .as-head .as-cell-close:focus-visible, #hike .as-live-tools .as-live-lang:focus-visible, #hike .as-live-tools .as-live-botbtn:focus-visible,
+#hike .as-live-tools .as-live-lang[aria-expanded='true'], #hike .as-live-tools .as-live-botbtn[aria-expanded='true'] { background: rgb(var(--c)); color: var(--ink); }
+
+/* Mute / Unmute: mint while the mic is on (the button says Mute), bubblegum pink while it is muted (it says Unmute); the full colour on hover */
+#hike .as-live-bar .as-live-mute:not(.on) { background: rgba(56, 217, 169, 0.4); color: var(--ink); }
+#hike .as-live-bar .as-live-mute.on { background: rgba(255, 143, 171, 0.7); color: var(--ink); }
+#hike .as-live-bar .as-live-mute:not(.on):hover, #hike .as-live-bar .as-live-mute:not(.on):focus-visible { background: rgb(56, 217, 169); color: var(--ink); }
+#hike .as-live-bar .as-live-mute.on:hover, #hike .as-live-bar .as-live-mute.on:focus-visible { background: rgb(255, 143, 171); color: var(--ink); }
+
+/* Close: clearly red even at rest, and a deeper red on hover */
+#hike .as-head .as-cell-close { background: rgba(240, 82, 82, 0.55); }
+#hike .as-head .as-cell-close:hover, #hike .as-head .as-cell-close:focus-visible { background: #dc3545; color: #fff; }
+
+/* ═════ the call's bottom bar: three solid, punchy colours (no washed-out tints) ═════
+   Mute (mic on) = electric green · Unmute (muted) = hot orange · End call = crimson */
+#hike .as-live-bar .as-live-mute:not(.on) { background: #34e07a; color: #052e16; }
+#hike .as-live-bar .as-live-mute:not(.on):hover, #hike .as-live-bar .as-live-mute:not(.on):focus-visible { background: #1fcb66; color: #052e16; }
+#hike .as-live-bar .as-live-mute.on { background: #ff8a3c; color: #3b1500; }
+#hike .as-live-bar .as-live-mute.on:hover, #hike .as-live-bar .as-live-mute.on:focus-visible { background: #f2701d; color: #3b1500; }
+#hike .as-live-bar .as-live-end { background: #e11d48; color: #fff; }
+#hike .as-live-bar .as-live-end:hover, #hike .as-live-bar .as-live-end:focus-visible { background: #be123c; color: #fff; }

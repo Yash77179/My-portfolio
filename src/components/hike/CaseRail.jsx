@@ -19,7 +19,7 @@ export default function CaseRail({ onOpen, onAll, onStep }) {
 
   useEffect(() => {
     const mm = gsap.matchMedia(sectionRef)
-    mm.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(min-width: 761px) and (min-height: 541px) and (prefers-reduced-motion: no-preference)', () => {
       const stage = stageRef.current
       const track = trackRef.current
       const travel = () => Math.max(0, track.scrollWidth - stage.clientWidth)
@@ -55,7 +55,18 @@ export default function CaseRail({ onOpen, onAll, onStep }) {
     <section id="projects" ref={sectionRef} className="cr">
       <div ref={stageRef}>
         <div className="cr-window">
-          <div className="cr-head"><Wipe lines={['Case studies']} /></div>
+          <div className="cr-head">
+            <Wipe lines={['Projects']} />
+            <div className="cr-tools">
+              {/* a prompt before the sideways scroll begins; it steps aside as soon as the work starts to move */}
+              <p className={`cr-hint${ends.start ? '' : ' gone'}`} aria-hidden="true"><span>Keep scrolling, the work slides sideways</span><i /></p>
+            <div className="cr-controls">
+              <button className="cr-arrow" onClick={() => step(-1)} disabled={ends.start} aria-label="Previous project"><span data-text="←">←</span></button>
+              <button className="cr-arrow" onClick={() => step(1)} disabled={ends.end} aria-label="Next project"><span data-text="→">→</span></button>
+              <Btn className="cr-all" onClick={onAll}>All projects</Btn>
+            </div>
+            </div>
+          </div>
           <div className="cr-view">
             <div className="cr-track" ref={trackRef}>
               {catalogue.map(({ project, code, kind }) => (
@@ -78,11 +89,6 @@ export default function CaseRail({ onOpen, onAll, onStep }) {
                 </article>
               ))}
             </div>
-          </div>
-          <div className="cr-controls">
-            <button className="cr-arrow" onClick={() => step(-1)} disabled={ends.start} aria-label="Previous project"><span data-text="←">←</span></button>
-            <button className="cr-arrow" onClick={() => step(1)} disabled={ends.end} aria-label="Next project"><span data-text="→">→</span></button>
-            <Btn className="cr-all" onClick={onAll}>All projects</Btn>
           </div>
         </div>
       </div>

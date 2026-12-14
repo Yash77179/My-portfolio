@@ -1,11 +1,15 @@
-// Each theme: the page, the dark colour, the loud colour, and a deeper take on it for text on the light page.
+// Every theme follows the rules of Coral, the original: the page is the same plain warm off-white, the ink is the same near-black, and the accent is the ONLY colour
+// that changes. The accents are set to the same lightness and strength as Coral's (so each one fills a background, a button or a wash with the same weight),
+// and `text` is the deeper take of the accent, with Coral's own relationship to it, for words on the light page.
+const PAPER = '#efeeea'
+const INK = '#0d0c11'
 export const THEMES = [
-  { id: 'acid', name: 'Acid lime', paper: '#f4f5e6', ink: '#11120c', hot: '#c6ff1a', text: '#4a6b00' },
-  { id: 'bubblegum', name: 'Bubblegum', paper: '#fff0f6', ink: '#2a0a3d', hot: '#ff4fa8', text: '#c4106a' },
-  { id: 'electric', name: 'Electric violet', paper: '#eff0ff', ink: '#0c0a2e', hot: '#9d85ff', text: '#4b2bdb' },
-  { id: 'tangerine', name: 'Tangerine pop', paper: '#fff5dc', ink: '#101c3a', hot: '#ff9d14', text: '#a85a00' },
-  { id: 'lagoon', name: 'Lagoon', paper: '#e8fbf5', ink: '#052a2c', hot: '#12e6b0', text: '#00735a' },
-  { id: 'coral', name: 'Coral', paper: '#efeeea', ink: '#0d0c11', hot: '#ff5a45', text: '#d93a26' },
+  { id: 'coral', name: 'Coral', paper: PAPER, ink: INK, hot: '#ff5a45', text: '#d93a26' },
+  { id: 'acid', name: 'Acid lime', paper: PAPER, ink: INK, hot: '#90bd00', text: '#698a02' },
+  { id: 'bubblegum', name: 'Bubblegum', paper: PAPER, ink: INK, hot: '#ff72b7', text: '#cd3889' },
+  { id: 'electric', name: 'Electric violet', paper: PAPER, ink: INK, hot: '#ad98ff', text: '#835ce6' },
+  { id: 'tangerine', name: 'Tangerine pop', paper: PAPER, ink: INK, hot: '#fa8906', text: '#b86300' },
+  { id: 'lagoon', name: 'Lagoon', paper: PAPER, ink: INK, hot: '#0dc7a0', text: '#059275' },
 ]
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')

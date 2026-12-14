@@ -1,0 +1,40 @@
+/* The reel reuses the card rail's frame (heading, buttons, spacing, the shaped cover). Only the text page and the cover drift are its own. */
+#hike .pr { --info: clamp(440px, 32vw, 620px); }
+/* every cover is the same height, whatever its shape, so the pages sit in one even row and nothing is stretched or cut */
+#hike .pr .cr-card { --h: calc(100vh - 214px); }
+#hike .pr .cr-window { padding: 78px 0 52px; gap: 16px; }
+#hike .pr .cr-card img { width: 107%; max-width: none; margin-left: -3.5%; transition: none; will-change: transform; }
+#hike .pr .cr-card::after { display: none; }
+#hike .pr .cr-card:hover img { transform: none; }
+
+/* a project's text page, the same height as its cover, laid out like a ruled sheet: a header row, the name over a large number, then labelled rows for what it is and what it is built with, then the buttons */
+#hike .pr-text { position: relative; flex: none; width: var(--info); border-left: 1px solid var(--rule); }
+#hike .pr-in { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
+#hike .pr-line { display: block; flex: none; height: 1px; background: var(--rule); }
+#hike .pr-bar { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 28px; height: 56px; }
+#hike .pr-kind { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--accent-text); }
+#hike .pr-code { font-size: 13px; font-variant-numeric: tabular-nums; }
+#hike .pr-hero { position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: flex-end; padding: 0 28px 26px; overflow: hidden; }
+#hike .pr-ghost { position: absolute; right: 20px; top: 0; font: 500 clamp(9rem, 15vw, 17rem)/0.9 'Inter Tight', Arial, sans-serif; letter-spacing: -0.07em; color: rgba(var(--ink-rgb), 0.07); pointer-events: none; font-variant-numeric: tabular-nums; }
+#hike .pr-name { position: relative; margin: 0; font: 500 clamp(2.8rem, 4.6vw, 5.4rem)/0.95 'Inter Tight', Arial, sans-serif; letter-spacing: -0.06em; text-transform: none; }
+#hike .pr-name .m { display: inline-block; overflow: hidden; padding-bottom: 0.1em; vertical-align: top; }
+#hike .pr-name .m > span { display: inline-block; }
+#hike .pr-row { flex: none; display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 18px 28px; align-items: start; }
+#hike .pr-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.6; padding-top: 2px; }
+#hike .pr-summary { margin: 0; font-size: clamp(13px, 0.95vw, 16px); line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+#hike .pr-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+#hike .pr-stack li { font-size: 12px; padding: 5px 10px; border: 1px solid var(--rule); }
+#hike .pr-links { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 28px 22px; }
+
+/* which project you are on */
+#hike .pr-count { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+#hike .pr-count b { font-weight: 500; font-size: 1.6rem; letter-spacing: -0.04em; margin-right: 4px; vertical-align: -2px; }
+
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape), (prefers-reduced-motion: reduce) {
+  #hike .pr .cr-card img { width: 100%; margin-left: 0; }
+  #hike .pr-text { width: auto; border-left: 0; }
+  #hike .pr-in { position: static; overflow: visible; }
+  #hike .pr-hero { padding-top: 48px; }
+  #hike .pr-ghost { font-size: 8rem; }
+  #hike .pr-count { display: none; }
+}

@@ -6,11 +6,11 @@ import recipeImg from '../assets/recipe_portal.jpg';
 import recipeVideo1 from '../assets/Reciepe Sharing/1.webm';
 import recipeVideo2 from '../assets/Reciepe Sharing/2.webm';
 import recipeVideo3 from '../assets/Reciepe Sharing/3.webm';
-import deadlockImg from '../assets/deadlock-simulator/top.png';
+import deadlockImg from '../assets/deadlock-cover/cover.webp';
 import deadlockVideo1 from '../assets/deadlock-simulator/1.webm';
 import deadlockVideo2 from '../assets/deadlock-simulator/2.webm';
 import deadlockVideo3 from '../assets/deadlock-simulator/3.webm';
-import careerbridgeImg from '../assets/careerbridge/cover.png';
+import careerbridgeImg from '../assets/careerbridge/cover.webp';
 
 export const navLinks = [
     { label: 'Home', href: '#home' },
@@ -53,6 +53,35 @@ export const projects = [
             'Reduced manual operation workload by up to 40% through strict real-time data processing.',
             'Unfied flutter and React experiences, establishing total consistency across the operational web.'
         ]
+    },
+    {
+        title: 'CareerBridge',
+        link: 'https://github.com/Yash77179/ayush_portal',
+        image: careerbridgeImg,
+        summary: 'A full-stack internship and placement portal that connects students, companies and universities, built for Smart India Hackathon problem SIH26044 (Ministry of Ayush). Students find roles by skill match, recruiters run a hiring pipeline, and universities see placement analytics.',
+        stack: ['Django', 'Django REST Framework', 'Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'PostgreSQL', 'JWT'],
+        result: 'Three roles on one platform, a weighted skill-match score for every internship, and role-based dashboards for placement analytics.',
+        timeline: '2026',
+        coreFocus: ['Role-based Access', 'Skill Matching', 'Placement Analytics', 'AI Assistant'],
+        problem: 'Students struggle to find internships that fit their skills, recruiters need a structured way to review applicants, and universities need to see placement outcomes in one place instead of in separate spreadsheets.',
+        solutionList: [
+            { name: 'Skill-match scoring', desc: 'Required skills count three times as much as preferred ones, and each internship shows what a student matches and what is missing.' },
+            { name: 'Application tracking', desc: 'Applied, under review, shortlisted, selected or rejected, with recruiter notes and the option to withdraw.' },
+            { name: 'Secure sign-in', desc: 'JWT sessions, email OTP verification, password reset in three steps and Google sign-in.' },
+            { name: 'Placement analytics', desc: 'A dashboard for each role: applications, top skills, placements and placement rate, drawn with Recharts.' },
+        ],
+        ecosystem: [
+            { app: 'API (Django REST)', role: 'Separate apps for accounts, institutions, internships, applications and analytics, with database constraints that stop duplicate applications.' },
+            { app: 'Web app (Next.js)', role: 'Role-based dashboards built from shadcn/ui components: sidebar navigation, data tables, dialogs and charts.' },
+            { app: 'Bridge assistant', role: 'An AI career assistant that answers from the site’s own data and replies in the language the visitor writes in.' },
+        ],
+        notes: [
+            'Built a full-stack internship platform connecting students, recruiters and universities, with role-based access, JWT authentication and application tracking.',
+            'Designed the relational models with the Django ORM, including database-level constraints that prevent duplicate applications.',
+            'Wrote a rule-based skill-matching algorithm that scores a student against an internship, weighting required skills over preferred ones.',
+            'Created interactive dashboards with aggregation queries and charts for placement analytics.',
+            'Built the Next.js front end with more than fifteen shadcn/ui components.',
+        ],
     },
     {
         title: 'Recipe Sharing Portal',
@@ -114,35 +143,6 @@ export const projects = [
             'Generated clear outputs including safe completion sequences (when possible) and identification of deadlocked processes when the system enters an unsafe state.',
             'Designed the project as an educational tool to improve conceptual understanding of OS deadlocks, making debugging and reasoning about circular waits more intuitive.'
         ]
-    },
-    {
-        title: 'CareerBridge',
-        link: 'https://github.com/Yash77179/ayush_portal',
-        image: careerbridgeImg,
-        summary: 'A full-stack internship and placement portal that connects students, companies and universities, built for Smart India Hackathon problem SIH26044 (Ministry of Ayush). Students find roles by skill match, recruiters run a hiring pipeline, and universities see placement analytics.',
-        stack: ['Django', 'Django REST Framework', 'Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'PostgreSQL', 'JWT'],
-        result: 'Three roles on one platform, a weighted skill-match score for every internship, and role-based dashboards for placement analytics.',
-        timeline: '2026',
-        coreFocus: ['Role-based Access', 'Skill Matching', 'Placement Analytics', 'AI Assistant'],
-        problem: 'Students struggle to find internships that fit their skills, recruiters need a structured way to review applicants, and universities need to see placement outcomes in one place instead of in separate spreadsheets.',
-        solutionList: [
-            { name: 'Skill-match scoring', desc: 'Required skills count three times as much as preferred ones, and each internship shows what a student matches and what is missing.' },
-            { name: 'Application tracking', desc: 'Applied, under review, shortlisted, selected or rejected, with recruiter notes and the option to withdraw.' },
-            { name: 'Secure sign-in', desc: 'JWT sessions, email OTP verification, password reset in three steps and Google sign-in.' },
-            { name: 'Placement analytics', desc: 'A dashboard for each role: applications, top skills, placements and placement rate, drawn with Recharts.' },
-        ],
-        ecosystem: [
-            { app: 'API (Django REST)', role: 'Separate apps for accounts, institutions, internships, applications and analytics, with database constraints that stop duplicate applications.' },
-            { app: 'Web app (Next.js)', role: 'Role-based dashboards built from shadcn/ui components: sidebar navigation, data tables, dialogs and charts.' },
-            { app: 'Bridge assistant', role: 'An AI career assistant that answers from the site’s own data and replies in the language the visitor writes in.' },
-        ],
-        notes: [
-            'Built a full-stack internship platform connecting students, recruiters and universities, with role-based access, JWT authentication and application tracking.',
-            'Designed the relational models with the Django ORM, including database-level constraints that prevent duplicate applications.',
-            'Wrote a rule-based skill-matching algorithm that scores a student against an internship, weighting required skills over preferred ones.',
-            'Created interactive dashboards with aggregation queries and charts for placement analytics.',
-            'Built the Next.js front end with more than fifteen shadcn/ui components.',
-        ],
     },
 ]
 

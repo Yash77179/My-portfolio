@@ -1,7 +1,7 @@
 /* Opening: the same grid, ink and coral as the rest of the site. */
 #hike .op { position: relative; height: 320vh; }
 #hike .op-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--ink); }
-#hike .op-photo { position: absolute; inset: 0; overflow: hidden; }
+#hike .op-photo { position: absolute; inset: 0; overflow: hidden; translate: calc(var(--px, 0) * 1px) calc(var(--py, 0) * 1px); }
 #hike .op-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 48% 48%; }
 #hike .op-giant { position: absolute; left: 0; right: 0; top: 11vh; margin: 0; display: flex; justify-content: center; gap: 0.28em; text-transform: uppercase; font: 700 min(22vw, 42vh)/0.95 'Antonio', 'Arial Narrow', Impact, sans-serif; color: #f6f5ee; white-space: nowrap; text-shadow: 0 8px 40px rgba(6, 12, 6, 0.45); }
 
@@ -33,7 +33,7 @@
 #hike .op-chapters li { min-width: 130px; padding: 12px 14px; display: flex; flex-direction: column; gap: 22px; font: 500 11px 'Inter Tight', Arial, sans-serif; background: var(--paper); color: var(--ink); border-left: 1px solid rgba(var(--ink-rgb), 0.25); }
 #hike .op-chapters b { font-weight: 500; font-size: 1.15rem; letter-spacing: -0.03em; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
   #hike .op-giant { top: 13vh; font-size: 22vw; gap: 0.22em; }
   #hike .op-lines i:nth-child(1), #hike .op-lines i:nth-child(3) { display: none; }
   #hike .op-copy .c { bottom: auto; top: 24px; }
@@ -44,7 +44,7 @@
   #hike .op-sheet, #hike .op-lines, #hike .op-copy { display: none; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 540px) and (orientation: landscape) {
   #hike .op-copy .a { left: 28px; top: 98px; }
   #hike .op-copy .b { left: 28px; bottom: 40px; }
   #hike .op-copy .c { right: 28px; top: 98px; bottom: auto; }
